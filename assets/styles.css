@@ -767,6 +767,8 @@ tr:last-child td {
 /* Badges */
 .tag {
   display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.76rem;

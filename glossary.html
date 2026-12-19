@@ -166,7 +166,7 @@
       <div class="lesson-kicker">Tài liệu tham khảo • Chỉ mục tra cứu nhanh</div>
       <h1>Tóm tắt Thuật ngữ (Glossary)</h1>
       <p class="lesson-subtitle">
-        Tra cứu nhanh 36 thuật ngữ chuẩn ngành xuất hiện xuyên suốt 9 bài học, kèm bộ lọc theo từng phần và đường dẫn quay thẳng về bài học giải thích chi tiết.
+        Tra cứu nhanh 37 thuật ngữ chuẩn ngành xuất hiện xuyên suốt 9 bài học, kèm bộ lọc theo từng phần và đường dẫn quay thẳng về bài học giải thích chi tiết.
       </p>
     </section>
 
@@ -188,12 +188,12 @@
         />
         <div class="filter-row">
           <div class="filter-pills" role="group" aria-label="Lọc theo phần học">
-            <button type="button" class="filter-btn active" data-filter="all">Tất cả (36)</button>
+            <button type="button" class="filter-btn active" data-filter="all">Tất cả (37)</button>
             <button type="button" class="filter-btn" data-filter="part1">Phần I: Nền tảng (15)</button>
             <button type="button" class="filter-btn" data-filter="part2">Phần II: Model – Skill – Harness (14)</button>
-            <button type="button" class="filter-btn" data-filter="part3">Phần III: Ứng dụng &amp; An toàn (7)</button>
+            <button type="button" class="filter-btn" data-filter="part3">Phần III: Ứng dụng &amp; An toàn (8)</button>
           </div>
-          <div class="glossary-count" id="glossaryCount">Hiển thị 36 / 36 thuật ngữ</div>
+          <div class="glossary-count" id="glossaryCount">Hiển thị 37 / 37 thuật ngữ</div>
         </div>
       </div>
 
@@ -601,7 +601,7 @@
             <span class="tag green">Phần III</span>
           </div>
           <p class="glossary-def">
-            Chuẩn định dạng văn phòng mở của Microsoft mà thực chất là gói nén <code>.zip</code> chứa các tệp văn bản XML có cấu trúc mô tả nội dung, định dạng và công thức, nhờ đó AI có thể viết mã tạo ra tệp Word và Excel thật.
+            Cấu trúc gói nén chuẩn mở bên trong tệp Word (<code>.docx</code>), Excel (<code>.xlsx</code>) và PowerPoint (<code>.pptx</code>) chứa các tệp văn bản có cấu trúc mô tả nội dung, định dạng và công thức, giúp AI tạo ra tệp văn phòng thật.
           </p>
           <div class="glossary-links">
             <a class="lesson-pill-link" href="07-ai-office-files.html">Bài 07: AI tạo Word &amp; Excel →</a>
@@ -614,7 +614,20 @@
             <span class="tag green">Phần III</span>
           </div>
           <p class="glossary-def">
-            Giao thức mở chuẩn hóa cách ứng dụng AI (Harness) kết nối với các công cụ và nguồn dữ liệu bên ngoài (như Gmail, Google Drive, lịch) — đóng vai trò như "cổng USB-C" cho Tool Call.
+            Giao thức dùng chung chuẩn hóa cơ chế gọi công cụ (Tool Call) để ứng dụng AI kết nối với các dịch vụ và phần mềm bên ngoài (như Gmail, Google Drive, Notion, Playwright hay phần mềm thiết kế) — đóng vai trò như "cổng cắm USB-C" cho thế giới AI.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08: Gmail &amp; MCP →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Playwright (MCP tự động hóa trình duyệt)</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Công cụ điều khiển trình duyệt web tự động; khi gắn với AI qua chuẩn MCP, AI có thể tự mở trang web, bấm nút, điền biểu mẫu lặp lại, thu thập thông tin hiển thị hoặc kiểm tra giao diện thay cho thao tác tay từng bước.
           </p>
           <div class="glossary-links">
             <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08: Gmail &amp; MCP →</a>
@@ -627,7 +640,7 @@
             <span class="tag green">Phần III</span>
           </div>
           <p class="glossary-def">
-            Cơ chế ủy quyền chuẩn giúp bạn cấp quyền truy cập có giới hạn (như chỉ đọc hoặc tạo bản nháp Gmail) cho ứng dụng AI thông qua thẻ quyền điện tử (Access Token) mà không cần chia sẻ mật khẩu, đồng thời có thể thu hồi bất kỳ lúc nào.
+            Cơ chế ủy quyền chuẩn giống như thẻ từ phòng khách sạn có giới hạn quyền: giúp bạn cấp cho ứng dụng AI những quyền cụ thể (như chỉ đọc hoặc tạo bản nháp Gmail) mà không cần chia sẻ mật khẩu, đồng thời có thể thu hồi bất kỳ lúc nào.
           </p>
           <div class="glossary-links">
             <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08: Gmail &amp; MCP →</a>
@@ -636,13 +649,14 @@
 
         <article class="glossary-card" data-category="part3">
           <div class="glossary-card-top">
-            <h3 class="glossary-term">Prompt Injection</h3>
+            <h3 class="glossary-term">Indirect Prompt Injection (Lệnh ẩn gián tiếp)</h3>
             <span class="tag green">Phần III</span>
           </div>
           <p class="glossary-def">
-            Kỹ thuật tấn công chèn chỉ thị đánh lừa vào đầu vào của AI — có thể gõ trực tiếp (<em>Direct</em>) hoặc giấu sẵn trong email, web, PDF bên ngoài (<em>Indirect</em>) nhằm chiếm quyền điều khiển hành động của AI Agent.
+            Rủi ro bảo mật khi kẻ xấu giấu câu lệnh đánh lừa bên trong nội dung email, trang web hoặc tệp PDF lạ để khi AI đọc dữ liệu đó vào Context Window, AI bị lái sang hành động ngoài ý muốn như chuyển tiếp dữ liệu nhạy cảm.
           </p>
           <div class="glossary-links">
+            <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08 →</a>
             <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: An toàn &amp; Kiểm chứng →</a>
           </div>
         </article>
@@ -653,7 +667,7 @@
             <span class="tag green">Phần III</span>
           </div>
           <p class="glossary-def">
-            Thao tác xóa bỏ hoặc thay thế thông tin nhạy cảm (tên khách hàng, số Căn cước công dân CCCD, mật khẩu, chìa khóa truy cập phần mềm API key, số thẻ tín dụng) bằng nhãn ẩn danh trước khi gửi nội dung cho hệ thống AI xử lý.
+            Thói quen làm sạch và che mờ thông tin nhạy cảm (tên khách hàng, số hợp đồng, số tiền thật, số Căn cước công dân hay thông tin thẻ ngân hàng) bằng nhãn ẩn danh trước khi dán nội dung vào khung trò chuyện AI.
           </p>
           <div class="glossary-links">
             <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: An toàn &amp; Kiểm chứng →</a>

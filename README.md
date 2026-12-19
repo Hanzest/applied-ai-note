@@ -19,4 +19,4 @@ Bộ tài liệu học tập tương tác gồm 9 bài học và bảng tra cứ
   7. [`07-ai-office-files.html`](07-ai-office-files.html) — Ứng dụng AI tạo file Word, Excel & Tài liệu Văn phòng
   8. [`08-ai-gmail-mcp.html`](08-ai-gmail-mcp.html) — Ứng dụng AI đọc Gmail & Chuẩn kết nối MCP
   9. [`09-ai-safety-and-workflow.html`](09-ai-safety-and-workflow.html) — Kiểm chứng, Quyền riêng tư & Phối hợp cùng AI
-- **[Tóm tắt Thuật ngữ (`glossary.html`)](glossary.html)** — Tra cứu nhanh 36 thuật ngữ chuẩn ngành kèm liên kết về bài học giải thích chi tiết.
+- **[Tóm tắt Thuật ngữ (`glossary.html`)](glossary.html)** — Tra cứu nhanh 37 thuật ngữ chuẩn ngành kèm liên kết về bài học giải thích chi tiết.

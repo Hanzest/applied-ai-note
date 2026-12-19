@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 03: Đi sâu vào Model — Huấn luyện, Cuộc đua AI, Thông số &amp; Chi phí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="03">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần II • Bài 03 / 09</div>
+      <h1>Đi sâu vào Model: Huấn luyện, Cuộc đua AI, Thông số &amp; Chi phí</h1>
+      <p class="lesson-subtitle">
+        Mở nắp động cơ của một AI Model hiện đại để hiểu bốn trụ cột huấn luyện, sáu nguồn dữ liệu đầu vào, lợi thế cạnh tranh của các hãng AI lớn, cách đọc thông số tốc độ cùng bảng giá token, kiến trúc Hỗn hợp chuyên gia (MoE) và bản đồ năm dòng mô hình phổ biến nhất.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. Huấn luyện Model</a>
+      <a href="#sec-2">2. Nguồn dữ liệu</a>
+      <a href="#sec-3">3. Cuộc đua các hãng AI</a>
+      <a href="#sec-4">4. Thông số &amp; Chi phí</a>
+      <a href="#sec-5">5. Dense và MoE</a>
+      <a href="#sec-6">6. Các dòng Model</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (16 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Gần như mỗi tuần thị trường công nghệ lại xôn xao trước một thông báo ra mắt mô hình trí tuệ nhân tạo mới kèm hàng loạt thông số nghe rất choáng ngợp, chẳng hạn như khung ngữ cảnh hai trăm nghìn token, mức giá tính theo từng triệu token đầu vào và đầu ra, tổng cộng hơn sáu trăm tỷ tham số nhưng chỉ kích hoạt một phần nhỏ, hay điểm số đứng đầu trên những bảng xếp hạng nghe lạ tai. Nếu không hiểu bản chất đằng sau những con số đó, chúng ta rất dễ bị cuốn theo lời quảng cáo, chọn nhầm mô hình quá đắt cho công việc đơn giản, dùng mô hình trò chuyện thuần túy cho bài toán tìm kiếm tài liệu theo ý nghĩa, hoặc không lý giải được vì sao mỗi công ty AI lớn lại có thế mạnh rất khác nhau. Bài học này sẽ mở nắp động cơ để bạn thấy một <strong>AI Model</strong> (mô hình trí tuệ nhân tạo) thực sự được tạo ra bằng cách nào, cuộc đua giữa các hãng AI đang xoay quanh lợi thế gì, cách tự giải mã bảng giá và thông số hiệu năng, cũng như cách chọn đúng dòng mô hình cho đúng bài toán thực tế.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Trình bày <strong>bốn trụ cột cốt lõi</strong> để huấn luyện một AI Model hiện đại và phân biệt rõ giai đoạn tiền huấn luyện (<strong>Pre-training</strong>) với giai đoạn hậu huấn luyện (<strong>Post-training</strong>).</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Phân loại <strong>sáu nguồn dữ liệu huấn luyện</strong> chính của các mô hình ngày nay và giải thích vì sao chất lượng kiểm lọc dữ liệu quan trọng không kém số lượng.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>Phân tích <strong>lợi thế cạnh tranh đặc thù</strong> về dữ liệu, phần cứng và kênh phân phối của các hãng AI lớn như Google, OpenAI, Anthropic, Meta, xAI và DeepSeek.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Giải mã chính xác các thông số <strong>hiệu năng và chi phí</strong> (giá token đầu vào, đầu ra, bộ nhớ đệm lời nhắc, độ trễ chữ đầu tiên, tốc độ xuất chữ, token suy nghĩ và các bài kiểm tra chuẩn) khi đọc một bản tin ra mắt mô hình.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>Phân biệt <strong>tổng số tham số</strong> (<em>Total Parameters</em>) với <strong>số tham số kích hoạt</strong> (<em>Active Parameters</em>) thông qua kiến trúc mô hình đặc (<strong>Dense Model</strong>) và kiến trúc hỗn hợp chuyên gia (<strong>Mixture of Experts</strong>).</span>
+        </li>
+        <li>
+          <span class="outcome-num">6</span>
+          <span>Phân loại <strong>năm dòng AI Model phổ biến</strong> (ngôn ngữ, thị giác, âm thanh, đa phương thức bản địa và mô hình nhúng) để nhận diện đúng công cụ phù hợp cho từng bài toán.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 03</div>
+      <p>
+        Để tạo ra một AI Model tiên phong, các hãng cần đồng thời bốn trụ cột là dữ liệu sạch, hàng chục nghìn chip tính toán, thuật toán cùng nhân tài, và hạ tầng điện năng khổng lồ. Mô hình trước hết trải qua tiền huấn luyện (<em>Pre-training</em>) để nạp tri thức nền thành <em>Base Model</em>, rồi mới qua hậu huấn luyện (<em>Post-training</em>) để trở thành trợ lý biết nghe lời, an toàn và biết suy luận sâu. Trên thị trường, mỗi hãng AI lớn đều dựa vào một lợi thế riêng về dữ liệu, phần cứng hay phân phối; còn khi lựa chọn sử dụng, bạn chỉ cần nắm vài chỉ số cốt lõi về giá token, độ trễ, kiến trúc hỗn hợp chuyên gia (<em>MoE</em>) và chọn đúng dòng mô hình theo dạng dữ liệu đầu vào là đã có thể đánh giá sắc bén như người trong nghề.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>Cần gì để huấn luyện một AI Model? Bốn trụ cột và hai giai đoạn</h2>
+      <p>
+        Xây dựng một AI Model tiên phong (<em>frontier model</em> — những mô hình nằm ở tuyến đầu công nghệ) không phải là chuyện viết một chương trình nhỏ rồi chạy trên máy tính cá nhân. Thực chất, đó là một dự án công nghiệp có tổng vốn đầu tư lên tới hàng trăm triệu thậm chí hàng tỷ đô-la, chỉ có thể thành công khi đứng vững trên <strong>bốn trụ cột bổ trợ lẫn nhau</strong>.
+      </p>
+      <p>
+        Trụ cột đầu tiên là <strong>dữ liệu (Data)</strong>, đóng vai trò nhiên liệu đầu vào cho quá trình học. Một mô hình lớn cần đọc hàng chục nghìn tỷ token văn bản, mã nguồn, sách báo, hình ảnh và âm thanh. Tuy nhiên, độ lớn chưa phải là tất cả: nếu nguồn dữ liệu chứa quá nhiều tin rác, quảng cáo lặp lại hoặc thông tin sai lệch, mô hình học xong cũng sẽ nói lan man và dễ mắc lỗi.
+      </p>
+      <p>
+        Để tiêu hóa khối dữ liệu khổng lồ đó, các phòng thí nghiệm cần trụ cột thứ hai là <strong>năng lực tính toán và phần cứng (Compute)</strong>. Huấn luyện mạng nơ-ron thực chất là thực hiện hàng tỷ tỷ phép nhân ma trận cùng lúc, vượt xa sức chịu đựng của bộ xử lý máy tính thông thường. Vì vậy, các hãng phải kết nối hàng chục nghìn đến hàng trăm nghìn bộ xử lý chuyên dụng chạy song song liên tục nhiều tháng, phổ biến nhất là dòng chip đồ họa <strong>GPU</strong> (<em>Graphics Processing Unit</em> — bộ xử lý đồ họa vốn có hàng nghìn nhân tính toán song song rất phù hợp cho AI, tiêu biểu như NVIDIA H100 hay B200), dòng chip <strong>TPU</strong> (<em>Tensor Processing Unit</em> — chip chuyên dụng do Google tự thiết kế riêng cho AI), hoặc chip <strong>Trainium</strong> do nền tảng đám mây <strong>AWS</strong> (<em>Amazon Web Services</em>) phát triển.
+      </p>
+      <p>
+        Dẫu có dữ liệu và phần cứng tốt, hệ thống vẫn không thể tự học hiệu quả nếu thiếu trụ cột thứ ba là <strong>thuật toán và nhân tài (Algorithms &amp; Talent)</strong>. Đội ngũ kỹ sư nghiên cứu phải thiết kế kiến trúc mạng nơ-ron (như kiến trúc <strong>Transformer</strong> giúp mô hình nắm bắt mối liên hệ giữa các từ trong câu dài, hay kiến trúc hỗn hợp chuyên gia mà ta sẽ tìm hiểu ở Phần 5), tìm công thức phối trộn dữ liệu tối ưu và giữ cho quá trình huấn luyện kéo dài nhiều tháng không bị sụp đổ giữa chừng. Thực tế đã chứng minh rằng một cải tiến thuật toán sắc bén có thể tiết kiệm gấp nhiều lần chi phí mua chip.
+      </p>
+      <p>
+        Cuối cùng, toàn bộ cỗ máy tính toán đó đứng trên trụ cột thứ tư thường ít được nhắc tới nhất là <strong>điện năng và hạ tầng vật lý (Energy &amp; Infrastructure)</strong>. Khi hàng trăm nghìn con chip chạy hết công suất, chúng tiêu thụ lượng điện lên tới hàng trăm megawatt (tương đương nhu cầu điện của cả một thành phố cỡ nhỏ), buộc các công ty phải xây trạm biến áp riêng, đầu tư hệ thống làm mát bằng chất lỏng để chip không quá nhiệt và lắp đặt mạng cáp quang siêu tốc để các máy chủ trao đổi trọng số với nhau mà không bị nghẽn cổ chai.
+      </p>
+
+      <h3>Hai giai đoạn huấn luyện: Pre-training và Post-training</h3>
+      <p>
+        Ngay cả khi đã quy tụ đủ bốn trụ cột trên, một AI Model không lập tức biết trò chuyện lịch sự hay phân tích báo cáo chuyên sâu. Nó phải đi qua <strong>hai giai đoạn huấn luyện nối tiếp nhau</strong> với mục tiêu hoàn toàn khác biệt.
+      </p>
+      <p>
+        Giai đoạn thứ nhất là <strong>Pre-training (Tiền huấn luyện)</strong>, cũng là công đoạn ngốn phần lớn chi phí phần cứng và thời gian. Trong giai đoạn này, mô hình được "đọc" hàng nghìn tỷ token từ khắp kho tri thức nhân loại để làm đi làm lại một bài tập duy nhất: che từ kế tiếp đi rồi đoán xem đó là từ gì; mỗi lần đoán sai, hệ thống sẽ điều chỉnh nhẹ hàng tỷ trọng số bên trong để lần sau đoán chuẩn hơn. Sản phẩm thu được sau bước này gọi là <strong>Base Model (Mô hình nền)</strong>. Một Base Model sở hữu vốn kiến thức thế giới và ngữ pháp cực kỳ rộng, nhưng nó vẫn chưa hề hiểu vai trò của mình là một trợ lý hỏi đáp. Chẳng hạn, nếu bạn gõ <em>"Thủ đô Việt Nam là gì?"</em> vào một Base Model thô, rất có thể nó sẽ viết tiếp <em>"Thủ đô Thái Lan là gì? Thủ đô Lào là gì?"</em> vì nó tưởng bạn đang soạn một danh sách câu hỏi trắc nghiệm.
+      </p>
+      <p>
+        Chính hạn chế đó dẫn tới giai đoạn thứ hai là <strong>Post-training (Hậu huấn luyện)</strong> nhằm biến một Base Model thô thành trợ lý hữu ích, an toàn và biết lập luận. Giai đoạn này thường kết hợp ba lớp kỹ thuật quan trọng theo đúng thứ tự phát triển năng lực. Trước hết là <strong>Supervised Fine-Tuning</strong> (viết tắt là <strong>SFT</strong> — tinh chỉnh có giám sát): các chuyên gia cung cấp hàng trăm nghìn cặp hỏi đáp mẫu chuẩn mực để mô hình học cách giao tiếp, trình bày mạch lạc và tuân thủ đúng yêu cầu của người dùng.
+      </p>
+      <p>
+        Tiếp theo, vì một câu hỏi thường có nhiều cách trả lời đúng nhưng độ tinh tế rất khác nhau, các hãng áp dụng <strong>RLHF</strong> (<em>Reinforcement Learning from Human Feedback</em> — học tăng cường từ phản hồi đánh giá của con người). Ở đây, mô hình sinh ra nhiều phương án trả lời rồi con người (hoặc một mô hình chấm điểm đã học theo tiêu chuẩn của con người) xếp hạng xem phương án nào hữu ích, trung thực và an toàn hơn. Thông qua cơ chế thưởng cho câu trả lời tốt và phạt câu trả lời lan man hoặc độc hại của <strong>Reinforcement Learning</strong> (viết tắt là <strong>RL</strong> — học tăng cường), mô hình dần căn chỉnh hành vi sát với mong đợi của người dùng.
+      </p>
+      <p>
+        Gần đây nhất là lớp thứ ba mang tính bước ngoặt: <strong>Reasoning Training</strong> (huấn luyện năng lực suy luận bằng học tăng cường kiểm chứng được). Thay vì chỉ chấm theo cảm tính hay hay dở, mô hình được giao hàng loạt bài toán khó về toán học, lập trình và logic vốn có thể kiểm tra đúng sai tự động. Mô hình tự thử nghiệm viết ra chuỗi bước suy nghĩ trung gian (gọi là <em>chain-of-thought</em>), nhận thưởng khi tìm ra đáp án chính xác và tự rút kinh nghiệm khi sai. Qua hàng triệu lượt rèn luyện như vậy, mô hình tự hình thành thói quen phân tích nhiều bước, biết nghi ngờ kết quả tạm thời và quay lại tự kiểm lỗi trước khi chốt câu trả lời.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 4 trụ cột huấn luyện và 2 giai đoạn Pre-training, Post-training của AI Model">
+          <defs>
+            <marker id="arr-m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Top label -->
+          <text x="450" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">4 TRỤ CỘT NỀN TẢNG ĐỂ HUẤN LUYỆN AI MODEL</text>
+
+          <!-- 4 Pillars -->
+          <rect x="24" y="38" width="204" height="88" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8" />
+          <text x="126" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">1. Dữ liệu (Data)</text>
+          <text x="126" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng nghìn tỷ token sạch,</text>
+          <text x="126" y="103" text-anchor="middle" font-size="11.5" fill="#334155">đa dạng và được kiểm lọc</text>
+
+          <rect x="240" y="38" width="204" height="88" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8" />
+          <text x="342" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">2. Tính toán (GPU, TPU)</text>
+          <text x="342" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng chục nghìn chip</text>
+          <text x="342" y="103" text-anchor="middle" font-size="11.5" fill="#334155">chạy song song nhiều tháng</text>
+
+          <rect x="456" y="38" width="204" height="88" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.8" />
+          <text x="558" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">3. Thuật toán &amp; Nhân tài</text>
+          <text x="558" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Kiến trúc Transformer, MoE</text>
+          <text x="558" y="103" text-anchor="middle" font-size="11.5" fill="#334155">và kỹ thuật giữ ổn định</text>
+
+          <rect x="672" y="38" width="204" height="88" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8" />
+          <text x="774" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">4. Điện năng &amp; Hạ tầng</text>
+          <text x="774" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng trăm megawatt điện,</text>
+          <text x="774" y="103" text-anchor="middle" font-size="11.5" fill="#334155">làm mát lỏng, mạng quang</text>
+
+          <!-- Converging lines to Stage 1 -->
+          <path d="M 126 126 L 126 150 L 774 150 L 774 126" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+          <line x1="342" y1="126" x2="342" y2="150" stroke="#94a3b8" stroke-width="1.8" />
+          <line x1="558" y1="126" x2="558" y2="150" stroke="#94a3b8" stroke-width="1.8" />
+          <line x1="227" y1="150" x2="227" y2="176" stroke="#475569" stroke-width="2" marker-end="url(#arr-m3)" />
+
+          <!-- Stage 1: Pre-training -->
+          <rect x="24" y="184" width="406" height="214" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <rect x="42" y="198" width="230" height="26" rx="13" fill="#2563eb" />
+          <text x="157" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GIAI ĐOẠN 1: PRE-TRAINING</text>
+          <text x="42" y="248" font-size="14" font-weight="800" fill="#0f172a">Học tri thức nền và quy luật ngôn ngữ</text>
+          <text x="42" y="272" font-size="12" fill="#334155">- Đọc hàng nghìn tỷ token từ web, sách và mã nguồn.</text>
+          <text x="42" y="294" font-size="12" fill="#334155">- Luyện đoán token kế tiếp lặp lại hàng tỷ tỷ lần.</text>
+          <text x="42" y="316" font-size="12" fill="#334155">- Chiếm phần lớn chi phí phần cứng và thời gian.</text>
+          <rect x="42" y="334" width="370" height="48" rx="10" fill="#dbeafe" />
+          <text x="227" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Kết quả: Base Model (Mô hình nền)</text>
+          <text x="227" y="372" text-anchor="middle" font-size="11.5" fill="#1e40af">Giàu kiến thức, nhưng chưa biết giao tiếp trợ lý</text>
+
+          <!-- Arrow Stage 1 -> Stage 2 -->
+          <line x1="432" y1="291" x2="464" y2="291" stroke="#475569" stroke-width="2.4" marker-end="url(#arr-m3)" />
+
+          <!-- Stage 2: Post-training -->
+          <rect x="472" y="184" width="404" height="214" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+          <rect x="490" y="198" width="238" height="26" rx="13" fill="#7c3aed" />
+          <text x="609" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GIAI ĐOẠN 2: POST-TRAINING</text>
+          <text x="490" y="248" font-size="14" font-weight="800" fill="#0f172a">Rèn kỹ năng trợ lý, an toàn và suy luận</text>
+          <text x="490" y="272" font-size="12" fill="#334155">- SFT: Học từ cặp hỏi đáp mẫu do chuyên gia viết.</text>
+          <text x="490" y="294" font-size="12" fill="#334155">- RLHF: Căn chỉnh theo phản hồi của con người.</text>
+          <text x="490" y="316" font-size="12" fill="#334155">- Reasoning RL: Tự lập luận nhiều bước và kiểm lỗi.</text>
+          <rect x="490" y="334" width="368" height="48" rx="10" fill="#ede9fe" />
+          <text x="674" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">Kết quả: Trợ lý trò chuyện &amp; suy luận</text>
+          <text x="674" y="372" text-anchor="middle" font-size="11.5" fill="#5b21b6">Biết nghe chỉ dẫn, an toàn và sẵn sàng phục vụ</text>
+        </svg>
+        <div class="visual-caption">Pre-training giống như quãng thời gian đọc hết thư viện để nạp tri thức nền thành Base Model; còn Post-training giống như quá trình đào tạo nghề thực chiến, quy tắc ứng xử và tư duy giải quyết vấn đề.</div>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> Tiền huấn luyện (<em>Pre-training</em>) quyết định độ rộng tri thức nền của mô hình, nhưng chính hậu huấn luyện (<em>Post-training</em>) mới biến khối tri thức thô đó thành một cộng sự biết làm theo hướng dẫn, trung thực và biết suy luận nhiều bước.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Nguồn dữ liệu huấn luyện đến từ đâu?</h2>
+      <p>
+        Nếu dữ liệu là nhiên liệu, các phòng thí nghiệm AI lấy hàng chục nghìn tỷ token từ đâu mà không cạn kiệt? Nhiều năm trước, người ta chỉ thu thập văn bản rải rác trên internet công khai; tuy nhiên, dữ liệu web thô vừa nhiều rác quảng cáo vừa dần chạm trần về chất lượng. Vì thế, các mô hình hiện đại ngày nay được nuôi dưỡng bằng một thực đơn phối trộn chặt chẽ từ <strong>sáu nguồn dữ liệu bổ trợ cho nhau</strong>.
+      </p>
+      <p>
+        Lớp nền rộng nhất vẫn là <strong>web công khai (Public Web)</strong> gồm các kho lưu trữ web mở như Common Crawl, bách khoa toàn thư Wikipedia, bài báo công khai, blog hướng dẫn và diễn đàn thảo luận. Nguồn này mang lại độ phủ ngôn ngữ và kiến thức đời sống cực rộng, nhưng các kỹ sư phải viết bộ lọc tự động loại bỏ phần lớn nội dung trùng lặp, tin giả và văn bản rác trước khi đưa vào huấn luyện. Để nâng chiều sâu lập luận, các hãng bổ sung nguồn thứ hai có mật độ tri thức cao hơn hẳn là <strong>sách, mã nguồn và bài báo khoa học</strong> (từ các kho mã nguồn mở như GitHub, kho nghiên cứu khoa học arXiv, PubMed và giáo trình đại học). Một phát hiện rất thú vị trong ngành là việc học đọc và viết mã nguồn giúp AI cải thiện đáng kể khả năng tư duy có cấu trúc và giải quyết vấn đề, ngay cả khi bạn dùng nó cho những công việc hoàn toàn không liên quan đến lập trình.
+      </p>
+      <p>
+        Khi tranh chấp bản quyền ngày càng chặt chẽ và nhu cầu về văn bản biên tập chuẩn xác tăng lên, nguồn thứ ba là <strong>dữ liệu ký kết cấp phép (Licensed Data)</strong> trở thành mặt trận đầu tư lớn. Các công ty AI ký thỏa thuận trực tiếp với hãng tin, nhà xuất bản lớn, kho dữ liệu tài chính và các diễn đàn hỏi đáp chuyên sâu để mua quyền sử dụng hợp pháp. Song song đó, để vượt qua giới hạn rằng lượng văn bản xuất sắc do con người viết trên mạng là hữu hạn, các phòng thí nghiệm phát triển mạnh nguồn thứ tư là <strong>dữ liệu tổng hợp (Synthetic Data)</strong>. Đây là các bài tập, lời giải từng bước và tình huống giả lập do chính những AI Model mạnh hơn sinh ra, nhưng bắt buộc phải đi qua bộ kiểm chứng tự động (như trình chạy mã nguồn hoặc trình chấm toán) để chỉ giữ lại bài làm thực sự đúng. Nếu kiểm chứng tốt, dữ liệu tổng hợp giúp nâng trần suy luận rất nhanh; ngược lại, nếu cứ lấy dữ liệu tự sinh kém chất lượng để huấn luyện lặp đi lặp lại, mô hình sẽ dần thoái hóa và đánh mất độ đa dạng — hiện tượng gọi là <strong>model collapse</strong> (sụp đổ mô hình).
+      </p>
+      <p>
+        Hai nguồn cuối cùng tuy có dung lượng nhỏ hơn nhiều so với web mở nhưng lại mang giá trị quyết định độ sắc sảo của sản phẩm thương mại. Nguồn thứ năm là <strong>dữ liệu phản hồi và chấm điểm của chuyên gia</strong>, nơi các kỹ sư, bác sĩ, luật sư, nhà phân tích tài chính và biên tập viên trực tiếp soạn bài mẫu hoặc chấm so sánh hai câu trả lời của AI trong giai đoạn Post-training. Nguồn thứ sáu là <strong>dữ liệu nền tảng độc quyền (Proprietary Platform Data)</strong> sinh ra từ chính hệ sinh thái sản phẩm của từng hãng (trong khuôn khổ điều khoản sử dụng và quyền riêng tư), chẳng hạn tín hiệu tìm kiếm, kho video và âm thanh công khai, hay phản hồi đánh giá thích và không thích của hàng trăm triệu người dùng. Đây là lợi thế khó sao chép nhất vì đối thủ không thể bỏ tiền mua trên thị trường mở.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Nguồn dữ liệu</th>
+              <th style="width: 40%;">Bao gồm những gì?</th>
+              <th style="width: 36%;">Vai trò và thách thức lớn nhất</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Web công khai</strong><br /><span class="tag">Public Web</span></td>
+              <td>Kho lưu trữ web mở (Common Crawl), Wikipedia, bài báo công khai, blog hướng dẫn và diễn đàn mở.</td>
+              <td>Tạo độ phủ ngôn ngữ và kiến thức đời sống rất rộng; thách thức là phải lọc bỏ triệt để tin rác, quảng cáo và nội dung trùng lặp.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Sách, mã nguồn &amp; bài báo khoa học</strong><br /><span class="tag purple">Tri thức mật độ cao</span></td>
+              <td>Kho mã nguồn mở (GitHub), bài báo nghiên cứu (arXiv, PubMed), giáo trình đại học và sách được cấp phép.</td>
+              <td>Rèn tư duy mạch lạc, logic chặt chẽ và khả năng suy luận dài hơi; đặc biệt mã nguồn nâng cao tư duy cấu trúc cho mọi tác vụ.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Hợp đồng cấp phép</strong><br /><span class="tag green">Licensed Data</span></td>
+              <td>Thỏa thuận bản quyền với hãng tin, nhà xuất bản, nền tảng thảo luận và kho dữ liệu chuyên ngành.</td>
+              <td>Mang lại nguồn chữ biên tập chuẩn, hợp pháp và cập nhật; tuy nhiên chi phí mua bản quyền ngày càng đắt đỏ.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Dữ liệu tổng hợp</strong><br /><span class="tag amber">Synthetic Data</span></td>
+              <td>Bài tập, lời giải từng bước và hội thoại giả lập do AI mạnh tạo ra rồi kiểm chứng bằng trình chạy mã hoặc bộ chấm logic.</td>
+              <td>Giải bài toán dữ liệu chất lượng cao trên web dần chạm trần; nếu lọc kém sẽ gây thoái hóa (<em>model collapse</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>5. Phản hồi chuyên gia</strong><br /><span class="tag purple">Human Preference</span></td>
+              <td>Bài mẫu, tiêu chí đánh giá và xếp hạng so sánh do chuyên gia nhiều ngành tạo ra trong giai đoạn Post-training.</td>
+              <td>Định hình phong cách, độ sâu chuyên môn và tính trung thực; số lượng ít hơn Pre-training nhưng giá trị mỗi mẫu rất cao.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Nền tảng độc quyền</strong><br /><span class="tag">Proprietary Platform</span></td>
+              <td>Tín hiệu tương tác từ sản phẩm riêng như tìm kiếm, video công khai, mạng xã hội và phản hồi người dùng (theo quy định riêng tư).</td>
+              <td>Là lợi thế khác biệt khó sao chép nhất vì không thể mua ngoài thị trường, nhưng luôn đòi hỏi tuân thủ pháp lý nghiêm ngặt.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Quy luật thực tế:</strong> Chất lượng dữ liệu đánh bại số lượng thô. Một tập dữ liệu gọn hơn nhưng giàu bài toán có lời giải từng bước, sạch lỗi và cân bằng các lĩnh vực thường tạo ra mô hình thông minh hơn hẳn việc nhồi gấp đôi lượng văn bản web rời rạc.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3</div>
+      <h2>Lợi thế cạnh tranh của từng công ty AI hiện nay</h2>
+      <p>
+        Nhìn từ bên ngoài, nhiều người tưởng cuộc đua giữa các phòng thí nghiệm AI chỉ là chuyện xem đội nào nghĩ ra thuật toán hay hơn. Thực tế, đây là một cuộc cạnh tranh tổng lực xoay quanh ba trục lớn gồm <strong>nguồn dữ liệu</strong>, <strong>hạ tầng phần cứng</strong> và <strong>kênh phân phối sản phẩm</strong>. Chính vì thế, mỗi công ty dẫn đầu hiện nay đều đang xây dựng một thế cờ bất đối xứng rất riêng, dựa trên tài sản mà đối thủ khó lòng bắt chước trong ngày một ngày hai.
+      </p>
+      <p>
+        Xét về sức mạnh tích hợp toàn chuỗi, <strong>Google</strong> (với dòng mô hình <em>Gemini</em>) nắm lợi thế hiếm có khi tự chủ cả ba tầng cùng lúc: họ sở hữu kho dữ liệu đa phương thức khổng lồ gắn với công cụ tìm kiếm Search và nền tảng video YouTube, tự thiết kế dòng chip TPU qua nhiều thế hệ để không phụ thuộc hoàn toàn vào nguồn cung NVIDIA, đồng thời đưa AI chạm thẳng tới hàng tỷ người dùng thông qua Android, Chrome, Gmail và bộ ứng dụng Workspace. Ở hướng khác, <strong>OpenAI</strong> (với dòng <em>GPT</em> và dòng suy luận <em>o-series</em>) lại dẫn đầu về sức mạnh thương hiệu đại chúng và vòng lặp phản hồi sản phẩm khổng lồ từ hàng trăm triệu người dùng ChatGPT, kết hợp nguồn lực siêu máy tính hợp tác chặt chẽ cùng Microsoft Azure và NVIDIA để đi tiên phong thương mại hóa các dòng mô hình suy luận sâu.
+      </p>
+      <p>
+        Trong khi đó, <strong>Anthropic</strong> (với dòng <em>Claude</em>) không chạy đua mạng xã hội hay công cụ tìm kiếm mà định vị sắc nét vào lập trình, làm việc tri thức chuyên sâu và khối doanh nghiệp. Thay vì lệ thuộc một nhà cung cấp chip duy nhất, Anthropic chọn chiến lược đa hạ tầng khi dùng đồng thời chip AWS Trainium, Google Cloud TPU và NVIDIA GPU, kết hợp kỹ thuật căn chỉnh an toàn theo hiến pháp nguyên tắc (<em>Constitutional AI</em>) để tạo độ tin cậy cao trong các luồng công việc dài. Ngược lại, <strong>Meta</strong> (với dòng <em>Llama</em>) tận dụng ngân sách hạ tầng GPU khổng lồ và hệ sinh thái mạng xã hội tỷ người dùng để theo đuổi chiến lược <strong>open-weights</strong> — tức là công bố mở bộ trọng số mô hình cho cộng đồng và doanh nghiệp tự tải về chạy hoặc tinh chỉnh trên máy chủ riêng, qua đó kéo cả hệ sinh thái lập trình toàn cầu xây dựng sản phẩm xoay quanh chuẩn của mình.
+      </p>
+      <p>
+        Hai cái tên tạo nên nhiều biến động đáng chú ý tiếp theo là <strong>xAI</strong> và <strong>DeepSeek</strong>. Với dòng mô hình <em>Grok</em>, xAI khai thác trực tiếp dòng dữ liệu thời gian thực liên tục từ nền tảng mạng xã hội X để nắm bắt tin tức nóng nhanh chóng, đồng thời xây dựng siêu cụm GPU mang tên Colossus với tốc độ triển khai kỷ lục. Còn <strong>DeepSeek</strong> (với dòng <em>V3</em> và <em>R1</em>) lại gây tiếng vang toàn cầu theo hướng hoàn toàn khác: thay vì chỉ dựa vào sức mạnh phần cứng tuyệt đối, họ tối ưu cực sâu tầng thuật toán, kiến trúc hỗn hợp chuyên gia (<em>MoE</em>) và kỹ thuật nén bộ nhớ ngữ cảnh (như <em>Multi-head Latent Attention</em> — nén thông tin lịch sử hội thoại để tiết kiệm bộ nhớ chip), kết hợp mở trọng số và định giá sử dụng siêu thấp để tạo áp lực giảm giá lên toàn bộ thị trường.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 15%;">Công ty &amp; Model</th>
+              <th style="width: 28%;">Lợi thế Dữ liệu</th>
+              <th style="width: 27%;">Lợi thế Phần cứng</th>
+              <th style="width: 30%;">Phân phối &amp; Trọng tâm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google</strong><br /><span class="tag">Gemini</span></td>
+              <td>Kho dữ liệu đa phương thức từ Search, YouTube (video và âm thanh), Google Books, Maps và Google Scholar.</td>
+              <td>Tự thiết kế chip TPU qua nhiều thế hệ, tự chủ từ phần cứng đến phần mềm để tối ưu chi phí dài hạn.</td>
+              <td>Phân phối qua Android, Chrome, Gmail, Workspace và Google Cloud; mạnh về đa phương thức bản địa và ngữ cảnh siêu lớn.</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong><br /><span class="tag green">GPT / o-series</span></td>
+              <td>Vòng lặp phản hồi khổng lồ từ hàng trăm triệu người dùng ChatGPT cùng nhiều hợp đồng cấp phép báo chí lớn.</td>
+              <td>Hạ tầng siêu máy tính hợp tác sâu cùng Microsoft Azure và NVIDIA, mở rộng các trung tâm dữ liệu cỡ lớn.</td>
+              <td>Thương hiệu đại chúng mạnh nhất, hệ sinh thái lập trình viên rộng, tiên phong thương mại hóa dòng suy luận và giọng nói.</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic</strong><br /><span class="tag purple">Claude</span></td>
+              <td>Đầu tư sâu vào dữ liệu tinh tuyển cho lập trình, công việc tri thức, AI Agent và căn chỉnh an toàn (<em>Constitutional AI</em>).</td>
+              <td>Chiến lược đa đám mây và đa chip: dùng song song AWS Trainium, Google Cloud TPU và NVIDIA GPU.</td>
+              <td>Tập trung mạnh vào lập trình, AI Agent và doanh nghiệp; nổi bật về độ tuân thủ chỉ dẫn phức tạp và văn phong tự nhiên.</td>
+            </tr>
+            <tr>
+              <td><strong>Meta</strong><br /><span class="tag">Llama</span></td>
+              <td>Hệ sinh thái mạng xã hội toàn cầu (Facebook, Instagram, WhatsApp) và dây chuyền dữ liệu tổng hợp quy mô lớn.</td>
+              <td>Sở hữu một trong những cụm NVIDIA GPU lớn nhất thế giới với ngân sách hạ tầng hàng chục tỷ đô-la mỗi năm.</td>
+              <td>Chiến lược <em>open-weights</em> (mở trọng số) cho doanh nghiệp tự tải về chạy hoặc tinh chỉnh, tích hợp vào ứng dụng tỷ người dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>xAI</strong><br /><span class="tag amber">Grok</span></td>
+              <td>Dữ liệu thời gian thực liên tục từ mạng xã hội X giúp bám sát tin tức, xu hướng và thảo luận nóng rất nhanh.</td>
+              <td>Xây dựng siêu cụm GPU Colossus quy mô hàng trăm nghìn chip NVIDIA đồng nhất với tốc độ thần tốc.</td>
+              <td>Tích hợp trực tiếp vào X để tiếp cận người dùng ngay lập tức, hướng tới tốc độ cập nhật thực tế và ứng dụng công nghiệp.</td>
+            </tr>
+            <tr>
+              <td><strong>DeepSeek</strong><br /><span class="tag red">V3 / R1</span></td>
+              <td>Tối ưu mạnh dữ liệu tổng hợp chất lượng cao và học tăng cường tự kiểm chứng cho toán học, lập trình và suy luận.</td>
+              <td>Bứt phá nhờ tối ưu thuật toán sâu, kiến trúc MoE tinh chỉnh và kỹ thuật nén bộ nhớ ngữ cảnh ở tầng hệ thống.</td>
+              <td>Kết hợp <em>open-weights</em> với chi phí vận hành siêu thấp, thu hẹp khoảng cách phần cứng và kéo giá thị trường đi xuống.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-small">
+        <strong>Góc nhìn thực tế khi theo dõi thị trường:</strong> Không có một nhà vô địch vĩnh viễn trên mọi mặt trận. Một hãng có thể dẫn đầu về lập trình và tự động hóa tháng này, nhưng tháng sau hãng khác lại vượt lên về xử lý video dài hay chi phí siêu rẻ. Hiểu lợi thế cốt lõi của từng hãng giúp bạn dự đoán được họ sẽ tiếp tục mạnh bền vững ở mảng nào.
+      </div>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Thông số Hiệu năng và Chi phí: Đọc hiểu một bản tin ra mắt model</h2>
+      <p>
+        Khi các tổ chức tích hợp AI Model vào phần mềm nội bộ thay vì chỉ bấm trò chuyện trên web, họ kết nối thông qua <strong>API</strong> (<em>Application Programming Interface</em> — cổng lập trình cho phép phần mềm gửi yêu cầu trực tiếp tới AI Model và trả tiền đúng theo lượng token tiêu thụ). Lúc này, việc đọc hiểu tám nhóm thông số hiệu năng và bảng giá sau đây sẽ quyết định trực tiếp cả trải nghiệm mượt mà của người dùng lẫn hóa đơn cuối tháng.
+      </p>
+
+      <h3>Nhóm 1: Cách tính tiền theo Token và cơ chế tiết kiệm Prompt Caching</h3>
+      <p>
+        Đơn vị niêm yết giá chuẩn trong ngành là <strong>số đô-la Mỹ trên một triệu token</strong> (viết là <code>$/1M tokens</code>). Để dễ ước lượng trong đời thực, một triệu token tương đương khoảng 750.000 từ tiếng Anh hoặc khoảng 400.000 đến 550.000 từ tiếng Việt, xấp xỉ bốn đến sáu cuốn sách dày 300 trang. Bảng giá luôn tách riêng <strong>Input Tokens</strong> (toàn bộ văn bản bạn gửi vào gồm chỉ dẫn hệ thống, lịch sử trò chuyện, tài liệu đính kèm và câu hỏi) với <strong>Output Tokens</strong> (những mảnh chữ mô hình tự sinh ra để trả lời).
+      </p>
+      <p>
+        Điểm khiến nhiều người mới bất ngờ là <strong>giá Output Tokens thường đắt gấp ba đến năm lần Input Tokens</strong>. Lý do nằm ngay ở bản chất phần cứng: khi đọc Input, chip GPU có thể xử lý song song toàn bộ đoạn văn bản cùng một lúc; ngược lại, khi viết Output, mô hình phải sinh tuần tự từng token một và mỗi lần như vậy lại phải quét qua hàng tỷ trọng số nên ngốn băng thông bộ nhớ và thời gian chip hơn rất nhiều. Chính vì thế, các tác vụ đọc tài liệu dài rồi tóm tắt ngắn thường rẻ hơn nhiều so với tác vụ yêu cầu AI viết ra hàng chục trang văn bản mới.
+      </p>
+      <p>
+        Nếu ứng dụng của bạn liên tục gửi kèm một phần mở đầu dài giống hệt nhau ở mọi câu hỏi — chẳng hạn một bản chỉ dẫn hệ thống kèm cuốn sổ tay quy định dài 50 trang — bạn sẽ tận dụng được cơ chế <strong>Prompt Caching</strong> (bộ nhớ đệm lời nhắc). Nhà cung cấp sẽ lưu tạm kết quả tính toán của phần mở đầu cố định đó, nên những lần hỏi sau chỉ phải trả phí <strong>Cached Input Tokens</strong>, thường rẻ hơn từ 50% đến 90% so với Input thông thường đồng thời giúp phản hồi nhanh hơn rõ rệt.
+      </p>
+
+      <h3>Nhóm 2: Khung ngữ cảnh, Độ trễ, Tốc độ và Token suy luận</h3>
+      <p>
+        Bên cạnh chi phí, bạn cần nhìn bốn chỉ số quyết định cảm giác sử dụng. Thứ nhất là <strong>Context Window</strong> (khung ngữ cảnh, ví dụ 128K, 200K hay 1 triệu token), cho biết tổng dung lượng tối đa gồm cả đầu vào lẫn đầu ra mà mô hình chứa được trong một lượt xử lý. Tuy nhiên, hãy nhớ phân biệt giới hạn trên giấy với hiệu quả thực tế, bởi nhồi quá đầy ngữ cảnh vẫn làm tăng chi phí, kéo chậm phản hồi và dễ gây giảm chú ý ở đoạn giữa.
+      </p>
+      <p>
+        Thứ hai và thứ ba là cặp chỉ số tốc độ thường bị nhầm lẫn: <strong>Latency</strong> cùng <strong>TTFT</strong> (<em>Time to First Token</em> — thời gian chờ đến mảnh chữ đầu tiên) và <strong>Throughput</strong> (thông lượng, đo bằng số token xuất ra mỗi giây). Hãy hình dung trải nghiệm ăn nhà hàng để phân biệt ngay lập tức: <strong>TTFT</strong> là thời gian từ lúc bạn gọi món cho đến khi món đầu tiên được bưng ra bàn (nếu chờ quá lâu bạn sẽ thấy ứng dụng bị đơ), còn <strong>Throughput</strong> là tốc độ các món tiếp theo được mang ra liên tục. Vì tốc độ đọc của mắt người chỉ khoảng 5 đến 10 token mỗi giây, một mô hình đạt trên 60 token mỗi giây đã mang lại cảm giác chạy chữ cực kỳ mượt cho người đọc; còn với hệ thống tự động viết mã hay xử lý hàng loạt, tốc độ càng cao càng rút ngắn tổng thời gian chờ (<em>Latency</em>).
+      </p>
+      <p>
+        Thứ tư là <strong>Reasoning Tokens</strong> (hay <em>Thinking Tokens</em> — token suy nghĩ nháp) trên các dòng mô hình suy luận sâu. Trước khi in ra câu trả lời cuối cùng cho bạn, mô hình có thể tự sinh ra hàng trăm đến hàng chục nghìn token phân tích và tự kiểm lỗi ở bên trong. Điều cực kỳ quan trọng về mặt ngân sách là <strong>những token suy nghĩ này thường được tính phí ngang bằng Output Tokens</strong> và làm tăng đáng kể thời gian chờ. Vì vậy, bạn chỉ nên bật chế độ suy luận sâu cho những bài toán thực sự phức tạp thay vì bật mặc định cho cả việc sửa lỗi chính tả một câu ngắn.
+      </p>
+
+      <h3>Nhóm 3: Các bài kiểm tra chuẩn (Benchmarks) đo điều gì?</h3>
+      <p>
+        Cuối cùng, mỗi bản tin ra mắt mô hình đều trích dẫn điểm số trên các bộ đề thi chuẩn hóa gọi là <strong>Benchmarks</strong>. Ba thước đo nổi tiếng nhất hiện nay đo ba năng lực rất khác nhau: <strong>SWE-bench Verified</strong> kiểm tra khả năng đọc hiểu kho mã nguồn thực tế và tự sửa lỗi phần mềm thành công; <strong>GPQA Diamond</strong> (<em>Graduate-Level Google-Proof Q&amp;A</em>) là bộ câu hỏi khoa học trắc nghiệm độ khó bậc tiến sĩ về vật lý, hóa học và sinh học mà ngay cả người tìm Google cũng khó tra nhanh; còn <strong>Chatbot Arena</strong> xếp hạng theo điểm <strong>Elo</strong> (tương tự hệ thống tính điểm cờ vua) bằng cách để người dùng thật chấm mù hai câu trả lời ẩn danh xem mô hình nào thuyết phục hơn.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Thông số</th>
+              <th style="width: 42%;">Ý nghĩa cốt lõi</th>
+              <th style="width: 34%;">Lưu ý thực tế khi chọn dùng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Input vs Output Tokens</strong></td>
+              <td>Input là toàn bộ chữ gửi vào; Output là phần chữ mô hình tự sinh ra.</td>
+              <td>Output thường đắt gấp 3 đến 5 lần Input vì phải sinh tuần tự từng token một.</td>
+            </tr>
+            <tr>
+              <td><strong>Cached Tokens</strong><br /><span class="tag green">Prompt Caching</span></td>
+              <td>Lưu tạm trạng thái đã tính của phần mở đầu lặp lại giống hệt nhau giữa nhiều lượt hỏi.</td>
+              <td>Giảm 50% đến 90% phí Input lặp lại và rút ngắn đáng kể thời gian chờ ban đầu.</td>
+            </tr>
+            <tr>
+              <td><strong>Đơn giá <code>$/1M tokens</code></strong></td>
+              <td>Số đô-la Mỹ trả cho mỗi một triệu token xử lý.</td>
+              <td>1 triệu token tương đương khoảng 4 đến 6 cuốn sách dày 300 trang.</td>
+            </tr>
+            <tr>
+              <td><strong>Context Window</strong></td>
+              <td>Tổng giới hạn token đầu vào và đầu ra trong một lượt xử lý.</td>
+              <td>Ngữ cảnh lớn rất tiện, nhưng nhồi quá nhiều dữ liệu thừa vẫn làm chậm và tăng chi phí.</td>
+            </tr>
+            <tr>
+              <td><strong>TTFT &amp; Latency</strong><br /><span class="tag amber">Độ trễ</span></td>
+              <td>TTFT là thời gian chờ chữ đầu tiên; Latency là tổng thời gian tới khi trả lời xong.</td>
+              <td>Trợ lý trò chuyện và giọng nói cần TTFT thật thấp (dưới 0,5 đến 1 giây) để không có cảm giác khựng.</td>
+            </tr>
+            <tr>
+              <td><strong>Throughput</strong><br /><span class="tag">tokens mỗi giây</span></td>
+              <td>Tốc độ xuất chữ liên tục sau khi token đầu tiên xuất hiện.</td>
+              <td>Từ 60 token mỗi giây trở lên là rất mượt với người đọc; hệ thống tự động cần càng cao càng tốt.</td>
+            </tr>
+            <tr>
+              <td><strong>Thinking Tokens</strong></td>
+              <td>Các token suy nghĩ nháp bên trong của chế độ suy luận sâu.</td>
+              <td>Thường tính phí như Output Tokens và kéo dài thời gian chờ, nên chỉ bật cho việc khó.</td>
+            </tr>
+            <tr>
+              <td><strong>Benchmarks</strong><br /><span class="tag purple">Đề chuẩn</span></td>
+              <td>SWE-bench (sửa lỗi phần mềm), GPQA Diamond (khoa học bậc tiến sĩ), Chatbot Arena (người dùng chấm mù tính điểm Elo).</td>
+              <td>Rất tốt để khoanh vùng ứng viên mạnh, nhưng không bao giờ thay thế việc thử trên chính dữ liệu công việc của bạn.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Practical decoding box -->
+      <div class="callout info" style="border-width: 2px; border-left-width: 6px;">
+        <div class="callout-title">Thực hành giải mã một bản tin ra mắt mô hình giả lập</div>
+        <p style="background: #ffffff; border: 1px dashed #93c5fd; border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; font-style: italic; color: #0f172a;">
+          <strong>Tin ra mắt giả lập:</strong> "Model <strong>Astra-4 Pro</strong> chính thức phát hành: Context Window 200K tokens; giá API $3.00 cho mỗi 1M input tokens ($0.30 với cached input) và $15.00 cho mỗi 1M output tokens; TTFT 0.48 giây, tốc độ 85 tokens mỗi giây; đạt 71% SWE-bench Verified và 79% GPQA Diamond; hỗ trợ chế độ Extended Thinking tùy chọn."
+        </p>
+        <p>
+          Đọc qua các thông số trên bằng con mắt hiểu bản chất, bạn sẽ rút ra bức tranh rất rõ ràng. Với <strong>Context Window 200K tokens</strong>, mô hình này đủ sức đọc trọn một báo cáo tài chính dài hàng trăm trang hoặc nhiều tệp tài liệu trong cùng một lượt hỏi. Mức giá <strong>3 đô-la đầu vào và 15 đô-la đầu ra cho mỗi triệu token</strong> đặt nó vào phân khúc cao cấp hạng trung đến cao, trong đó đầu ra đắt gấp đúng năm lần đầu vào. Tuy nhiên, điểm sáng nằm ở <strong>Prompt Caching giảm tới 90%</strong> (chỉ còn 0,30 đô-la), nên nếu bạn xây trợ lý nội bộ hỏi đáp lặp đi lặp lại trên cùng một bộ quy chuẩn công ty thì chi phí vận hành thực tế sẽ rất nhẹ nhàng.
+        </p>
+        <p>
+          Về cảm giác sử dụng, <strong>TTFT 0,48 giây</strong> nghĩa là chưa đầy nửa giây sau khi bấm gửi bạn đã thấy chữ hiện ra, còn tốc độ <strong>85 token mỗi giây</strong> nhanh gấp nhiều lần tốc độ mắt người đọc nên giao diện trò chuyện sẽ rất mượt. Điểm số <strong>71% trên SWE-bench Verified</strong> và <strong>79% trên GPQA Diamond</strong> cho thấy năng lực lập trình thực chiến và phân tích chuyên sâu rất vững. Cuối cùng, việc hỗ trợ chế độ <strong>Extended Thinking tùy chọn</strong> là một lợi thế linh hoạt: bạn có thể tắt nó ở các tác vụ nhẹ để chạy nhanh và tiết kiệm, rồi chỉ bật lên khi cần rà soát hợp đồng phức tạp hoặc phân tích bài toán tài chính nhiều tầng (kèm lưu ý rằng khi bật lên, số Output Tokens tính phí và thời gian chờ sẽ tăng theo).
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>Tổng tham số và Tham số kích hoạt: Dense Model đối chiếu Mixture of Experts (MoE)</h2>
+      <p>
+        Trước đây, khi nhìn vào tên một AI Model có gắn con số như <code>7B</code> (7 tỷ tham số) hay <code>70B</code> (70 tỷ tham số), quy luật gần như rất thẳng thắn: số tham số càng lớn thì mô hình càng hiểu biết sâu rộng, nhưng đồng thời mỗi câu trả lời cũng chạy chậm hơn và tốn kém hơn tương ứng. Ngày nay, khi đọc thông báo ra mắt các mô hình lớn, bạn sẽ thường xuyên gặp một thông số thoạt nghe khá lạ: <em>"Tổng cộng 671 tỷ tham số, nhưng mỗi token chỉ kích hoạt 37 tỷ tham số"</em>. Sự xuất hiện của hai con số tách biệt này chính là bước tiến từ kiến trúc <strong>Dense Model</strong> sang kiến trúc <strong>Mixture of Experts (MoE)</strong>.
+      </p>
+      <p>
+        Trong một <strong>Dense Model (Mô hình đặc)</strong> truyền thống, toàn bộ mạng nơ-ron hoạt động như một khối đặc thống nhất. Mỗi khi mô hình cần dự đoán chỉ một token tiếp theo, 100% các trọng số bên trong đều phải tham gia tính toán. Nói cách khác, ở Dense Model thì <strong>Total Parameters</strong> (tổng số tham số) luôn bằng đúng <strong>Active Parameters</strong> (số tham số kích hoạt cho mỗi token). Hạn chế của thiết kế này là chi phí tính toán phình to tuyến tính theo dung lượng kiến thức: cứ muốn mô hình thông minh và biết nhiều hơn, mọi câu hỏi dù đơn giản đến đâu cũng bị chậm và đắt theo.
+      </p>
+      <p>
+        Kiến trúc <strong>Mixture of Experts</strong> (viết tắt là <strong>MoE</strong> — Hỗn hợp chuyên gia) ra đời để tháo gỡ chính nút thắt đó. Thay vì bắt cả mạng nơ-ron khổng lồ luôn bật toàn bộ, kiến trúc MoE chia các tầng xử lý thành nhiều nhóm nhỏ gọi là <strong>Experts (Chuyên gia)</strong> và đặt phía trước một bộ phận điều phối gọn nhẹ gọi là <strong>Router</strong>. Khi một token đi tới, Router sẽ đọc nhanh ngữ cảnh và chỉ đánh thức một vài chuyên gia phù hợp nhất (chẳng hạn 2 trên 8 chuyên gia), trong khi các chuyên gia còn lại tạm nghỉ. Nhờ tách rời hai đại lượng, mô hình MoE vừa sở hữu kho tri thức rộng lớn tương xứng với <strong>Total Parameters</strong>, vừa giữ được tốc độ nhanh và chi phí tính toán thấp gần tương đương với con số <strong>Active Parameters</strong> nhỏ gọn.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 880 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh kiến trúc Dense Model bật 100 phần trăm tham số và Mixture of Experts chỉ bật 2 trong 8 chuyên gia mỗi token">
+          <defs>
+            <marker id="arr-moe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+            <marker id="arr-moe-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+            </marker>
+          </defs>
+
+          <!-- LEFT: DENSE MODEL -->
+          <rect x="16" y="16" width="414" height="332" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+          <text x="223" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">DENSE MODEL (Mô hình đặc)</text>
+          <text x="223" y="65" text-anchor="middle" font-size="12" fill="#475569">Mỗi token đi qua đều kích hoạt 100% mạng nơ-ron</text>
+
+          <!-- Input token Dense -->
+          <rect x="150" y="82" width="146" height="32" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+          <text x="223" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Token đầu vào</text>
+          <line x1="223" y1="114" x2="223" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr-moe)" />
+
+          <!-- Dense Block 8 active cells -->
+          <rect x="40" y="144" width="366" height="118" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <text x="223" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">TOÀN BỘ MẠNG ĐỀU SÁNG (8 trên 8 khối bật)</text>
+
+          <!-- Row 1 -->
+          <rect x="55" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="93" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="141" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="179" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="227" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="265" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="313" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="351" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+
+          <!-- Row 2 -->
+          <rect x="55" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="93" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="141" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="179" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="227" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="265" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+          <rect x="313" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <text x="351" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
+
+          <!-- Summary box Dense -->
+          <rect x="40" y="278" width="366" height="54" rx="10" fill="#ffffff" stroke="#93c5fd" />
+          <text x="223" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Total = 100 tỷ  |  Active = 100 tỷ (100%)</text>
+          <text x="223" y="319" text-anchor="middle" font-size="11.5" fill="#64748b">Kiến thức rộng, nhưng mỗi token tính nặng và đắt</text>
+
+          <!-- RIGHT: MOE MODEL -->
+          <rect x="450" y="16" width="414" height="332" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8" />
+          <text x="657" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">MIXTURE OF EXPERTS (MoE)</text>
+          <text x="657" y="65" text-anchor="middle" font-size="12" fill="#334155">Router chỉ bật 2 trên 8 chuyên gia phù hợp nhất</text>
+
+          <!-- Input + Router -->
+          <rect x="470" y="82" width="128" height="32" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5" />
+          <text x="534" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Token đầu vào</text>
+          <line x1="598" y1="98" x2="626" y2="98" stroke="#15803d" stroke-width="2" marker-end="url(#arr-moe-green)" />
+
+          <rect x="632" y="79" width="212" height="38" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8" />
+          <text x="738" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ROUTER (Bộ điều phối)</text>
+          <text x="738" y="111" text-anchor="middle" font-size="10.5" fill="#78350f">Chọn Chuyên gia #2 và #7</text>
+
+          <!-- Arrows from Router to active experts -->
+          <path d="M 702 117 L 614 162" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
+          <path d="M 744 117 L 702 212" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
+
+          <!-- MoE Block 8 experts (2 active, 6 sleeping) -->
+          <rect x="470" y="144" width="374" height="118" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.8" />
+          <!-- Row 1 -->
+          <rect x="482" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="522" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 1</text>
+          <text x="522" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <rect x="572" y="162" width="80" height="36" rx="6" fill="#16a34a" />
+          <text x="612" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Expert 2</text>
+          <text x="612" y="191" text-anchor="middle" font-size="9.5" fill="#dcfce7">ĐANG BẬT</text>
+
+          <rect x="662" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="702" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 3</text>
+          <text x="702" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <rect x="752" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="792" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 4</text>
+          <text x="792" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <!-- Row 2 -->
+          <rect x="482" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="522" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 5</text>
+          <text x="522" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <rect x="572" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="612" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 6</text>
+          <text x="612" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <rect x="662" y="210" width="80" height="36" rx="6" fill="#16a34a" />
+          <text x="702" y="226" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Expert 7</text>
+          <text x="702" y="239" text-anchor="middle" font-size="9.5" fill="#dcfce7">ĐANG BẬT</text>
+
+          <rect x="752" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
+          <text x="792" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 8</text>
+          <text x="792" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+
+          <!-- Summary box MoE -->
+          <rect x="470" y="278" width="374" height="54" rx="10" fill="#ffffff" stroke="#86efac" />
+          <text x="657" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Total = 100 tỷ  |  Active = 25 tỷ (25%)</text>
+          <text x="657" y="319" text-anchor="middle" font-size="11.5" fill="#334155">Kiến thức như 100 tỷ, tốc độ gần bằng 25 tỷ</text>
+        </svg>
+        <div class="visual-caption">Hãy hình dung MoE như một bệnh viện đa khoa có 100 bác sĩ (Total Parameters): khi bạn đi khám răng, quầy điều phối (Router) chỉ mời đúng 2 bác sĩ nha khoa (Active Parameters) nên nhanh và tiết kiệm hơn rất nhiều so với bắt cả 100 bác sĩ cùng ngồi khám một ca.</div>
+      </div>
+
+      <div class="note-small">
+        <strong>Đánh đổi phần cứng ít người để ý của MoE:</strong> Dù mỗi token chỉ chạy tính toán trên số <strong>Active Parameters</strong> nên rất nhanh và tiết kiệm điện, máy chủ vẫn buộc phải nạp sẵn <strong>toàn bộ Total Parameters</strong> vào bộ nhớ <strong>VRAM</strong> (<em>Video Random Access Memory</em> — bộ nhớ tốc độ cao ngay trên chip GPU) vì hệ thống không thể biết trước token kế tiếp sẽ cần gọi chuyên gia nào. Do đó, nếu một doanh nghiệp muốn tự triển khai mô hình MoE khổng lồ trên máy chủ riêng (<em>self-host</em>), họ vẫn phải đầu tư dung lượng bộ nhớ GPU rất lớn.
+      </div>
+    </section>
+
+    <section class="card" id="sec-6">
+      <div class="section-label">Phần 6</div>
+      <h2>Phân biệt năm dòng AI Model phổ biến hiện nay</h2>
+      <p>
+        Trong công việc hằng ngày, nhiều người quen đồng nhất cụm từ "AI Model" với những khung trò chuyện gõ chữ. Tuy nhiên, hệ sinh thái AI thực tế gồm <strong>năm dòng mô hình chuyên biệt</strong> cho những dạng dữ liệu đầu vào và đầu ra hoàn toàn khác nhau. Chọn đúng dòng mô hình ngay từ đầu sẽ giúp bài toán vừa chính xác vừa tiết kiệm chi phí gấp nhiều lần.
+      </p>
+      <p>
+        Quen thuộc nhất là dòng thứ nhất — <strong>Mô hình ngôn ngữ lớn (LLM — Large Language Model)</strong> thuộc nhánh <strong>xử lý ngôn ngữ tự nhiên (NLP — Natural Language Processing)</strong>. Dòng này nhận văn bản hoặc mã nguồn, rồi suy luận và sinh ra văn bản cho những việc như tóm tắt báo cáo, dịch thuật, viết mã hay lập kế hoạch. Dòng thứ hai là <strong>Mô hình thị giác (Vision Model)</strong>, nơi người dùng rất hay nhầm lẫn giữa hai nhánh ngược chiều nhau. Nhánh <strong>VLM</strong> (<em>Vision-Language Model</em> — mô hình kết hợp nhìn ảnh và hiểu ngôn ngữ) nhận hình ảnh đầu vào như hóa đơn, biểu đồ doanh thu hay ảnh chụp lỗi giao diện rồi giải thích bằng chữ. Ngược lại, nhánh <strong>tạo ảnh (Image Generation)</strong> thường dùng kỹ thuật khử nhiễu từng bước như <em>Diffusion</em> hay <em>Flow Matching</em> để nhận một câu mô tả chữ rồi vẽ ra bức ảnh hoàn toàn mới. Nhiều ứng dụng trò chuyện hiện đại đặt cả hai tính năng trong cùng một khung chat, khiến ta dễ tưởng chúng là một, nhưng đằng sau thường là hai cơ chế khác hẳn nhau.
+      </p>
+      <p>
+        Dòng thứ ba là <strong>Mô hình âm thanh và giọng nói (Audio và Speech Model)</strong>, bao gồm mô hình nghe chuyển giọng nói thành chữ (<strong>STT</strong> — <em>Speech-to-Text</em>) dùng để chép biên bản họp, mô hình đọc chuyển chữ thành giọng nói tự nhiên (<strong>TTS</strong> — <em>Text-to-Speech</em>) dùng cho lồng tiếng, và thế hệ mới nhận trực tiếp giọng nói rồi đáp lại bằng giọng nói (<strong>Speech-to-Speech</strong>). Trước đây, để trò chuyện bằng giọng nói với AI, hệ thống phải ghép nối ba mô hình rời rạc theo chuỗi nghe đổi ra chữ, đưa cho LLM trả lời rồi mới đọc lại thành tiếng, khiến phản hồi vừa chậm vừa mất sạch sắc thái cảm xúc. Để vượt qua giới hạn đó, dòng thứ tư là <strong>Mô hình đa phương thức bản địa (Native Multimodal)</strong> ra đời: ngay từ quá trình huấn luyện, một bộ não duy nhất đã học cách hiểu trực tiếp văn bản, hình ảnh, sóng âm thanh và video trong cùng một không gian biểu diễn, nhờ vậy phản hồi liền mạch hơn và cảm nhận được cả ngữ điệu gấp gáp hay mỉa mai trong giọng nói.
+      </p>
+      <p>
+        Cuối cùng, dòng thứ năm thường đứng lặng lẽ phía sau hậu trường nhưng lại là xương sống của hầu hết các hệ thống hỏi đáp tài liệu doanh nghiệp: <strong>Embedding Model (Mô hình nhúng ngữ nghĩa)</strong>. Khác với bốn dòng trên, Embedding Model hoàn toàn không biết trò chuyện hay viết văn. Việc duy nhất của nó là nhận một câu chữ hoặc đoạn tài liệu rồi nén ý nghĩa thành một danh sách hàng trăm đến hàng nghìn con số tọa độ gọi là <strong>vector</strong>. Điểm kỳ diệu là hai câu khác hẳn mặt chữ nhưng gần nghĩa — ví dụ <em>"chính sách hoàn tiền khi hủy đơn"</em> và <em>"khách đổi ý muốn lấy lại tiền"</em> — sẽ được đặt vào hai tọa độ nằm sát cạnh nhau. Nhờ đó, doanh nghiệp có thể thực hiện <strong>tìm kiếm theo ý nghĩa (Semantic Search)</strong> để lọc đúng ba đoạn tài liệu liên quan nhất trong kho 100.000 văn bản chỉ trong vài mili-giây, sau đó mới gửi ba đoạn ấy cho LLM đọc và tổng hợp câu trả lời. Sự kết hợp hai bước này chính là nền tảng của kỹ thuật <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em> — tạo sinh tăng cường bằng truy xuất tài liệu).
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 920 442" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ phân loại 5 dòng AI Model: LLM, Vision, Audio, Native Multimodal và Embedding Model">
+          <defs>
+            <marker id="arr-m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+
+          <text x="460" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">BẢN ĐỒ 5 DÒNG AI MODEL PHỔ BIẾN (ĐẦU VÀO, DÒNG MÔ HÌNH VÀ ĐẦU RA)</text>
+
+          <!-- Row 1: LLM -->
+          <rect x="18" y="42" width="180" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+          <text x="108" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Đầu vào: Văn bản, mã</text>
+          <text x="108" y="88" text-anchor="middle" font-size="10.5" fill="#475569">Prompt, tài liệu, email</text>
+          <line x1="198" y1="75" x2="220" y2="75" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="42" width="256" height="66" rx="10" fill="#2563eb" />
+          <text x="354" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">1. Mô hình ngôn ngữ (LLM)</text>
+          <text x="354" y="88" text-anchor="middle" font-size="10.8" fill="#dbeafe">Hiểu ngôn ngữ, suy luận và sinh chữ</text>
+          <line x1="482" y1="75" x2="504" y2="75" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="42" width="392" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="526" y="65" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Văn bản, phân tích, mã nguồn</text>
+          <text x="526" y="83" font-size="10.8" fill="#475569">Ví dụ: Tóm tắt báo cáo, dịch thuật, viết mã nguồn,</text>
+          <text x="526" y="98" font-size="10.8" fill="#475569">soạn email và lập kế hoạch công việc.</text>
+
+          <!-- Row 2: Vision (2 branches) -->
+          <rect x="18" y="120" width="180" height="70" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6" />
+          <text x="108" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Đầu vào: Ảnh kèm chữ</text>
+          <text x="108" y="167" text-anchor="middle" font-size="10.5" fill="#475569">hoặc câu mô tả (tạo ảnh)</text>
+          <line x1="198" y1="155" x2="220" y2="155" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="120" width="256" height="70" rx="10" fill="#7c3aed" />
+          <text x="354" y="143" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">2. Mô hình thị giác (2 nhánh)</text>
+          <text x="354" y="161" text-anchor="middle" font-size="10.6" fill="#ede9fe">VLM (nhìn ảnh, hiểu ra chữ) khác hẳn</text>
+          <text x="354" y="177" text-anchor="middle" font-size="10.6" fill="#ede9fe">Image Generation (vẽ ảnh mới từ chữ)</text>
+          <line x1="482" y1="155" x2="504" y2="155" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="120" width="392" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="526" y="143" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Phân tích chữ (VLM) hoặc Ảnh mới</text>
+          <text x="526" y="161" font-size="10.8" fill="#475569">VLM đọc hóa đơn, biểu đồ; còn Image Generation</text>
+          <text x="526" y="177" font-size="10.8" fill="#475569">tạo banner, minh họa và chỉnh sửa ảnh sản phẩm.</text>
+
+          <!-- Row 3: Audio / Speech -->
+          <rect x="18" y="202" width="180" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6" />
+          <text x="108" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Đầu vào: Giọng nói, chữ</text>
+          <text x="108" y="249" text-anchor="middle" font-size="10.5" fill="#475569">Tệp ghi âm, micro, kịch bản</text>
+          <line x1="198" y1="236" x2="220" y2="236" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="202" width="256" height="68" rx="10" fill="#d97706" />
+          <text x="354" y="225" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">3. Âm thanh &amp; Giọng nói</text>
+          <text x="354" y="243" text-anchor="middle" font-size="10.6" fill="#fef3c7">STT (nghe ra chữ), TTS (chữ ra giọng)</text>
+          <text x="354" y="259" text-anchor="middle" font-size="10.6" fill="#fef3c7">và đối thoại trực tiếp bằng giọng nói</text>
+          <line x1="482" y1="236" x2="504" y2="236" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="202" width="392" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="526" y="225" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Bản chép lời hoặc Giọng đọc tự nhiên</text>
+          <text x="526" y="243" font-size="10.8" fill="#475569">Ví dụ: Chép biên bản cuộc họp, lồng tiếng video,</text>
+          <text x="526" y="259" font-size="10.8" fill="#475569">trợ lý tổng đài trả lời khách hàng qua điện thoại.</text>
+
+          <!-- Row 4: Native Multimodal -->
+          <rect x="18" y="282" width="180" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6" />
+          <text x="108" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Đầu vào: Chữ, ảnh,</text>
+          <text x="108" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">âm thanh và video</text>
+          <line x1="198" y1="315" x2="220" y2="315" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="282" width="256" height="66" rx="10" fill="#15803d" />
+          <text x="354" y="308" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">4. Đa phương thức bản địa</text>
+          <text x="354" y="328" text-anchor="middle" font-size="10.6" fill="#dcfce7">Native Multimodal (hiểu chung trong 1 não)</text>
+          <line x1="482" y1="315" x2="504" y2="315" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="282" width="392" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="526" y="305" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Phản hồi đa phương thức liền mạch</text>
+          <text x="526" y="323" font-size="10.8" fill="#475569">Ví dụ: Xem trực tiếp video bài giảng kèm giọng nói</text>
+          <text x="526" y="338" font-size="10.8" fill="#475569">rồi tóm tắt và phân tích ngay mà không qua bước trung gian.</text>
+
+          <!-- Row 5: Embedding Model -->
+          <rect x="18" y="360" width="180" height="68" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6" />
+          <text x="108" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Đầu vào: Đoạn văn,</text>
+          <text x="108" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">tài liệu hoặc câu hỏi</text>
+          <line x1="198" y1="394" x2="220" y2="394" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="360" width="256" height="68" rx="10" fill="#0284c7" />
+          <text x="354" y="387" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">5. Mô hình nhúng (Embedding)</text>
+          <text x="354" y="407" text-anchor="middle" font-size="10.6" fill="#e0f2fe">Biến ngữ nghĩa thành tọa độ số (Vector)</text>
+          <line x1="482" y1="394" x2="504" y2="394" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="360" width="392" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="526" y="383" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Chuỗi tọa độ [0.12, -0.84, 0.45, ...]</text>
+          <text x="526" y="401" font-size="10.8" fill="#475569">Không dùng để trò chuyện! Dùng tìm kiếm theo ý nghĩa</text>
+          <text x="526" y="417" font-size="10.8" fill="#475569">(Semantic Search) làm nền tảng cho kỹ thuật RAG.</text>
+        </svg>
+        <div class="visual-caption">Chọn đúng dòng mô hình theo đúng dạng dữ liệu đầu vào giúp bài toán giải quyết nhanh, chính xác và tiết kiệm hơn gấp nhiều lần.</div>
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Giới hạn của riêng Model &amp; Cầu nối sang Bài 04</div>
+      <h2>Đã có AI Model mạnh nhất rồi, vì sao kết quả làm việc vẫn hay lệch chuẩn?</h2>
+      <p>
+        Qua bài học này, bạn đã biết cách đánh giá sức mạnh, chi phí và chọn đúng dòng AI Model cho công việc. Tuy nhiên, ngay cả khi hai đội ngũ cùng thuê chung một AI Model đắt giá nhất thị trường, chất lượng bản rà soát hợp đồng hay báo cáo tổng kết tuần giữa hai bên vẫn có thể cách xa nhau một trời một vực. Nguyên nhân là trọng số của mô hình chỉ chứa tri thức phổ quát của nhân loại chứ không tự biết quy trình vận hành chuẩn, tiêu chí chấm đạt hay giọng văn nội bộ của công ty bạn. Để biến một mô hình đa năng thành chuyên gia đúng chuẩn phòng ban mà không phải tốn tiền huấn luyện lại trọng số, ta bước sang lớp kiến trúc thứ hai ở Bài 04: <strong>Skill</strong>.
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Hãy tự diễn đạt lại bằng lời của mình trước khi mở từng mục để đối chiếu phần tóm tắt và mẹo ghi nhớ.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích 4 trụ cột huấn luyện AI Model và sự khác nhau giữa Pre-training với Post-training</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Để huấn luyện một AI Model hiện đại cần đủ bốn trụ cột gồm dữ liệu sạch (Data), hàng chục nghìn chip tính toán chuyên dụng như GPU hoặc TPU (Compute), thuật toán cùng đội ngũ nghiên cứu (Algorithms &amp; Talent), và điện năng cùng hạ tầng làm mát, mạng quang (Energy &amp; Infrastructure). Giai đoạn <strong>Pre-training</strong> nạp tri thức nền từ hàng nghìn tỷ token để tạo ra <em>Base Model</em>, sau đó giai đoạn <strong>Post-training</strong> (gồm tinh chỉnh SFT, học tăng cường từ phản hồi con người RLHF và huấn luyện suy luận Reasoning RL) rèn Base Model thành trợ lý biết nghe chỉ dẫn, an toàn và biết suy luận nhiều bước.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy nhớ bốn chữ cái <strong>D-C-A-E</strong> ứng với Data, Compute, Algorithms và Energy. Pre-training giống như đọc hết thư viện để thành học giả thô, còn Post-training giống như đào tạo nghề để trở thành cộng sự biết lắng nghe và biết suy luận.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích 6 nguồn dữ liệu huấn luyện chính của các AI Model hiện đại</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Sáu nguồn dữ liệu bổ trợ cho nhau gồm web công khai đã lọc rác, sách cùng mã nguồn và bài báo khoa học giàu tính logic, dữ liệu mua bản quyền từ đối tác xuất bản, dữ liệu tổng hợp có kiểm chứng (Synthetic Data), dữ liệu phản hồi và chấm điểm của chuyên gia cho giai đoạn hậu huấn luyện, và dữ liệu từ nền tảng độc quyền của từng hệ sinh thái.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Web mở mang lại độ rộng kiến thức, sách và mã nguồn tạo độ sâu tư duy logic, dữ liệu tổng hợp cùng chuyên gia nâng trần suy luận và sự tinh tế, còn dữ liệu cấp phép cùng dữ liệu nền tảng tạo lợi thế khác biệt khó sao chép.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích lợi thế cạnh tranh đặc thù của các hãng AI hàng đầu hiện nay</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Google tự chủ chip TPU, dữ liệu Search cùng YouTube và kênh phân phối Workspace, Android. OpenAI nắm vòng lặp người dùng ChatGPT khổng lồ cùng hạ tầng hợp tác với Microsoft Azure và NVIDIA. Anthropic theo chiến lược đa chip (Trainium, TPU, GPU) và tập trung sâu vào lập trình, AI Agent cùng an toàn. Meta đẩy mạnh chiến lược mở trọng số (open-weights) với dòng Llama cùng cụm GPU lớn. xAI khai thác tin tức thời gian thực từ nền tảng X và siêu cụm Colossus. Còn DeepSeek tạo đột phá bằng tối ưu thuật toán, kiến trúc MoE, chi phí rất thấp và mở trọng số.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy gắn cho mỗi hãng một dấu ấn riêng: Google là chip TPU và hệ sinh thái tỷ người dùng; OpenAI là vòng lặp sản phẩm ChatGPT; Anthropic là lập trình, Agent và đa đám mây; Meta là trọng số mở quy mô lớn; xAI là tin tức thời gian thực trên X; còn DeepSeek là hiệu quả thuật toán với chi phí siêu thấp.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích các thuật ngữ Performance &amp; Pricing để tự đọc tin ra mắt model</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Giá API được tính theo đô-la trên mỗi một triệu token, trong đó Output Tokens thường đắt gấp ba đến năm lần Input Tokens, còn Prompt Caching (Cached Input) giảm 50% đến 90% chi phí cho phần mở đầu lặp lại. TTFT là thời gian chờ tới chữ đầu tiên, còn Throughput là tốc độ xuất chữ liên tục. Thinking Tokens trong chế độ suy luận sâu vẫn tính phí như Output và kéo dài độ trễ. Các bài kiểm tra chuẩn như SWE-bench, GPQA Diamond hay Chatbot Arena là tham khảo ban đầu, không thay thế kiểm thử trên bài toán thực tế.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ẩn dụ nhà hàng:</strong> TTFT là thời gian chờ món đầu tiên bưng ra bàn; Throughput là tốc độ dọn các món tiếp theo; Cached Input là khách quen gọi lại thực đơn cũ nên bếp không phải sơ chế lại từ đầu; còn Thinking Tokens là công sức đầu bếp nghĩ công thức trước khi mang món ra.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích Total Parameters vs Active Parameters giữa Dense Model và MoE</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Dense Model kích hoạt 100% tham số cho mọi token nên Total Parameters bằng Active Parameters, khiến mô hình càng lớn càng chậm và đắt. Ngược lại, kiến trúc Mixture of Experts (MoE) dùng một Router để chỉ kích hoạt một vài chuyên gia phù hợp nhất cho từng token, nhờ vậy giữ được kho kiến thức của Total Parameters nhưng tốc độ và chi phí tính toán lại gần với Active Parameters (dù vẫn cần đủ bộ nhớ VRAM để nạp sẵn toàn bộ chuyên gia).</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ẩn dụ bệnh viện:</strong> Total Parameters giống như tổng số bác sĩ trong bệnh viện (quyết định độ rộng chuyên môn và diện tích phòng ốc hay VRAM cần có), còn Active Parameters là số bác sĩ trực tiếp ngồi khám cho một bệnh nhân (quyết định tốc độ và chi phí mỗi lượt).</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích sự khác nhau giữa 5 dòng AI Model phổ biến hiện nay</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> LLM chuyên xử lý văn bản và suy luận; Vision Model tách làm hai nhánh ngược chiều là VLM (nhìn ảnh hiểu nghĩa ra chữ) và Image Generation (vẽ ảnh mới từ chữ); Audio và Speech Model đảm nhiệm nghe thành chữ (STT), đọc chữ thành giọng (TTS) và đối thoại thoại trực tiếp; Native Multimodal hiểu chung văn bản, ảnh, âm thanh và video ngay trong một mô hình thống nhất; còn Embedding Model chuyển ý nghĩa văn bản thành tọa độ vector số để tìm kiếm theo nghĩa (Semantic Search) và làm nền cho kỹ thuật RAG.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo công việc:</strong> Viết lách và suy luận dùng LLM; đọc hóa đơn và biểu đồ dùng VLM; vẽ ảnh minh họa dùng Image Generation; chép biên bản họp hoặc lồng tiếng dùng Audio; xem video kèm giọng nói liền mạch dùng Native Multimodal; còn tìm tài liệu đúng ý nghĩa trong kho lớn dùng Embedding Model.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (16 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/16 • Đã trả lời: 0/16</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = [
+      {
+        question: "Bốn trụ cột cốt lõi cần có để huấn luyện một AI Model tiên phong hiện nay là gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Giao diện đẹp, tên thương hiệu dễ nhớ, chiến dịch truyền thông và số lượng nhân viên bán hàng.",
+            explanation: "Đây là yếu tố tiếp thị sản phẩm, không phải nền tảng kỹ thuật để huấn luyện trọng số của một AI Model."
+          },
+          {
+            text: "Dữ liệu (Data), năng lực tính toán phần cứng (Compute GPU và TPU), thuật toán cùng nhân tài, và điện năng cùng hạ tầng trung tâm dữ liệu.",
+            explanation: "Thiếu bất kỳ trụ cột nào trong bốn yếu tố này (nhiên liệu dữ liệu, chip tính toán, kiến trúc và đội ngũ tối ưu, hoặc điện năng và làm mát) đều không thể huấn luyện mô hình quy mô lớn."
+          },
+          {
+            text: "Chỉ cần thật nhiều ổ cứng lưu trữ thông thường và một đường truyền Wi-Fi gia đình tốc độ cao.",
+            explanation: "Huấn luyện mô hình cần hàng chục nghìn bộ xử lý ma trận chuyên dụng (GPU hoặc TPU) nối mạng quang siêu tốc và nguồn điện hàng trăm megawatt, không thể dùng ổ cứng hay Wi-Fi thông thường."
+          },
+          {
+            text: "Chỉ cần thuật toán hay; nếu thuật toán đủ tốt thì hoàn toàn không cần dữ liệu hay phần cứng chuyên dụng.",
+            explanation: "Thuật toán giúp tiết kiệm năng lực tính toán và học hiệu quả hơn rất nhiều, nhưng vẫn bắt buộc phải có dữ liệu đầu vào và hạ tầng phần cứng để huấn luyện."
+          }
+        ]
+      },
+      {
+        question: "Sự khác biệt cơ bản nhất giữa giai đoạn Pre-training và Post-training là gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Pre-training dùng để dạy AI vẽ ảnh, còn Post-training dùng để dạy AI viết tiếng Việt.",
+            explanation: "Cả hai giai đoạn đều áp dụng cho quá trình hình thành năng lực ngôn ngữ và đa phương thức, không phân chia theo kiểu ảnh và tiếng Việt."
+          },
+          {
+            text: "Pre-training diễn ra trên máy tính của người dùng, còn Post-training diễn ra trên máy chủ của hãng.",
+            explanation: "Cả Pre-training và Post-training đều do nhà phát triển mô hình thực hiện trên hạ tầng máy chủ trước khi phát hành sản phẩm cho người dùng."
+          },
+          {
+            text: "Pre-training giúp Base Model nạp tri thức nền và quy luật ngôn ngữ từ hàng nghìn tỷ token; Post-training rèn Base Model thành trợ lý biết làm theo chỉ dẫn, an toàn và biết suy luận.",
+            explanation: "Pre-training tạo ra kho tri thức thô (Base Model), còn Post-training (SFT, RLHF và Reasoning RL) định hình cách giao tiếp, tính hữu ích, độ an toàn và năng lực suy luận nhiều bước."
+          },
+          {
+            text: "Post-training tốn nhiều điện năng và thời gian gấp 100 lần so với Pre-training.",
+            explanation: "Ngược lại, Pre-training trên hàng nghìn tỷ token thường chiếm phần lớn tổng ngân sách tính toán ban đầu (dù Reasoning RL hiện nay đang ngày càng được đầu tư mạnh hơn)."
+          }
+        ]
+      },
+      {
+        question: "Nếu bạn tương tác trực tiếp với một Base Model (vừa xong Pre-training, chưa qua Post-training) bằng câu hỏi 'Liệt kê 3 thành phố lớn của Nhật Bản', điều gì rất dễ xảy ra?",
+        correct: 0,
+        options: [
+          {
+            text: "Mô hình có thể tự viết tiếp các câu hỏi tương tự như 'Liệt kê 3 thành phố lớn của Hàn Quốc. Liệt kê 3 thành phố lớn của Pháp...' thay vì trả lời trực tiếp như một trợ lý.",
+            explanation: "Vì Base Model chỉ được huấn luyện để đoán văn bản tiếp theo có xác suất cao nhất (như nối tiếp một danh sách đề kiểm tra), nó chưa qua SFT và RLHF để hiểu vai trò trợ lý hỏi đáp."
+          },
+          {
+            text: "Mô hình hoàn toàn không biết nước Nhật Bản tồn tại vì chưa học kiến thức địa lý.",
+            explanation: "Kiến thức địa lý và tri thức thế giới đã được nạp rất đầy đủ ngay trong giai đoạn Pre-training."
+          },
+          {
+            text: "Mô hình sẽ tự động mở trình duyệt web để tìm kiếm Wikipedia.",
+            explanation: "Base Model chỉ dự đoán token tiếp theo; khả năng dùng công cụ tìm kiếm đòi hỏi Post-training và lớp phần mềm bao quanh (Harness) hỗ trợ."
+          },
+          {
+            text: "Mô hình sẽ từ chối trả lời vì cho rằng câu hỏi vi phạm chính sách an toàn.",
+            explanation: "Các quy tắc từ chối và căn chỉnh an toàn chủ yếu được hình thành ở giai đoạn Post-training (RLHF), không phải ở Base Model."
+          }
+        ]
+      },
+      {
+        question: "Vì sao các phòng thí nghiệm AI hiện nay đầu tư rất mạnh vào dữ liệu tổng hợp (Synthetic Data) có kiểm chứng?",
+        correct: 3,
+        options: [
+          {
+            text: "Vì dữ liệu tổng hợp không cần kiểm lọc gì cả, cứ sinh ra bao nhiêu là đưa vào huấn luyện bấy nhiêu.",
+            explanation: "Nếu đưa dữ liệu tổng hợp không kiểm lọc vào huấn luyện lặp đi lặp lại sẽ dễ gây thoái hóa chất lượng (model collapse); khâu kiểm chứng mới là chìa khóa."
+          },
+          {
+            text: "Vì dữ liệu tổng hợp hoàn toàn thay thế được nhu cầu sử dụng GPU và điện năng.",
+            explanation: "Tạo và huấn luyện trên dữ liệu tổng hợp vẫn cần rất nhiều năng lực tính toán từ GPU hoặc TPU."
+          },
+          {
+            text: "Vì văn bản do con người viết trên sách báo hoàn toàn không còn giá trị gì với AI nữa.",
+            explanation: "Dữ liệu chất lượng cao do con người viết vẫn là nền móng không thể thay thế để AI học ngôn ngữ tự nhiên và tri thức thế giới."
+          },
+          {
+            text: "Vì nguồn văn bản chất lượng cao có sẵn trên web mở dần chạm trần, còn Synthetic Data có kiểm chứng (như bài toán hay mã nguồn có lời giải đúng) giúp mở rộng quy mô rèn suy luận.",
+            explanation: "Khi dữ liệu công khai chất lượng cao bị hữu hạn, việc tạo thêm hàng triệu ví dụ suy luận có kiểm tra đúng sai tự động giúp nâng trần thông minh của mô hình rõ rệt."
+          }
+        ]
+      },
+      {
+        question: "Nguồn dữ liệu nào đóng vai trò đặc biệt quan trọng trong việc rèn tư duy cấu trúc và năng lực suy luận logic chặt chẽ cho AI Model?",
+        correct: 1,
+        options: [
+          {
+            text: "Các bình luận quảng cáo và tin rác thu thập ngẫu nhiên từ web mở.",
+            explanation: "Tin rác và nội dung lặp làm giảm chất lượng mô hình và luôn phải bị lọc bỏ càng sạch càng tốt."
+          },
+          {
+            text: "Mã nguồn (code), bài báo khoa học, sách giáo trình và các bộ bài tập suy luận có lời giải từng bước.",
+            explanation: "Những nguồn này có mật độ logic và tính nhất quán rất cao, giúp mô hình học cách lập luận mạch lạc và giải quyết vấn đề từng bước."
+          },
+          {
+            text: "Chỉ cần danh sách từ điển đơn lẻ không có câu văn hay ngữ cảnh.",
+            explanation: "Danh sách từ rời rạc không giúp mô hình học được lập luận, cấu trúc văn bản hay quan hệ nhân quả."
+          },
+          {
+            text: "Các tệp ảnh độ phân giải thấp không có mô tả đi kèm.",
+            explanation: "Ảnh không có ngữ cảnh văn bản không giúp rèn lập luận logic bằng ngôn ngữ."
+          }
+        ]
+      },
+      {
+        question: "Lợi thế phần cứng đặc trưng nhất giúp Google tạo ra khác biệt dài hạn trong cuộc đua AI so với nhiều đối thủ là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Tự thiết kế dòng chip AI chuyên dụng (TPU) qua nhiều thế hệ, giúp tự chủ hạ tầng và tối ưu chi phí vận hành ở quy mô lớn.",
+            explanation: "Trong khi phần lớn đối thủ phụ thuộc lớn vào nguồn cung và biên lợi nhuận chip của NVIDIA, Google chủ động được toàn bộ chuỗi từ chip TPU đến trung tâm dữ liệu và phần mềm."
+          },
+          {
+            text: "Google không sử dụng bất kỳ trung tâm dữ liệu nào mà huấn luyện Gemini trên điện thoại người dùng.",
+            explanation: "Huấn luyện các mô hình tiên phong như Gemini đòi hỏi siêu cụm TPU khổng lồ trong các trung tâm dữ liệu của Google."
+          },
+          {
+            text: "Google là công ty duy nhất trên thế giới được phép mua chip của NVIDIA.",
+            explanation: "NVIDIA bán chip cho rất nhiều công ty như Microsoft, OpenAI, Meta, xAI và AWS; lợi thế riêng của Google là tự phát triển chip TPU song song."
+          },
+          {
+            text: "Google chỉ huấn luyện mô hình bằng văn bản Wikipedia để tiết kiệm chi phí lưu trữ.",
+            explanation: "Ngược lại, Google tận dụng lợi thế dữ liệu đa phương thức khổng lồ từ Search, YouTube và hệ sinh thái sản phẩm rộng lớn."
+          }
+        ]
+      },
+      {
+        question: "Điểm nổi bật trong chiến lược cạnh tranh của DeepSeek gây chú ý mạnh trên toàn thị trường AI là gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Độc quyền dữ liệu video lớn nhất thế giới từ một nền tảng chia sẻ video tỷ người dùng.",
+            explanation: "Đó là lợi thế của Google với nền tảng YouTube, không phải của DeepSeek."
+          },
+          {
+            text: "Đóng kín hoàn toàn trọng số và bán API với mức giá cao nhất thị trường.",
+            explanation: "Ngược lại hoàn toàn: DeepSeek công bố mở trọng số (open-weights) và định giá API cực kỳ thấp."
+          },
+          {
+            text: "Đột phá về hiệu quả thuật toán, kiến trúc MoE và tối ưu hệ thống giúp đạt chất lượng cao với chi phí huấn luyện và suy luận thấp, kết hợp chiến lược open-weights.",
+            explanation: "DeepSeek cho thấy tối ưu sâu ở tầng thuật toán và kỹ thuật hệ thống có thể giảm mạnh chi phí tính toán, đồng thời mở trọng số tạo áp lực cạnh tranh toàn ngành."
+          },
+          {
+            text: "Sở hữu nền tảng mạng xã hội X để lấy tin tức thời gian thực.",
+            explanation: "Lợi thế dữ liệu thời gian thực từ mạng xã hội X thuộc về xAI với dòng Grok."
+          }
+        ]
+      },
+      {
+        question: "So sánh chiến lược của Anthropic và Meta, nhận định nào sau đây là CHÍNH XÁC?",
+        correct: 3,
+        options: [
+          {
+            text: "Anthropic chỉ phát hành open-weights miễn phí, còn Meta chỉ bán API đóng kín.",
+            explanation: "Bị đảo ngược hoàn toàn: Meta dẫn đầu hướng mở trọng số (Llama), còn Anthropic cung cấp các mô hình thương mại (Claude) qua API và sản phẩm."
+          },
+          {
+            text: "Cả Anthropic và Meta đều chỉ dùng duy nhất một nhà cung cấp đám mây là Azure.",
+            explanation: "Anthropic theo chiến lược đa đám mây và đa chip (AWS Trainium, Google TPU và NVIDIA GPU), còn Meta tự xây dựng các cụm GPU riêng quy mô khổng lồ."
+          },
+          {
+            text: "Anthropic chỉ tập trung tạo ảnh nghệ thuật, không chú trọng lập trình hay doanh nghiệp.",
+            explanation: "Anthropic nổi tiếng hàng đầu về năng lực lập trình, AI Agent và ứng dụng tri thức doanh nghiệp."
+          },
+          {
+            text: "Anthropic theo chiến lược đa hạ tầng (Trainium, TPU, GPU) và tập trung sâu vào lập trình, AI Agent cùng an toàn; còn Meta đẩy mạnh open-weights (Llama) cùng cụm GPU lớn và hệ sinh thái mạng xã hội.",
+            explanation: "Đây là tóm tắt chính xác điểm khác biệt về hạ tầng và chiến lược thị trường của hai hãng."
+          }
+        ]
+      },
+      {
+        question: "Vì sao trong bảng giá API của hầu hết các AI Model, giá Output Tokens thường đắt gấp 3 đến 5 lần Input Tokens?",
+        correct: 1,
+        options: [
+          {
+            text: "Vì nhà cung cấp muốn khuyến khích người dùng gửi thật nhiều văn bản rác vào đầu vào.",
+            explanation: "Chênh lệch giá xuất phát từ bản chất chi phí phần cứng khi tính toán, không phải để khuyến khích gửi rác."
+          },
+          {
+            text: "Vì Input có thể xử lý song song trong một lượt, còn Output phải sinh tuần tự từng token một qua toàn bộ mạng trọng số nên tốn tài nguyên và thời gian chip hơn nhiều.",
+            explanation: "Quá trình đọc đầu vào tận dụng tối đa khả năng tính song song của GPU, còn quá trình sinh đầu ra phải đọc lại trọng số cho từng token liên tiếp nên bị nghẽn băng thông bộ nhớ."
+          },
+          {
+            text: "Vì mỗi Output token chứa số lượng chữ cái gấp 5 lần một Input token.",
+            explanation: "Cùng một bộ cắt token (tokenizer) được dùng cho cả đầu vào và đầu ra, nên kích thước token là như nhau."
+          },
+          {
+            text: "Vì Output tokens luôn được con người kiểm duyệt thủ công trước khi gửi về màn hình.",
+            explanation: "Output được mô hình sinh và truyền tự động trong vài giây, không có người kiểm duyệt thủ công từng câu."
+          }
+        ]
+      },
+      {
+        question: "Công ty bạn xây một trợ lý hỏi đáp luôn gửi kèm quyển sổ tay quy định dài 40.000 tokens ở đầu mỗi yêu cầu, phục vụ 500 lượt hỏi mỗi ngày. Cơ chế nào giúp giảm chi phí đầu vào mạnh nhất (từ 50% đến 90%)?",
+        correct: 0,
+        options: [
+          {
+            text: "Prompt Caching (Cached Input Tokens) — giữ cố định phần sổ tay ở đầu để hệ thống tái sử dụng trạng thái đã tính thay vì đọc lại từ đầu.",
+            explanation: "Khi phần mở đầu dài lặp lại giống hệt nhau giữa các lượt gọi, Prompt Caching vừa giảm giá mạnh (thường từ 50% đến 90%) vừa cải thiện thời gian chờ chữ đầu tiên (TTFT)."
+          },
+          {
+            text: "Tăng Temperature lên 1.5 để mô hình tự bỏ qua phần sổ tay.",
+            explanation: "Temperature chỉ điều chỉnh độ ngẫu nhiên khi chọn từ đầu ra, không làm giảm số Input Tokens hay chi phí."
+          },
+          {
+            text: "Bật chế độ Extended Thinking cho mọi câu hỏi dù đơn giản nhất.",
+            explanation: "Bật Thinking Tokens làm tăng mạnh chi phí Output Tokens và độ trễ, đi ngược mục tiêu tiết kiệm."
+          },
+          {
+            text: "Đổi định dạng chữ trong sổ tay sang viết IN HOA toàn bộ.",
+            explanation: "Chữ in hoa không giúp giảm giá token, thậm chí đôi khi còn tốn nhiều token hơn với một số bộ cắt token."
+          }
+        ]
+      },
+      {
+        question: "Một ứng dụng trợ lý giọng nói gặp phàn nàn rằng: 'Sau khi tôi nói xong, phải chờ tận 6 giây mới nghe AI cất tiếng đầu tiên, dù sau đó AI nói rất nhanh và mượt.' Thông số nào đang là nút thắt cần cải thiện?",
+        correct: 2,
+        options: [
+          {
+            text: "Throughput (số token mỗi giây) quá thấp.",
+            explanation: "AI nói rất nhanh và mượt sau khi bắt đầu nghĩa là Throughput đang tốt; vấn đề nằm ở khoảng lặng trước chữ đầu tiên."
+          },
+          {
+            text: "Context Window quá nhỏ.",
+            explanation: "Không có dấu hiệu tràn bộ nhớ ngữ cảnh trong tình huống này; vấn đề là thời gian chờ khởi phát phản hồi."
+          },
+          {
+            text: "TTFT (Time to First Token) quá cao.",
+            explanation: "TTFT đo chính xác khoảng thời gian chờ từ khi kết thúc yêu cầu đến khi token đầu tiên xuất hiện, quyết định cảm giác nhanh hay bị khựng khi tương tác."
+          },
+          {
+            text: "Điểm GPQA Diamond quá thấp.",
+            explanation: "GPQA Diamond đo kiến thức khoa học bậc tiến sĩ, không đo độ trễ phản hồi của hệ thống."
+          }
+        ]
+      },
+      {
+        question: "Điều gì cần lưu ý nhất về mặt chi phí và tốc độ khi sử dụng chế độ suy luận sâu (Extended Thinking) của một AI Model?",
+        correct: 3,
+        options: [
+          {
+            text: "Thinking tokens hoàn toàn miễn phí và không làm tăng thời gian chờ.",
+            explanation: "Mô hình vẫn phải tiêu tốn năng lực tính toán để sinh các token suy luận này nên sẽ mất thêm thời gian và chi phí."
+          },
+          {
+            text: "Thinking tokens giúp cắt giảm một nửa số Input tokens của tài liệu người dùng gửi vào.",
+            explanation: "Thinking tokens là phần mô hình sinh thêm ra trong quá trình suy nghĩ, không hề nén bớt Input tokens."
+          },
+          {
+            text: "Chế độ Thinking nên bật tối đa cho cả những việc đơn giản như sửa lỗi chính tả một câu ngắn.",
+            explanation: "Dùng suy luận sâu cho tác vụ quá đơn giản gây lãng phí tiền và thời gian chờ mà chất lượng gần như không đổi."
+          },
+          {
+            text: "Thinking tokens thường được tính phí như Output tokens và làm tăng tổng độ trễ, nên cần cân nhắc bật khi gặp bài toán phức tạp thực sự xứng đáng.",
+            explanation: "Một bài toán khó có thể sinh hàng nghìn thinking tokens; hiểu cơ chế tính phí này giúp kiểm soát ngân sách và tốc độ hiệu quả."
+          }
+        ]
+      },
+      {
+        question: "Trong một mô hình Mixture of Experts (MoE) có thông số 'Total 400B parameters, Active 32B parameters', phát biểu nào sau đây là ĐÚNG?",
+        correct: 1,
+        options: [
+          {
+            text: "368 tỷ tham số còn lại bị hỏng nên mô hình không bao giờ dùng tới chúng.",
+            explanation: "Tất cả 400 tỷ tham số đều hoạt động bình thường; chỉ là với mỗi token cụ thể, Router chọn 32 tỷ tham số phù hợp nhất, còn token khác sẽ gọi sang chuyên gia khác."
+          },
+          {
+            text: "Mô hình lưu giữ kho tri thức rộng ở quy mô 400 tỷ tham số, nhưng mỗi token chỉ chạy tính toán qua 32 tỷ tham số được Router chọn nên nhanh và tiết kiệm hơn nhiều so với Dense 400 tỷ.",
+            explanation: "Đây chính là nguyên lý cốt lõi của MoE: tách dung lượng lưu tri thức (Total) khỏi chi phí tính toán trên mỗi token (Active)."
+          },
+          {
+            text: "Khi tự triển khai (self-host) trên máy chủ riêng, bạn chỉ cần lượng bộ nhớ VRAM đủ cho 32 tỷ tham số.",
+            explanation: "Bạn vẫn cần nạp toàn bộ 400 tỷ tham số vào bộ nhớ VRAM vì không thể biết trước token tiếp theo sẽ cần gọi chuyên gia nào."
+          },
+          {
+            text: "MoE luôn chậm gấp 10 lần Dense Model có cùng Total Parameters.",
+            explanation: "Ngược lại: cùng Total Parameters, MoE chạy nhanh và tốn ít phép tính hơn rất nhiều vì chỉ kích hoạt một phần nhỏ tham số cho mỗi token."
+          }
+        ]
+      },
+      {
+        question: "Nhiệm vụ của bộ phận Router trong kiến trúc Mixture of Experts (MoE) là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Đọc từng token đi qua và quyết định kích hoạt một vài chuyên gia (Experts) phù hợp nhất để xử lý token đó.",
+            explanation: "Router đóng vai trò quầy điều phối, chọn đúng nhóm chuyên gia tối ưu cho từng token thay vì bật 100% mạng."
+          },
+          {
+            text: "Kết nối mạng Wi-Fi cho máy chủ để AI tải thêm dữ liệu từ Google.",
+            explanation: "Router trong MoE là một tầng mạng nơ-ron định tuyến bên trong kiến trúc mô hình, không phải thiết bị phát Wi-Fi."
+          },
+          {
+            text: "Tự động dịch toàn bộ câu hỏi của người dùng sang tiếng Anh trước khi trả lời.",
+            explanation: "Router không dịch ngôn ngữ; nó điều phối token tới các khối tham số chuyên môn bên trong mô hình."
+          },
+          {
+            text: "Cắt bớt câu trả lời khi vượt quá 100 từ để giảm chi phí cho người dùng.",
+            explanation: "Giới hạn độ dài đầu ra là tham số cấu hình độ dài tối đa, không phải nhiệm vụ của Router."
+          }
+        ]
+      },
+      {
+        question: "Một doanh nghiệp có 50.000 tài liệu quy trình nội bộ và muốn xây hệ thống tìm nhanh 5 đoạn văn bản đúng ý nghĩa nhất với câu hỏi của nhân viên (kể cả khi nhân viên dùng từ đồng nghĩa khác với văn bản gốc) rồi mới gửi 5 đoạn đó cho LLM tóm tắt. Dòng model nào là xương sống của bước tìm kiếm này?",
+        correct: 2,
+        options: [
+          {
+            text: "Image Generation Model (mô hình tạo ảnh).",
+            explanation: "Image Generation dùng để tạo hình ảnh mới từ mô tả chữ, không dùng để tìm kiếm văn bản."
+          },
+          {
+            text: "Text-to-Speech (TTS) Model.",
+            explanation: "TTS chỉ dùng để chuyển văn bản thành giọng đọc âm thanh."
+          },
+          {
+            text: "Embedding Model — chuyển văn bản và câu hỏi thành vector tọa độ để đo độ gần về mặt ngữ nghĩa.",
+            explanation: "Embedding Model nén ý nghĩa thành vector số sao cho các câu đồng nghĩa nằm gần nhau, tạo nên nền tảng của tìm kiếm theo ngữ nghĩa (Semantic Search) và kỹ thuật RAG."
+          },
+          {
+            text: "Đưa thẳng cả 50.000 tài liệu vào một câu prompt duy nhất cho LLM đọc lại ở mỗi câu hỏi.",
+            explanation: "50.000 tài liệu vượt xa Context Window và sẽ cực kỳ chậm, tốn kém; cần dùng Embedding Model để truy xuất trước vài đoạn liên quan nhất."
+          }
+        ]
+      },
+      {
+        question: "Đâu là sự phân biệt ĐÚNG giữa Vision-Language Model (VLM) và Image Generation Model?",
+        correct: 3,
+        options: [
+          {
+            text: "VLM chỉ xử lý ảnh đen trắng, còn Image Generation xử lý ảnh màu.",
+            explanation: "Cả hai đều làm việc với ảnh màu hiện đại; sự khác nhau nằm ở chiều xử lý giữa hiểu ảnh và tạo ảnh."
+          },
+          {
+            text: "Hai thuật ngữ này là một, chỉ khác tên gọi giữa các công ty.",
+            explanation: "Chúng phục vụ hai tác vụ và thường dùng hai cơ chế đầu ra hoàn toàn khác nhau."
+          },
+          {
+            text: "VLM tạo ra ảnh mới từ câu chữ, còn Image Generation đọc chữ trên hóa đơn chụp bằng điện thoại.",
+            explanation: "Bị đảo ngược hoàn toàn vai trò của hai dòng mô hình."
+          },
+          {
+            text: "VLM nhận ảnh làm đầu vào để hiểu và phân tích ra văn bản (đọc hóa đơn, giải thích biểu đồ); còn Image Generation nhận mô tả để sinh ra hình ảnh mới.",
+            explanation: "VLM đi theo chiều từ ảnh sang phân tích văn bản, còn Image Generation đi theo chiều từ câu mô tả sang tạo hình ảnh mới."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

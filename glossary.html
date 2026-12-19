@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tóm tắt Thuật ngữ (Glossary) — Hiểu bản chất AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .glossary-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .glossary-toolbar .search-input {
+      margin-bottom: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .glossary-count {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .glossary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .glossary-card:hover {
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .glossary-card.hidden {
+      display: none;
+    }
+
+    .glossary-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .glossary-term {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .glossary-def {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .glossary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .lesson-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-pill-link:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .glossary-empty {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+
+    .glossary-empty.show {
+      display: block;
+    }
+  </style>
+</head>
+<body data-page="glossary">
+  <main class="page-container wide">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Tài liệu tham khảo • Chỉ mục tra cứu nhanh</div>
+      <h1>Tóm tắt Thuật ngữ (Glossary)</h1>
+      <p class="lesson-subtitle">
+        Tra cứu nhanh 36 thuật ngữ chuẩn ngành xuất hiện xuyên suốt 9 bài học, kèm bộ lọc theo từng phần và đường dẫn quay thẳng về bài học giải thích chi tiết.
+      </p>
+    </section>
+
+    <section class="card intro-card">
+      <div class="section-label">Cách sử dụng trang này</div>
+      <p>
+        Trang Glossary này là <strong>bảng tóm tắt tra cứu nhanh (summary index)</strong> cô đọng mỗi khái niệm trong 1–2 câu để bạn ôn lại tức thì khi cần. Mọi thuật ngữ đều đã được giải thích cặn kẽ kèm sơ đồ trực quan, ví dụ thực tế và bài tập ngay trong từng bài học — hãy bấm vào nhãn bài học ở cuối mỗi thẻ để đọc sâu phần giải thích gốc.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="glossary-toolbar">
+        <input
+          type="search"
+          id="glossarySearch"
+          class="search-input"
+          placeholder="Tìm nhanh theo tên thuật ngữ hoặc từ khóa tiếng Việt (Ví dụ: Token, MoE, MCP, Prompt Injection, ẩn danh...)"
+          aria-label="Tìm kiếm thuật ngữ"
+        />
+        <div class="filter-row">
+          <div class="filter-pills" role="group" aria-label="Lọc theo phần học">
+            <button type="button" class="filter-btn active" data-filter="all">Tất cả (36)</button>
+            <button type="button" class="filter-btn" data-filter="part1">Phần I: Nền tảng (15)</button>
+            <button type="button" class="filter-btn" data-filter="part2">Phần II: Model – Skill – Harness (14)</button>
+            <button type="button" class="filter-btn" data-filter="part3">Phần III: Ứng dụng &amp; An toàn (7)</button>
+          </div>
+          <div class="glossary-count" id="glossaryCount">Hiển thị 36 / 36 thuật ngữ</div>
+        </div>
+      </div>
+
+      <div class="glossary-grid" id="glossaryGrid">
+        <!-- PHẦN I: NỀN TẢNG (01 - 02) -->
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">AI Model</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Sản phẩm cụ thể sau quá trình huấn luyện Machine Learning / Deep Learning: một tập hợp khổng lồ các trọng số toán học đã học quy luật từ dữ liệu để nhận đầu vào và suy luận ra đầu ra.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">LLM (Large Language Model)</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Mô hình ngôn ngữ lớn được huấn luyện trên khối lượng văn bản khổng lồ để hiểu ngữ cảnh và tạo câu trả lời bằng cách dự đoán xác suất từng token tiếp theo.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Token</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Đơn vị văn bản nhỏ nhất mà LLM xử lý (có thể là một từ, một phần của từ, dấu câu hoặc khoảng trắng), đồng thời là đơn vị đo độ dài ngữ cảnh và tính chi phí sử dụng AI.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Tokenization</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Bước cắt văn bản đầu vào thành chuỗi các token rồi chuyển đổi từng token thành mã số định danh (ID) để mạng nơ-ron có thể tính toán được.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Context Window</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Giới hạn tổng số token (gồm System Prompt, lịch sử trò chuyện, tài liệu đính kèm và phần trả lời) mà AI Model có thể "nhìn thấy" cùng lúc trong một phiên làm việc.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Probabilistic Sampling</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Cơ chế chọn token kế tiếp bằng cách lấy mẫu ngẫu nhiên có trọng số theo phân phối xác suất, giải thích vì sao cùng một câu hỏi giống hệt vẫn có thể sinh ra nhiều cách diễn đạt khác nhau.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Temperature</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Tham số điều chỉnh độ ngẫu nhiên khi chọn token: giá trị thấp (0.0–0.2) cho kết quả ổn định, bám sát dữ liệu; giá trị cao tạo câu chữ đa dạng, sáng tạo hơn nhưng dễ lạc đề hơn.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Top-p (Nucleus Sampling)</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Tham số chỉ giữ lại nhóm các token có xác suất cao nhất sao cho tổng xác suất cộng lại đạt ngưỡng <em>p</em> (ví dụ 90%) rồi mới lấy mẫu trong nhóm đó, giúp loại bỏ các từ quá vô lý ở phần đuôi.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Sycophancy</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Xu hướng đồng thuận hoặc chiều lòng quan điểm của người dùng thay vì phản biện khách quan, đặc biệt dễ bị kích hoạt khi đặt câu hỏi dẫn dắt mang sẵn định kiến.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Hallucination</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Hiện tượng AI tự tin tạo ra thông tin, con số, trích dẫn hoặc điều luật nghe rất trôi chảy nhưng hoàn toàn không có thật do bản chất dự đoán ngôn ngữ theo xác suất.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01 →</a>
+            <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: Kiểm chứng →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Context Rot</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Tình trạng chất lượng trả lời giảm dần khi một cuộc trò chuyện kéo quá dài, trộn nhiều chủ đề hoặc chứa nhiều bản nháp lỗi làm nhiễu ngữ cảnh trong Context Window.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Lost in the Middle</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Hiện tượng AI thường chú ý tốt nhất vào phần đầu và phần cuối của khung ngữ cảnh dài, trong khi thông tin nằm chìm ở đoạn giữa dễ bị bỏ sót hơn.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="01-ai-foundations.html">Bài 01: AI Foundations →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Model (Lớp 1)</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Lớp "bộ não suy luận" thuần túy trong một sản phẩm AI: chịu trách nhiệm đọc ngữ cảnh, suy luận và sinh văn bản hoặc đề xuất hành động, nhưng bản thân nó không tự bấm nút hay lưu file.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="02-model-skill-harness.html">Bài 02 →</a>
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03 →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Skill (Lớp 2)</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Lớp đóng gói chuyên môn và quy trình chuẩn (hướng dẫn vận hành tiêu chuẩn SOP, danh mục kiểm tra, tiêu chuẩn đầu ra và ví dụ mẫu) có thể tái sử dụng để hướng dẫn AI làm đúng việc theo chuẩn ổn định.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="02-model-skill-harness.html">Bài 02 →</a>
+            <a class="lesson-pill-link" href="04-deep-dive-skill.html">Bài 04 →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part1">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Harness (Lớp 3)</h3>
+            <span class="tag">Phần I</span>
+          </div>
+          <p class="glossary-def">
+            Lớp phần mềm điều phối bao quanh Model: quản lý Context Window, chạy vòng lặp Agent, thực thi công cụ (Tool Call), kiểm soát quyền hạn và hiển thị giao diện cho người dùng.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="02-model-skill-harness.html">Bài 02 →</a>
+            <a class="lesson-pill-link" href="05-deep-dive-harness.html">Bài 05 →</a>
+          </div>
+        </article>
+
+        <!-- PHẦN II: MODEL - SKILL - HARNESS (03 - 05) -->
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Pre-training &amp; Post-training</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Hai giai đoạn huấn luyện Model: <em>Pre-training</em> cho model học tri thức nền và ngôn ngữ từ kho dữ liệu khổng lồ; <em>Post-training</em> tinh chỉnh để model biết nghe theo chỉ dẫn, suy luận và giao tiếp an toàn.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Synthetic Data</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Dữ liệu huấn luyện được tạo ra bởi chính các hệ thống AI hoặc mô phỏng có kiểm định (ví dụ bài toán có lời giải kiểm chứng được) nhằm bổ sung khi dữ liệu tự nhiên do con người viết dần cạn kiệt.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Latency &amp; TTFT</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Độ trễ phản hồi của hệ thống AI; trong đó <strong>TTFT (Time to First Token)</strong> là khoảng thời gian chờ từ lúc bạn bấm Gửi cho đến khi chữ đầu tiên xuất hiện trên màn hình.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Throughput</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Tốc độ sinh văn bản của model sau khi đã bắt đầu trả lời, thường đo bằng số token xuất ra mỗi giây (<em>tokens/sec</em>).
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Total vs Active Parameters</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            <strong>Total Parameters</strong> là tổng số tham số mà model sở hữu để lưu tri thức, còn <strong>Active Parameters</strong> là phần tham số thực sự được kích hoạt để tính toán cho mỗi token — yếu tố quyết định tốc độ và chi phí chạy.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">MoE (Mixture of Experts)</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Kiến trúc chia mạng nơ-ron thành nhiều "nhóm chuyên gia" nhỏ và chỉ kích hoạt một vài nhóm phù hợp cho từng token, giúp model vừa giữ dung lượng tri thức lớn vừa chạy nhanh và tiết kiệm chi phí.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Vision Model / VLM</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Mô hình thị giác ngôn ngữ (<em>Vision-Language Model</em>) có khả năng đọc hiểu đồng thời hình ảnh (ảnh chụp tài liệu, biểu đồ, giao diện) cùng với văn bản để trả lời câu hỏi.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Multimodal</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Khả năng của một AI Model tiếp nhận, kết hợp hoặc tạo ra nhiều định dạng dữ liệu khác nhau trong cùng một hệ thống như văn bản, hình ảnh, âm thanh và video.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Embedding</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Biểu diễn ý nghĩa của một đoạn chữ, ảnh hoặc tài liệu dưới dạng chuỗi số (vector) sao cho những nội dung gần nghĩa nằm gần nhau, phục vụ tìm kiếm theo ngữ nghĩa thay vì chỉ khớp từ khóa cứng.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="03-deep-dive-model.html">Bài 03: Deep Dive Model →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Progressive Disclosure</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Kỹ thuật nạp Skill theo từng lớp: ban đầu AI chỉ thấy mô tả ngắn gọn của các Skill hiện có, chỉ khi gặp đúng tác vụ mới mở đọc toàn bộ hướng dẫn chi tiết và tài liệu phụ trợ để tiết kiệm Context Window.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="04-deep-dive-skill.html">Bài 04: Deep Dive Skill →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Tool Call / Function Calling</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Cơ chế Model phát ra một yêu cầu có cấu trúc (tên công cụ + tham số) để nhờ Harness thực thi tác vụ bên ngoài (như tìm kiếm, đọc file, chạy script) rồi nhận lại kết quả vào ngữ cảnh.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="05-deep-dive-harness.html">Bài 05: Deep Dive Harness →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Agent Loop</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Vòng lặp vận hành của AI Agent do Harness điều phối: Model suy luận và yêu cầu gọi công cụ, Harness thực thi công cụ rồi trả kết quả về ngữ cảnh để Model đánh giá tiếp cho đến khi hoàn thành mục tiêu.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="05-deep-dive-harness.html">Bài 05: Deep Dive Harness →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Prompt Caching</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Cơ chế lưu lại kết quả tính toán cho phần tiền tố ngữ cảnh lặp đi lặp lại (System Prompt, tài liệu cố định và lịch sử cũ) giữa các lượt gọi cổng kết nối API nhằm giảm đáng kể chi phí token và thời gian chờ.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="05-deep-dive-harness.html">Bài 05: Deep Dive Harness →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part2">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Context Compaction</h3>
+            <span class="tag purple">Phần II</span>
+          </div>
+          <p class="glossary-def">
+            Cơ chế của Harness tự động tóm lược các lượt trao đổi và kết quả Tool cũ thành bản tóm tắt gọn gàng khi Context Window gần đầy, giúp phiên làm việc kéo dài mà không bị tràn bộ nhớ.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="05-deep-dive-harness.html">Bài 05: Deep Dive Harness →</a>
+          </div>
+        </article>
+
+        <!-- PHẦN III: ỨNG DỤNG & AN TOÀN (06 - 09) -->
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">HTML / CSS / JavaScript</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Bộ ba tệp văn bản thuần tạo nên mọi trang web: <strong>HTML</strong> dựng bộ khung nội dung, <strong>CSS</strong> thiết kế giao diện màu sắc bố cục, còn <strong>JavaScript</strong> xử lý tương tác và logic động.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="06-ai-building-web.html">Bài 06: AI tạo Web →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">OOXML (Office Open XML — .docx / .xlsx)</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Chuẩn định dạng văn phòng mở của Microsoft mà thực chất là gói nén <code>.zip</code> chứa các tệp văn bản XML có cấu trúc mô tả nội dung, định dạng và công thức, nhờ đó AI có thể viết mã tạo ra tệp Word và Excel thật.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="07-ai-office-files.html">Bài 07: AI tạo Word &amp; Excel →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">MCP (Model Context Protocol)</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Giao thức mở chuẩn hóa cách ứng dụng AI (Harness) kết nối với các công cụ và nguồn dữ liệu bên ngoài (như Gmail, Google Drive, lịch) — đóng vai trò như "cổng USB-C" cho Tool Call.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08: Gmail &amp; MCP →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">OAuth (Open Authorization)</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Cơ chế ủy quyền chuẩn giúp bạn cấp quyền truy cập có giới hạn (như chỉ đọc hoặc tạo bản nháp Gmail) cho ứng dụng AI thông qua thẻ quyền điện tử (Access Token) mà không cần chia sẻ mật khẩu, đồng thời có thể thu hồi bất kỳ lúc nào.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="08-ai-gmail-mcp.html">Bài 08: Gmail &amp; MCP →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Prompt Injection</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Kỹ thuật tấn công chèn chỉ thị đánh lừa vào đầu vào của AI — có thể gõ trực tiếp (<em>Direct</em>) hoặc giấu sẵn trong email, web, PDF bên ngoài (<em>Indirect</em>) nhằm chiếm quyền điều khiển hành động của AI Agent.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: An toàn &amp; Kiểm chứng →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Data Sanitization / Redaction</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Thao tác xóa bỏ hoặc thay thế thông tin nhạy cảm (tên khách hàng, số Căn cước công dân CCCD, mật khẩu, chìa khóa truy cập phần mềm API key, số thẻ tín dụng) bằng nhãn ẩn danh trước khi gửi nội dung cho hệ thống AI xử lý.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: An toàn &amp; Kiểm chứng →</a>
+          </div>
+        </article>
+
+        <article class="glossary-card" data-category="part3">
+          <div class="glossary-card-top">
+            <h3 class="glossary-term">Human-in-the-loop (HITL)</h3>
+            <span class="tag green">Phần III</span>
+          </div>
+          <p class="glossary-def">
+            Khung tư duy phối hợp giữ con người ở các điểm chốt kiểm soát và quyết định cuối cùng, phân bổ mức độ tự động hóa dựa trên tính dễ đảo ngược và mức độ tác động nếu xảy ra sai sót.
+          </p>
+          <div class="glossary-links">
+            <a class="lesson-pill-link" href="09-ai-safety-and-workflow.html">Bài 09: An toàn &amp; Kiểm chứng →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="glossary-empty" id="glossaryEmpty">
+        Không tìm thấy thuật ngữ phù hợp. Hãy thử từ khóa ngắn hơn hoặc chuyển bộ lọc về <strong>Tất cả</strong>.
+      </div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("glossarySearch");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = Array.from(document.querySelectorAll(".glossary-card"));
+      const countEl = document.getElementById("glossaryCount");
+      const emptyEl = document.getElementById("glossaryEmpty");
+
+      let activeCategory = "all";
+
+      function normalizeText(str) {
+        return (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+      }
+
+      function applyFilters() {
+        const query = normalizeText(searchInput.value.trim());
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category;
+          const matchesCategory = activeCategory === "all" || cat === activeCategory;
+          const haystack = normalizeText(card.textContent);
+          const matchesQuery = !query || haystack.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        countEl.textContent = `Hiển thị ${visibleCount} / ${cards.length} thuật ngữ`;
+        emptyEl.classList.toggle("show", visibleCount === 0);
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.filter || "all";
+          filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      applyFilters();
+    })();
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

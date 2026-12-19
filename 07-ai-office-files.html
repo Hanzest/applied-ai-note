@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 07: Ứng dụng AI tạo file Word (.docx), Excel (.xlsx) và Tài liệu Văn phòng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="07">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần III • Bài 07 / 09</div>
+      <h1>Ứng dụng AI tạo file Word (.docx), Excel (.xlsx) và Tài liệu Văn phòng</h1>
+      <p class="lesson-subtitle">
+        Giải mã cấu trúc thật ẩn bên trong các tệp văn phòng chuẩn mở, hiểu rõ cách AI tạo ra bảng tính có công thức sống và báo cáo chuyên nghiệp dù bản chất chỉ sinh văn bản, cùng quy trình phối hợp ba lớp Model, Skill và Harness để tự kiểm tra chất lượng trước khi bàn giao.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. Bí mật bên trong tệp Office</a>
+      <a href="#sec-2">2. Hai cơ chế AI tạo file thật</a>
+      <a href="#sec-3">3. Phối hợp 3 lớp</a>
+      <a href="#sec-4">4. Luồng thực thi đầu cuối</a>
+      <a href="#sec-5">5. Anti-patterns và Lưu ý</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (12 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Trong công việc văn phòng hằng ngày, phần lớn sản phẩm bàn giao cuối cùng không nằm yên trong khung trò chuyện, mà phải trở thành những tệp <strong>Word</strong> (<code>.docx</code>), <strong>Excel</strong> (<code>.xlsx</code>), <strong>PowerPoint</strong> (<code>.pptx</code>) hoặc <strong>PDF</strong> (<em>Portable Document Format</em> — định dạng tài liệu giữ cố định bố cục trang khi in ấn và chia sẻ) sẵn sàng gửi cho đồng nghiệp, khách hàng và lãnh đạo. Nhiều người từng bất ngờ khi thấy AI không chỉ trả lời bằng chữ mà còn xuất ra được cả một bảng tính tài chính đầy đủ màu sắc, biểu đồ, công thức tự động cập nhật hay một bản hợp đồng trình bày chỉn chu từng đề mục. Khi hiểu rõ cấu trúc thật bên trong các tệp văn phòng này cùng cách ba lớp <strong>Model</strong>, <strong>Skill</strong> và <strong>Harness</strong> phối hợp tạo ra chúng, bạn sẽ biết cách giao việc đúng trọng tâm cho AI, tránh những sai sót số liệu âm thầm và tận dụng tối đa sức mạnh tự động hóa tài liệu mà vẫn kiểm soát trọn vẹn độ chính xác.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Giải mã được cấu trúc thật bên trong các tệp <code>.docx</code>, <code>.xlsx</code> và <code>.pptx</code> theo chuẩn mở <strong>OOXML</strong> (thực chất là một gói nén <code>.zip</code> chứa các tệp văn bản có cấu trúc <strong>XML</strong> cùng thư mục tài nguyên hình ảnh).</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Phân biệt rõ <strong>hai cơ chế chính</strong> giúp AI tạo ra tệp văn phòng hoàn chỉnh dù bản chất mô hình ngôn ngữ lớn chỉ sinh văn bản: viết mã chương trình để Harness chạy xuất tệp thật, và chuyển đổi từ văn bản có cấu trúc sang định dạng đích.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>Giải thích vì sao việc để AI chèn <strong>công thức sống</strong> (như <code>=SUM(...)</code> hay <code>=IF(...)</code>) thông qua mã chương trình vượt trội hoàn toàn so với việc để AI tự tính nhẩm rồi gõ cứng con số chết vào bảng tính.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Trình bày được vai trò phối hợp của ba lớp <strong>Model</strong>, <strong>Skill</strong> và <strong>Harness</strong>, bao gồm bước tính lại công thức, quét lỗi bảng tính và dùng <strong>Vision Model</strong> (mô hình đọc hiểu hình ảnh) soi ảnh từng trang để tự sửa bố cục.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>Nhận diện các thói quen sử dụng sai cách (<strong>anti-patterns</strong>) phổ biến khi nhờ AI làm Word hoặc Excel và áp dụng quy trình kiểm tra an toàn trước khi bàn giao tài liệu.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 07</div>
+      <p>
+        Các tệp Word, Excel và PowerPoint hiện đại không phải là những hộp đen bí mật, mà thực chất là gói nén <code>.zip</code> chứa các tệp văn bản có cấu trúc theo chuẩn mở <strong>OOXML</strong>. Nhờ bản chất là văn bản chuẩn hóa, AI Model dù chỉ biết sinh chữ vẫn có thể viết mã chương trình bằng Python rồi giao cho Harness chạy trong môi trường hộp cát để xuất ra tệp thật chứa công thức Excel sống, hoặc sinh văn bản cấu trúc như HTML và Markdown để chuyển thành PDF sắc nét. Để tệp xuất ra đạt chuẩn phòng họp, lớp Skill sẽ đặt ra quy chuẩn nghề nghiệp, còn lớp Harness tự động tính lại công thức, quét sạch lỗi bảng tính và xuất ảnh từng trang cho Vision Model tự soi lỗi trình bày trước khi giao cho bạn.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>Giải mã bí mật bên trong tệp <code>.docx</code>, <code>.xlsx</code> và <code>.pptx</code></h2>
+      <p>
+        Khi nhìn biểu tượng màu xanh dương quen thuộc của Word hay xanh lá của Excel, phần lớn người dùng mặc định nghĩ rằng tệp <code>.docx</code> hay <code>.xlsx</code> là một khối dữ liệu nhị phân đóng kín, chỉ có phần mềm của Microsoft mới đủ khả năng đọc và tạo ra. Thực tế lại thú vị và cởi mở hơn nhiều. Từ phiên bản Microsoft Office 2007 trở đi, tất cả các định dạng có chữ <strong>"x"</strong> ở cuối như <code>.docx</code>, <code>.xlsx</code> và <code>.pptx</code> đều tuân theo một chuẩn quốc tế công khai mang tên <strong>OOXML</strong> (viết tắt của <em>Office Open XML</em> — chuẩn lưu trữ mở của Microsoft giúp đóng gói tài liệu văn phòng dưới dạng các tệp văn bản cấu trúc).
+      </p>
+      <p>
+        Chữ <strong>"x"</strong> ở cuối tên tệp viết tắt cho <strong>XML</strong> (<em>Extensible Markup Language</em> — ngôn ngữ đánh dấu lưu trữ cấu trúc dữ liệu bằng các cặp thẻ mở và thẻ đóng, rất giống với ngôn ngữ HTML mà bạn đã gặp ở Bài 06). Điều bất ngờ nhất là mỗi tệp <code>.docx</code> hay <code>.xlsx</code> thực chất chỉ là <strong>một tệp nén <code>.zip</code> được đổi đuôi tên</strong>. Bạn thậm chí có thể tự kiểm chứng ngay trên máy tính cá nhân bằng cách sao chép một tệp <code>bao_cao.xlsx</code>, đổi tên thành <code>bao_cao.zip</code> rồi giải nén như bình thường. Khi mở thư mục vừa giải nén, bạn sẽ thấy không có phép màu nào cả, mà chỉ là một cây thư mục gọn gàng gồm các tệp văn bản XML mô tả chữ viết, bảng biểu, công thức, kiểu định dạng cùng một thư mục chứa hình ảnh gốc.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 920 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mổ xẻ tệp bao_cao.xlsx và hop_dong.docx thành gói zip chứa các tệp văn bản XML">
+          <defs>
+            <marker id="arrOffice" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Background panels -->
+          <rect x="14" y="14" width="438" height="368" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+          <rect x="468" y="14" width="438" height="368" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
+
+          <!-- LEFT: EXCEL -->
+          <text x="233" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">MỔ XẺ TỆP EXCEL (CHUẨN OOXML)</text>
+
+          <!-- File pill -->
+          <rect x="40" y="56" width="160" height="46" rx="10" fill="#15803d" />
+          <text x="120" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">bao_cao.xlsx</text>
+          <text x="120" y="93" text-anchor="middle" font-size="10.5" fill="#dcfce7">Tệp Excel quen thuộc</text>
+
+          <line x1="202" y1="79" x2="254" y2="79" stroke="#475569" stroke-width="2" marker-end="url(#arrOffice)" />
+          <text x="228" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Đổi đuôi</text>
+
+          <rect x="260" y="56" width="166" height="46" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" />
+          <text x="343" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">bao_cao.zip</text>
+          <text x="343" y="93" text-anchor="middle" font-size="10.5" fill="#475569">Giải nén thành thư mục</text>
+
+          <!-- Tree connector left -->
+          <line x1="343" y1="102" x2="343" y2="120" stroke="#16a34a" stroke-width="2" />
+          <line x1="54" y1="120" x2="412" y2="120" stroke="#16a34a" stroke-width="1.5" />
+
+          <!-- Excel XML items -->
+          <rect x="32" y="132" width="402" height="50" rx="10" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
+          <text x="48" y="152" font-size="12" font-weight="800" fill="#166534" font-family="JetBrains Mono, monospace">xl/worksheets/sheet1.xml</text>
+          <text x="48" y="171" font-size="11.5" fill="#334155">Nội dung từng ô dữ liệu và công thức sống (=SUM, =IF...)</text>
+
+          <rect x="32" y="190" width="402" height="50" rx="10" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
+          <text x="48" y="210" font-size="12" font-weight="800" fill="#166534" font-family="JetBrains Mono, monospace">xl/styles.xml</text>
+          <text x="48" y="229" font-size="11.5" fill="#334155">Phông chữ, màu nền, viền bảng, định dạng tiền tệ và phần trăm</text>
+
+          <rect x="32" y="248" width="402" height="50" rx="10" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
+          <text x="48" y="268" font-size="12" font-weight="800" fill="#166534" font-family="JetBrains Mono, monospace">xl/charts/chart1.xml</text>
+          <text x="48" y="287" font-size="11.5" fill="#334155">Định nghĩa biểu đồ cột, đường, tròn gắn với vùng dữ liệu</text>
+
+          <rect x="32" y="306" width="402" height="58" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5" />
+          <text x="48" y="328" font-size="12" font-weight="800" fill="#14532d" font-family="JetBrains Mono, monospace">xl/sharedStrings.xml &amp; [Content_Types].xml</text>
+          <text x="48" y="348" font-size="11.5" fill="#166534">Kho chuỗi văn bản dùng chung và mục lục khai báo toàn gói</text>
+
+          <!-- RIGHT: WORD -->
+          <text x="687" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">MỔ XẺ TỆP WORD (CHUẨN OOXML)</text>
+
+          <rect x="494" y="56" width="160" height="46" rx="10" fill="#2563eb" />
+          <text x="574" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">hop_dong.docx</text>
+          <text x="574" y="93" text-anchor="middle" font-size="10.5" fill="#dbeafe">Tệp Word quen thuộc</text>
+
+          <line x1="656" y1="79" x2="708" y2="79" stroke="#475569" stroke-width="2" marker-end="url(#arrOffice)" />
+          <text x="682" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Đổi đuôi</text>
+
+          <rect x="714" y="56" width="166" height="46" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" />
+          <text x="797" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">hop_dong.zip</text>
+          <text x="797" y="93" text-anchor="middle" font-size="10.5" fill="#475569">Giải nén thành thư mục</text>
+
+          <!-- Tree connector right -->
+          <line x1="797" y1="102" x2="797" y2="120" stroke="#2563eb" stroke-width="2" />
+          <line x1="508" y1="120" x2="866" y2="120" stroke="#2563eb" stroke-width="1.5" />
+
+          <!-- Word XML items -->
+          <rect x="486" y="132" width="402" height="50" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+          <text x="502" y="152" font-size="12" font-weight="800" fill="#1e40af" font-family="JetBrains Mono, monospace">word/document.xml</text>
+          <text x="502" y="171" font-size="11.5" fill="#334155">Toàn bộ đoạn văn, tiêu đề, bảng biểu và danh sách đánh số</text>
+
+          <rect x="486" y="190" width="402" height="50" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+          <text x="502" y="210" font-size="12" font-weight="800" fill="#1e40af" font-family="JetBrains Mono, monospace">word/styles.xml</text>
+          <text x="502" y="229" font-size="11.5" fill="#334155">Kiểu tiêu đề cấp 1, cấp 2, cỡ chữ, giãn dòng và lề đoạn</text>
+
+          <rect x="486" y="248" width="402" height="50" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+          <text x="502" y="268" font-size="12" font-weight="800" fill="#1e40af" font-family="JetBrains Mono, monospace">word/header1.xml &amp; footer1.xml</text>
+          <text x="502" y="287" font-size="11.5" fill="#334155">Đầu trang, chân trang, số trang tự động và thông tin công ty</text>
+
+          <rect x="486" y="306" width="402" height="58" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5" />
+          <text x="502" y="328" font-size="12" font-weight="800" fill="#1e3a8a" font-family="JetBrains Mono, monospace">word/media/ (logo.png, chart.png...)</text>
+          <text x="502" y="348" font-size="11.5" fill="#1e40af">Thư mục lưu riêng các tệp ảnh, logo và chữ ký trong tài liệu</text>
+        </svg>
+        <div class="visual-caption">Tệp .xlsx và .docx không hề là hộp đen đóng kín: bên trong đều là các tệp văn bản XML có cấu trúc rõ ràng cùng thư mục ảnh được đóng gói theo chuẩn nén ZIP.</div>
+      </div>
+
+      <h3>Một ô Excel bên trong <code>sheet1.xml</code> trông như thế nào?</h3>
+      <p>
+        Để dễ hình dung hơn, bạn hãy quan sát đoạn mã XML rất ngắn dưới đây. Nó đại diện cho đúng một ô <code>B6</code> đang tính tổng doanh thu từ ô <code>B2</code> đến ô <code>B5</code> bên trong tệp <code>sheet1.xml</code>:
+      </p>
+<pre><code>&lt;c r="B6" s="4"&gt;
+  &lt;f&gt;SUM(B2:B5)&lt;/f&gt;       &lt;!-- Công thức sống mà Excel sẽ tự tính toán --&gt;
+  &lt;v&gt;420000000&lt;/v&gt;         &lt;!-- Giá trị tính sẵn lưu kèm để mở lên thấy ngay --&gt;
+&lt;/c&gt;</code></pre>
+      <p>
+        Tương tự, bên trong tệp <code>word/document.xml</code> của Word, một đoạn văn in đậm cũng chỉ được ghi lại bằng vài dòng thẻ văn bản như <code>&lt;w:p&gt;</code> (đại diện cho <em>paragraph</em> — một đoạn văn) và <code>&lt;w:b/&gt;</code> (đại diện cho <em>bold</em> — định dạng in đậm). Chính vì cấu trúc nền tảng là văn bản chuẩn hóa công khai chứ không phải mã hóa độc quyền, mọi chương trình máy tính — và đặc biệt là các đoạn mã do AI viết ra — đều có thể tạo mới, đọc hiểu, chỉnh sửa và đóng gói thành tệp <code>.docx</code>, <code>.xlsx</code> hay <code>.pptx</code> hoàn toàn hợp lệ, mở mượt mà trên Microsoft Office, Google Docs, Google Sheets lẫn LibreOffice.
+      </p>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> Chuẩn mở <strong>OOXML</strong> chính là cánh cửa kỹ thuật biến việc tạo tài liệu văn phòng từ chuỗi thao tác bấm chuột thủ công thành bài toán sinh cấu trúc văn bản. Đó cũng chính là sở trường mạnh nhất của mô hình ngôn ngữ lớn khi kết hợp với phần mềm thực thi.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Vì sao AI tạo được tệp Word, Excel và PDF chuyên nghiệp dù bản chất chỉ sinh văn bản?</h2>
+      <p>
+        Từ Bài 01 và Bài 05, chúng ta đã nắm rõ một sự thật nền tảng: bản thân một <strong>AI Model</strong> ngôn ngữ (viết tắt là <strong>LLM</strong> — <em>Large Language Model</em>) chỉ nhận các mảnh văn bản đầu vào rồi dự đoán từng mảnh chữ đầu ra. Mô hình không có đôi tay để tự mở phần mềm Word hay kéo chuột vẽ biểu đồ trong Excel. Vậy làm thế nào một hệ thống AI hiện đại vẫn trả về cho bạn nút <em>"Tải xuống bao_cao_quy_4.xlsx"</em> hoàn chỉnh? Trong thực tế, các hệ thống này vận dụng hai cơ chế chính rất rõ ràng.
+      </p>
+
+      <h3>Cơ chế 1 (Phổ biến và mạnh mẽ nhất): Model viết mã chương trình để Harness chạy xuất tệp thật</h3>
+      <p>
+        Nếu bắt AI gõ trực tiếp hàng nghìn dòng thẻ XML thô, chỉ cần thiếu một dấu ngoặc nhọn là toàn bộ tệp sẽ báo lỗi không mở được. Vì vậy, AI Model chọn một con đường thông minh và đáng tin cậy hơn rất nhiều: nó viết ra một đoạn mã chương trình (phổ biến nhất là bằng ngôn ngữ lập trình <strong>Python</strong>) có gọi tới những thư viện chuyên dụng đã được cộng đồng kiểm chứng nhiều năm, rồi chuyển cho lớp <strong>Harness</strong> thực thi đoạn mã đó trong một môi trường hộp cát an toàn (<strong>Sandbox</strong> — vùng chạy tách biệt trên máy chủ để mã chương trình không ảnh hưởng tới hệ thống bên ngoài) nhằm sinh ra tệp văn phòng thật.
+      </p>
+      <p>
+        Cụ thể, khi cần tạo hoặc phân tích tệp Excel, AI thường dùng các thư viện Python chuyên về bảng tính như <code>openpyxl</code>, <code>pandas</code> hoặc <code>xlsxwriter</code> để dựng nhiều trang tính, tô màu ô, kẻ khung, định dạng tiền tệ, vẽ biểu đồ gốc và chèn công thức sống. Khi cần tạo tệp Word, AI chuyển sang thư viện <code>python-docx</code> chuyên dựng mục lục, bảng biểu, căn lề trang, đầu trang, chân trang và chèn ảnh sắc nét. Tương tự, với bài trình chiếu PowerPoint hoặc báo cáo PDF chuẩn in ấn, AI dùng thư viện <code>python-pptx</code> hoặc <code>reportlab</code>.
+      </p>
+
+      <p>Dưới đây là một đoạn mã Python ngắn dùng thư viện <code>openpyxl</code> mà AI viết để dựng bảng tổng hợp doanh thu kèm công thức sống:</p>
+<pre><code>import openpyxl
+
+wb = openpyxl.Workbook()
+ws = wb.active
+ws.title = "DoanhThu"
+
+ws.append(["Khu vực", "Doanh thu (VNĐ)", "Đánh giá"])
+ws.append(["Miền Bắc", 150000000, '=IF(B2>=120000000,"Đạt","Cần đẩy mạnh")'])
+ws.append(["Miền Trung", 95000000, '=IF(B3>=120000000,"Đạt","Cần đẩy mạnh")'])
+ws.append(["Miền Nam", 175000000, '=IF(B4>=120000000,"Đạt","Cần đẩy mạnh")'])
+ws.append(["TỔNG CỘNG", "=SUM(B2:B4)", ""])   # Chèn công thức sống, không tự cộng nhẩm
+
+wb.save("bao_cao_doanh_thu.xlsx")</code></pre>
+
+      <p>
+        Cách làm này mang lại hai lợi thế mang tính quyết định. Lợi thế thứ nhất là AI chèn <strong>công thức sống</strong> thay vì tự tính nhẩm rồi gõ cứng con số chết (thao tác gõ cứng con số cố định thay cho công thức gọi là <strong>hardcode</strong>). Bởi vì LLM dự đoán chữ số theo xác suất nên tính nhẩm các phép toán dài vốn là điểm yếu cố hữu của nó. Ngược lại, khi AI viết chuỗi <code>=SUM(B2:B4)</code> hoặc <code>=IF(...)</code> vào ô bảng tính, toàn bộ phép tính được giao trọn cho bộ máy toán học chính xác tuyệt đối của Excel đảm nhận; không những không bao giờ cộng sai mà về sau mỗi khi bạn sửa một con số đầu vào, toàn bộ bảng tính cũng lập tức tự cập nhật theo.
+      </p>
+      <p>
+        Lợi thế thứ hai là khả năng xử lý dữ liệu lớn với độ chính xác định dạng cao. Một đoạn mã Python có thể đọc tệp <strong>CSV</strong> (<em>Comma-Separated Values</em> — định dạng tệp bảng dữ liệu thô lưu dưới dạng văn bản thuần, các cột phân tách bằng dấu phẩy) chứa tới 50.000 dòng giao dịch, lọc dữ liệu, tính tổng hợp và kẻ bảng gọn gàng chỉ trong chưa đầy một giây. Nếu bạn dán toàn bộ dữ liệu đó vào khung trò chuyện để AI đọc và viết lại bằng chữ, hệ thống chắc chắn sẽ vượt quá khung ngữ cảnh (<em>Context Window</em>) hoặc âm thầm bỏ sót dòng.
+      </p>
+
+      <h3>Cơ chế 2: Sinh văn bản có cấu trúc gọn nhẹ rồi chuyển đổi sang định dạng đích</h3>
+      <p>
+        Bên cạnh việc viết mã lập trình để dựng từng ô hay từng đoạn văn, các hệ thống AI còn tận dụng một hướng đi thứ hai rất linh hoạt: mô hình sinh trực tiếp nội dung dưới dạng một loại văn bản có cấu trúc gọn nhẹ, sau đó lớp Harness chạy một công cụ chuyển đổi để xuất sang tệp PDF hoặc Word hoàn chỉnh.
+      </p>
+      <p>
+        Chẳng hạn, khi bạn cần một bộ hồ sơ năng lực, bảng giá có logo hoặc báo cáo tóm tắt trình bày đẹp như tạp chí, AI có thể viết một trang <strong>HTML</strong> (ngôn ngữ dựng khung nội dung web) kết hợp với <strong>CSS</strong> (ngôn ngữ thiết kế màu sắc và bố cục hai cột, thẻ số liệu). Sau đó, Harness dùng công cụ như <code>WeasyPrint</code> hoặc một <strong>Headless Browser</strong> (trình duyệt web chạy ngầm không cần mở cửa sổ giao diện) để in thẳng trang đó thành tệp PDF sắc nét. Với các văn bản thiên về chữ như biên bản cuộc họp hay hướng dẫn quy trình, AI chỉ cần viết bằng <strong>Markdown</strong> (cú pháp đánh dấu văn bản gọn nhẹ) rồi nhờ công cụ chuyển đổi <code>Pandoc</code> xuất sang tệp Word theo bộ phông chữ định sẵn.
+      </p>
+      <p>
+        Một biến thể rất hữu ích nữa của cơ chế này là <strong>chỉnh sửa XML trực tiếp</strong> (<em>XML Patching</em>). Khi bạn đã có sẵn mẫu hợp đồng <code>.docx</code> chuẩn thương hiệu của công ty với đầy đủ logo và khung viền, AI có thể giải nén tệp <code>.zip</code> bên trong, thay đúng phần tên khách hàng và điều khoản trong tệp <code>word/document.xml</code> rồi nén lại như cũ, nhờ đó giữ nguyên vẹn 100 phần trăm giao diện gốc.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí so sánh</th>
+              <th>Cơ chế 1: Model viết mã để Harness chạy xuất tệp</th>
+              <th>Cơ chế 2: Sinh văn bản cấu trúc rồi chuyển đổi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Công cụ tiêu biểu</strong></td>
+              <td>Python kết hợp <code>openpyxl</code>, <code>pandas</code>, <code>python-docx</code> và <code>python-pptx</code>.</td>
+              <td><code>Pandoc</code> (Markdown sang Word), <code>WeasyPrint</code> hoặc trình duyệt chạy ngầm (HTML sang PDF), chỉnh sửa XML trực tiếp.</td>
+            </tr>
+            <tr>
+              <td><strong>Ưu điểm nổi bật</strong></td>
+              <td>Chèn được <strong>công thức Excel sống</strong>, xử lý hàng vạn dòng dữ liệu, tạo biểu đồ gốc của Excel và tính toán bằng mã chính xác tuyệt đối.</td>
+              <td>Tạo PDF trình bày đẹp mắt rất nhanh nhờ sức mạnh bố cục của HTML và CSS; dễ giữ nguyên mẫu thương hiệu sẵn có khi sửa trực tiếp XML.</td>
+            </tr>
+            <tr>
+              <td><strong>Hạn chế</strong></td>
+              <td>Cần môi trường thực thi mã trong hộp cát (Sandbox); việc căn chỉnh các trang trí đồ họa phức tạp trong Word hoặc PDF bằng mã đôi khi tốn nhiều dòng lệnh.</td>
+              <td>Chuyển từ Markdown hoặc HTML sang Excel không tạo được mô hình tài chính nhiều trang tính có công thức sống; dễ bị cắt ngang bảng nếu không kiểm soát ngắt trang.</td>
+            </tr>
+            <tr>
+              <td><strong>Khi nào nên dùng?</strong></td>
+              <td>Báo cáo tài chính, bảng kế hoạch ngân sách, phân tích tệp CSV lớn, tạo hợp đồng hoặc đề xuất hàng loạt từ dữ liệu.</td>
+              <td>Hồ sơ năng lực PDF, báo cáo tóm tắt thiết kế đẹp, tài liệu hướng dẫn nhanh từ Markdown, điền dữ liệu vào mẫu Word sẵn có của công ty.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3</div>
+      <h2>Sức mạnh phối hợp ba lớp: Model, Skill và Harness</h2>
+      <p>
+        Nếu bạn đã đi qua Bài 02, Bài 04 và Bài 05, đây chính là lúc thấy rõ nhất ba mảnh ghép <strong>Model</strong>, <strong>Skill</strong> và <strong>Harness</strong> khớp vào nhau trong một bài toán công việc thật. Nhiều người từng thắc mắc vì sao cùng một mô hình AI, khi trò chuyện thông thường thì tệp xuất ra hay bị tràn chữ, lệch lề hoặc dính lỗi công thức, nhưng khi chạy trong một hệ thống tạo tài liệu hoàn chỉnh lại cho ra báo cáo đạt chuẩn chuyên nghiệp. Câu trả lời nằm ở sự phân vai rành mạch giữa ba lớp.
+      </p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <span class="tag">Lớp 1 • Bộ não</span>
+          <h4>AI Model</h4>
+          <p>Hiểu mục tiêu nghiệp vụ của bạn, đọc cấu trúc dữ liệu đầu vào, thiết kế dàn ý báo cáo hoặc cấu trúc bảng tính, chọn đúng công thức Excel phù hợp và viết mã chương trình sạch lỗi cú pháp.</p>
+        </div>
+        <div class="mini-card">
+          <span class="tag purple">Lớp 2 • Chuẩn nghề nghiệp</span>
+          <h4>Skill (Quy trình và Tiêu chuẩn)</h4>
+          <p>Đóng gói kinh nghiệm thực chiến của chuyên gia tài chính và soạn thảo văn bản thành bộ quy tắc bắt buộc mà Model phải tuân thủ trước khi viết dòng mã đầu tiên.</p>
+        </div>
+        <div class="mini-card">
+          <span class="tag green">Lớp 3 • Thực thi và Kiểm định</span>
+          <h4>Harness (Công cụ và Tự soi lỗi)</h4>
+          <p>Chạy mã sinh tệp thật, gọi phần mềm bảng tính để tính lại công thức, sau đó xuất từng trang thành ảnh để Vision Model tự nhìn và sửa lỗi trình bày trước khi giao cho bạn.</p>
+        </div>
+      </div>
+
+      <h3>1. Lớp Skill quy định những tiêu chuẩn nghề nghiệp nào cho tài liệu?</h3>
+      <p>
+        Một <strong>Skill</strong> chuyên về Excel hay Word (được nạp đúng lúc theo cơ chế nạp dần thông tin <em>Progressive Disclosure</em> ở Bài 04) thường ghi rõ những tiêu chuẩn khắt khe mà người làm tài chính và văn phòng lâu năm mới đúc kết được. Trước hết là quy ước màu sắc chuẩn ngành cho mô hình tài chính: chữ màu <strong>xanh dương</strong> dành cho các con số giả định nhập tay để người đọc biết ô nào có thể thay đổi; chữ màu <strong>đen</strong> dành cho các ô chứa công thức tính trong cùng một trang tính; còn chữ màu <strong>xanh lá</strong> dành cho công thức lấy dữ liệu liên kết từ trang tính khác.
+      </p>
+      <p>
+        Tiếp theo là nguyên tắc tuyệt đối không gõ cứng kết quả tổng hợp. Mọi ô Tổng (<code>=SUM</code>), Trung bình (<code>=AVERAGE</code>), Tỷ trọng hay Tốc độ tăng trưởng đều phải được viết dưới dạng <strong>công thức sống</strong>, không được phép tính sẵn trong Python rồi điền con số tĩnh vào ô Excel. Cùng với đó là tiêu chuẩn kiểm định <strong>không lỗi công thức</strong>: toàn bộ bảng tính không được phép sót bất kỳ mã lỗi kinh điển nào của Excel, bao gồm <code>#REF!</code> (lỗi tham chiếu tới ô đã bị xóa), <code>#DIV/0!</code> (lỗi phép chia cho số không), <code>#VALUE!</code> (lỗi dùng sai kiểu dữ liệu như cộng chữ với số), <code>#NAME?</code> (lỗi gõ sai tên hàm), <code>#N/A</code> (lỗi không tìm thấy giá trị cần tra cứu) và <code>#NUM!</code> (lỗi phép toán ra kết quả số học bất hợp lệ).
+      </p>
+      <p>
+        Cuối cùng, Skill còn áp đặt những tiêu chuẩn trình bày in ấn rất thực tế: tự động tính độ rộng cột cộng thêm khoảng đệm để số tiền không bao giờ bị co hẹp thành dấu <code>###</code>; cài đặt lặp lại dòng tiêu đề bảng khi bảng kéo dài sang trang mới; và tránh để một tiêu đề mục nằm trơ trọi ở dòng cuối trang mà phần nội dung lại nhảy sang trang sau (lỗi này trong ngành trình bày gọi là <em>orphan heading</em> — tiêu đề mồ côi).
+      </p>
+
+      <h3>2. Lớp Harness thực hiện vòng lặp tự kiểm tra bằng thị giác như thế nào?</h3>
+      <p>
+        Sau khi đoạn mã Python chạy xong và sinh ra tệp <code>.xlsx</code> hoặc <code>.docx</code>, một <strong>Harness</strong> bài bản sẽ không vội gửi ngay tệp đó cho bạn. Chính hai bước kiểm định tự động phía sau mới tạo ra sự khác biệt một trời một vực giữa một tệp làm qua loa và một báo cáo sẵn sàng mang vào phòng họp.
+      </p>
+      <p>
+        Bước kiểm định thứ nhất là <strong>tính lại công thức</strong> (<em>Formula Recalculation</em>). Khi thư viện <code>openpyxl</code> ghi công thức <code>=SUM(B2:B10)</code> vào tệp Excel, nó chỉ mới ghi dòng chữ công thức vào XML chứ không tự thực hiện phép cộng để lưu giá trị hiển thị sẵn. Vì vậy, Harness sẽ gọi ngầm <strong>LibreOffice</strong> (bộ phần mềm văn phòng mã nguồn mở có khả năng chạy tự động bằng dòng lệnh trên máy chủ) để ép tính lại toàn bộ công thức trong bảng tính, lưu kết quả hiển thị rồi chạy một đoạn mã quét qua tất cả các ô nhằm chắc chắn không có lỗi <code>#REF!</code>, <code>#DIV/0!</code> hay <code>#VALUE!</code> nào lọt lưới.
+      </p>
+      <p>
+        Bước kiểm định thứ hai là <strong>vòng lặp kiểm tra bằng thị giác</strong> (<em>Visual Inspection Loop</em>). Harness chuyển đổi tệp Word hoặc Excel vừa tạo sang tệp PDF, rồi tách từng trang thành hình ảnh định dạng <strong>PNG</strong> (<em>Portable Network Graphics</em> — định dạng ảnh rõ nét phổ biến). Những bức ảnh này được đưa ngược vào cho <strong>Vision Model</strong> (mô hình có khả năng đọc hiểu hình ảnh). Lúc này, AI thực sự nhìn vào trang tài liệu bằng "mắt" giống hệt con người. Nếu phát hiện biểu đồ ở trang một đang che khuất cột Ghi chú, hay cột Doanh thu bị hẹp khiến con số biến thành dãy <code>###</code>, mô hình sẽ lập tức chỉnh lại tham số trong đoạn mã Python, chạy lại từ đầu và soi ảnh lần nữa cho tới khi bố cục sạch đẹp mới bàn giao cho bạn.
+      </p>
+
+      <blockquote class="key-idea">
+        <strong>Phân biệt nhanh khi chọn công cụ AI:</strong> Nếu bạn dùng một khung trò chuyện thuần túy không có Harness chạy mã chương trình, AI chỉ có thể in ra một bảng văn bản để bạn tự sao chép thủ công. Chỉ khi công cụ sở hữu đủ môi trường thực thi mã, Skill chuẩn nghề nghiệp và vòng lặp kiểm tra hình ảnh, AI mới tạo được tệp văn phòng có công thức sống và bố cục hoàn chỉnh.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Luồng thực thi đầy đủ: Từ dữ liệu thô đến tệp báo cáo hoàn chỉnh</h2>
+      <p>
+        Để thấy rõ toàn bộ các mảnh ghép vận hành nhịp nhàng ra sao, hãy theo dõi đường đi của một tình huống quen thuộc: bạn tải lên tệp dữ liệu bán hàng thô <code>doanh_thu_6_thang.csv</code> kèm yêu cầu <em>"Hãy lập báo cáo Excel tổng hợp theo khu vực, tính tỷ trọng từng khu vực bằng công thức sống, vẽ biểu đồ cột so sánh và căn chỉnh sẵn sàng in trên khổ giấy A4 ngang."</em>
+      </p>
+
+      <div class="mermaid-box">
+        <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant H as Harness (Sandbox &amp; Công cụ)
+    participant S as Skill (Chuẩn Excel)
+    participant M as AI Model (LLM + Vision)
+    participant E as Python &amp; LibreOffice
+
+    U->>H: Gửi CSV thô và yêu cầu lập báo cáo Excel
+    H->>S: Nạp Skill chuẩn tài chính (màu sắc, công thức sống, cấm lỗi)
+    H->>M: Chuyển Prompt, mẫu dữ liệu CSV và quy tắc Skill
+    M->>H: Trả về mã Python (openpyxl, công thức =SUM, tỷ trọng, biểu đồ)
+    H->>E: Thực thi mã Python trong Sandbox an toàn
+    E-->>H: Sinh tệp bao_cao.xlsx
+    H->>E: Chạy LibreOffice tính lại công thức và quét lỗi #REF!, #DIV/0!
+    E-->>H: Xác nhận 0 lỗi công thức, xuất PDF rồi tách ảnh PNG từng trang
+    H->>M: Gửi ảnh PNG để Vision Model tự soi bố cục
+    M->>H: Phát hiện cột Tổng hẹp và biểu đồ sát viền nên sửa mã tăng độ rộng cột
+    H->>E: Chạy lại mã, tính lại công thức và xuất ảnh PNG lần 2
+    H->>M: Vision Model xác nhận bố cục cân đối trên khổ A4 ngang
+    H-->>U: Bàn giao tệp bao_cao.xlsx hoàn chỉnh kèm tóm tắt kết quả
+        </div>
+        <div class="visual-caption">Vòng lặp tạo tệp văn phòng chuyên nghiệp: từ dữ liệu thô đến viết mã theo Skill, tính lại công thức, tự soi bố cục bằng Vision Model rồi sửa cho tới khi đạt chuẩn.</div>
+      </div>
+
+      <p>
+        Nhìn vào sơ đồ tuần tự trên, bạn sẽ nhận ra một điểm rất quan trọng: AI không hề làm hoàn hảo ngay trong một lần chạy duy nhất. Sức mạnh thực sự đến từ <strong>vòng lặp phản hồi</strong> (<em>Feedback Loop</em>) do Harness điều phối, nơi mọi lỗi công thức bị máy tính phát hiện tại chỗ và mọi lỗi dàn trang bị Vision Model tự nhìn ra trước khi tệp kịp tới tay bạn.
+      </p>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>Những thói quen sai lầm (Anti-patterns) và lưu ý khi làm tài liệu văn phòng với AI</h2>
+      <p>
+        Dù có công cụ mạnh trong tay, những thói quen sử dụng thiếu cẩn trọng vẫn có thể biến một bản báo cáo trông rất đẹp thành nguồn rủi ro lớn về số liệu hoặc bảo mật. Dưới đây là năm <strong>anti-patterns</strong> phổ biến nhất cùng lý do gốc rễ (<strong>Justification</strong>) mà bạn cần tránh.
+      </p>
+
+      <div class="antipattern-list">
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 1: Bắt AI tự tính nhẩm bảng 500 dòng bằng chữ rồi sao chép vào Excel</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Dán thẳng một bảng 500 dòng giao dịch vào khung trò chuyện không có công cụ chạy mã, rồi nhắn <em>"Tính giúp tôi tổng doanh thu theo từng nhân viên và in ra bảng để tôi chép sang Excel."</em></p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Mô hình ngôn ngữ dự đoán từng chữ số theo xác suất nên rất dễ cộng nhầm khi gặp nhiều con số lớn, đồng thời chịu hiện tượng <em>Lost in the Middle</em> (bỏ sót thông tin ở đoạn giữa tài liệu dài). Ngoài ra, con số bạn sao chép ra cũng chỉ là con số chết, không thể tự cập nhật khi số liệu nguồn thay đổi.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Tải thẳng tệp dữ liệu CSV hoặc Excel lên hệ thống có hỗ trợ thực thi mã và yêu cầu AI viết đoạn mã xử lý kèm chèn công thức Excel sống như <code>=SUMIFS(...)</code>, <code>=SUM(...)</code> hoặc <code>=XLOOKUP(...)</code> vào tệp <code>.xlsx</code> đầu ra.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 2: Không kiểm tra lại công thức và logic nghiệp vụ vì tin Excel tự tính là chắc chắn đúng</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Thấy tệp Excel do AI xuất ra có đầy đủ công thức sống và không báo mã lỗi <code>#REF!</code> hay <code>#DIV/0!</code> nên gửi thẳng cho cấp trên mà không rà lại công thức đang viết điều gì.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Excel chỉ đảm bảo tính chính xác phép toán mà bạn giao cho nó, chứ hoàn toàn không biết công thức đó có khớp với định nghĩa nghiệp vụ của công ty bạn hay không. AI vẫn có thể chọn hụt dòng cuối cùng (ví dụ viết <code>=SUM(B2:B9)</code> trong khi dữ liệu kéo dài tới ô <code>B10</code>) hoặc dùng nhầm mẫu số khi tính chỉ số đo lường hiệu quả công việc (<strong>KPI</strong> — <em>Key Performance Indicator</em>), chẳng hạn tính biên lợi nhuận lại đem chia cho giá vốn thay vì chia cho doanh thu.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Bấm phím <code>F2</code> hoặc nhấn vào thanh công thức trên các ô tổng và ô chỉ số trọng yếu để kiểm tra trực quan vùng ô được tô màu, đồng thời đối chiếu nhanh một đến hai dòng mẫu với dữ liệu gốc.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 3: Gửi ngay tệp vừa tải xuống mà không xem trước bản in</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Tải tệp <code>.docx</code> hoặc <code>.xlsx</code> AI vừa xuất xuống máy rồi đính kèm gửi ngay cho khách hàng mà không hề mở lên xem qua.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Không phải ứng dụng AI nào cũng được tích hợp sẵn vòng lặp Vision soi ảnh trang. Thêm vào đó, sự khác biệt về bộ phông chữ cài sẵn giữa máy chủ Linux chạy hộp cát và máy tính Windows hoặc macOS của người nhận rất dễ làm nhảy dòng, cắt đôi bảng giữa hai trang, lỗi dấu tiếng Việt hoặc làm cột số hẹp lại thành dấu <code>###</code>.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Dành khoảng ba mươi giây mở tệp ngay trên Word hoặc Excel và chọn chế độ xem trước bản in (<em>Print Preview</em>) để kiểm tra dấu tiếng Việt, đường ngắt trang và vị trí biểu đồ trước khi gửi.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 4: Tải nguyên tệp chứa dữ liệu mật lên tài khoản AI cá nhân chưa được phê duyệt</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Tải bảng lương toàn công ty, danh sách số Căn cước công dân (<strong>CCCD</strong>) và số điện thoại khách hàng, hoặc hợp đồng có điều khoản bảo mật (<strong>NDA</strong> — <em>Non-Disclosure Agreement</em>) lên tài khoản AI cá nhân miễn phí chỉ để nhờ định dạng lại cho đẹp.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Tài liệu văn phòng thường chứa nhóm dữ liệu nhạy cảm nhất của doanh nghiệp. Các tài khoản cá nhân miễn phí có thể lưu trữ dữ liệu để cải thiện mô hình hoặc không đáp ứng quy định bảo mật nội bộ và pháp luật về bảo vệ dữ liệu cá nhân.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Ẩn danh hóa dữ liệu trước khi tải lên bằng cách thay tên thật thành mã giả như <code>KH_001</code> hay <code>NV_01</code> và xóa các cột nhạy cảm, hoặc chỉ xử lý trên gói AI doanh nghiệp đã được cấp phép có cam kết không dùng dữ liệu khách hàng để huấn luyện mô hình.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 5: Giao đề bài quá mơ hồ kiểu "Làm giúp tôi tệp báo cáo thật đẹp"</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Gửi một tệp số liệu kèm duy nhất một câu ngắn gọn <em>"Phân tích rồi làm báo cáo Word và Excel thật đẹp giúp tôi."</em></p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Khi không biết ai sẽ đọc báo cáo, đơn vị tiền tệ là triệu đồng hay đô la Mỹ, cần chia thành mấy trang tính hay công thức tính KPI của công ty bạn ra sao, AI buộc phải tự đoán theo mẫu chung chung nhất, khiến bạn tốn rất nhiều lượt chỉnh sửa về sau.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Ngay từ đầu, hãy nêu rõ bốn thông tin nền tảng: đối tượng đọc báo cáo, cấu trúc các mục hoặc trang tính cần có, định nghĩa công thức KPI kèm đơn vị tính, và đính kèm tệp mẫu thương hiệu nếu công ty bạn có sẵn.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-small">
+        <strong>Ghi chú thực tế về bản xem trước trên máy cá nhân:</strong> Khi mở một tệp <code>.xlsx</code> do mã Python tạo ra nhưng chưa chạy qua bước tính lại bằng LibreOffice, một số ứng dụng xem nhanh trên điện thoại có thể hiển thị ô công thức bằng số <code>0</code> cho tới khi bạn mở tệp đó trên Excel thật và bấm lưu lại. Đó chính là lý do bước tính lại công thức trong Harness lại quan trọng đến vậy.
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Mở rộng khả năng kết nối &amp; Cầu nối sang Bài 08</div>
+      <h2>Từ việc tạo tệp trên máy đến kết nối trực tiếp vào dịch vụ đang chạy</h2>
+      <p>
+        Trong Bài 07 này, AI đã có thể đọc tệp bạn tải lên và trả về những tệp Word, Excel hay PDF hoàn chỉnh nhờ môi trường chạy mã trong Harness. Tuy nhiên, phần lớn dữ liệu công việc hằng ngày không nằm yên trong một tệp rời để bạn tải lên thủ công, mà đang chảy liên tục bên trong hộp thư Gmail, kho Google Drive, lịch làm việc hay tin nhắn đội nhóm. Để AI kết nối an toàn và thống nhất vào những dịch vụ sống đó mà không phải viết lại hàng trăm bộ kết nối rời rạc, cả ngành đã xây dựng một chuẩn giao tiếp chung mang tên <strong>MCP (Model Context Protocol)</strong> — đó chính là trọng tâm của Bài 08 tiếp theo.
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Hãy tự diễn đạt lại bằng lời của mình trước khi bấm mở từng mục để đối chiếu phần tóm tắt cốt lõi và mẹo nhớ nhanh.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích cấu trúc thật bên trong các tệp .docx, .xlsx, .pptx theo chuẩn mở OOXML</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Các tệp Office hiện đại có đuôi kết thúc bằng chữ <code>x</code> đều tuân theo chuẩn mở <strong>OOXML</strong> (<em>Office Open XML</em>). Thực chất chúng là một gói nén <code>.zip</code> chứa các tệp văn bản <strong>XML</strong> có cấu trúc rõ ràng (như <code>sheet1.xml</code>, <code>document.xml</code> và <code>styles.xml</code>) cùng thư mục lưu ảnh riêng (<code>media/</code>). Vì đây là định dạng văn bản chuẩn hóa công khai, các chương trình máy tính và mã nguồn do AI viết hoàn toàn có thể đọc, tạo mới và chỉnh sửa chúng.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hễ thấy chữ <strong>"x"</strong> ở cuối <code>.docx</code>, <code>.xlsx</code> hay <code>.pptx</code>, hãy nhớ ngay đó là <strong>XML bên trong gói ZIP</strong> — chỉ cần đổi đuôi sang <code>.zip</code> rồi giải nén là thấy toàn chữ và thư mục ảnh.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích hai cơ chế chính giúp AI tạo tệp Word, Excel và PDF dù LLM chỉ sinh văn bản</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Cơ chế thứ nhất mạnh và phổ biến nhất là Model viết mã chương trình bằng Python (sử dụng thư viện như <code>openpyxl</code> hay <code>python-docx</code>) để Harness chạy trong hộp cát Sandbox và xuất ra tệp thật. Cơ chế thứ hai là Model sinh văn bản cấu trúc gọn nhẹ như HTML kèm CSS, Markdown hoặc chỉnh trực tiếp thẻ XML, rồi Harness dùng công cụ chuyển đổi như <code>WeasyPrint</code> hay <code>Pandoc</code> để xuất sang PDF hoặc Word.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Cần bảng tính có công thức sống và dữ liệu lớn thì dùng <strong>Cơ chế 1 (Viết mã xuất tệp)</strong>; còn cần báo cáo PDF thiết kế đẹp hoặc chuyển tài liệu chữ nhanh thì dùng <strong>Cơ chế 2 (Văn bản cấu trúc rồi chuyển đổi)</strong>.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích vì sao chèn công thức sống trong Excel vượt trội hơn việc để AI tự tính nhẩm</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Bởi vì mô hình ngôn ngữ dự đoán chữ theo xác suất nên rất dễ tính sai các phép cộng dài hoặc bỏ sót dòng dữ liệu. Ngược lại, khi AI chèn công thức sống như <code>=SUM(...)</code>, <code>=IF(...)</code> hay <code>=SUMIFS(...)</code> thông qua mã chương trình, toàn bộ phép tính được giao cho bộ máy toán học chính xác tuyệt đối của Excel xử lý, đồng thời bảng tính vẫn tự cập nhật mỗi khi bạn sửa số liệu đầu vào sau này.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy nhớ câu khẩu quyết <strong>"AI viết công thức, Excel bấm máy tính."</strong> Đừng bắt một nhà văn đi tính nhẩm sổ kế toán thay cho máy tính bỏ túi.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích cách ba lớp Model, Skill và Harness phối hợp để tạo và tự kiểm tra tài liệu</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Lớp <strong>Model</strong> hiểu mục tiêu nghiệp vụ và viết mã; lớp <strong>Skill</strong> đặt ra tiêu chuẩn nghề nghiệp (phân biệt màu giữa số nhập tay và công thức, cấm gõ cứng kết quả tổng, quét sạch sáu mã lỗi bảng tính và căn lề chuẩn in); còn lớp <strong>Harness</strong> chạy mã, gọi LibreOffice tính lại công thức và xuất ảnh từng trang cho <strong>Vision Model</strong> tự soi lỗi bố cục rồi sửa theo vòng lặp trước khi giao tệp.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Ba vai diễn):</strong> Model là kỹ sư viết mã, Skill là bộ quy chuẩn chất lượng nghề nghiệp, còn Harness vừa là xưởng sản xuất vừa là phòng kiểm định soi ảnh trước khi xuất xưởng.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích các anti-patterns phổ biến và cách kiểm soát an toàn khi nhờ AI tạo tài liệu văn phòng</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Cần tránh năm sai lầm thường gặp: bắt AI tự tính nhẩm bảng lớn bằng chữ thay vì chạy mã chèn công thức; tin mù quáng công thức mà không kiểm tra đúng logic nghiệp vụ và vùng tham chiếu; gửi tệp đi mà không xem trước bản in; tải dữ liệu mật chưa ẩn danh lên công cụ cá nhân; và đưa đề bài quá mơ hồ thiếu cấu trúc cũng như đơn vị tính.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Ba bước kiểm trước khi gửi):</strong> Nhấn <strong>F2</strong> để soi vùng công thức, mở <strong>Print Preview</strong> để soi lề trang cùng phông chữ và dấu <code>###</code>, và luôn giữ nguyên tắc <strong>ẩn danh dữ liệu</strong> nhạy cảm ngay từ bước đầu.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (12 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/12 • Đã trả lời: 0/12</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = [
+      {
+        question: "Nếu bạn đổi tên một tệp <code>bao_cao.xlsx</code> hoặc <code>hop_dong.docx</code> thành đuôi <code>.zip</code> rồi giải nén, bạn sẽ thấy gì bên trong?",
+        correct: 1,
+        options: [
+          {
+            text: "Tệp bị hỏng hoàn toàn và không thể giải nén vì Office dùng định dạng mã hóa bí mật độc quyền.",
+            explanation: "Định dạng Office từ năm 2007 trở đi tuân theo chuẩn mở OOXML dựa trên gói nén ZIP; chỉ khi tệp được đặt mật khẩu bảo vệ mới bị mã hóa nội dung."
+          },
+          {
+            text: "Một cây thư mục chứa các tệp văn bản XML mô tả nội dung, định dạng, công thức (như <code>sheet1.xml</code>, <code>document.xml</code>, <code>styles.xml</code>) cùng thư mục ảnh <code>media/</code>.",
+            explanation: "Đúng bản chất chuẩn OOXML: tệp .docx và .xlsx thực chất là gói ZIP đóng gói các tệp văn bản XML có cấu trúc cùng tài nguyên hình ảnh."
+          },
+          {
+            text: "Một tệp hình ảnh duy nhất chụp lại toàn bộ các trang tài liệu giống như ảnh chụp màn hình.",
+            explanation: "Word và Excel lưu dữ liệu có cấu trúc (chữ, ô, công thức, kiểu dáng) để có thể chỉnh sửa và tính toán, không lưu dạng ảnh chụp tĩnh."
+          },
+          {
+            text: "Mã nguồn cài đặt của phần mềm Microsoft Office để máy tính tự mở tệp.",
+            explanation: "Tệp tài liệu chỉ chứa dữ liệu và siêu dữ liệu của chính văn bản đó, không chứa phần mềm Microsoft Office."
+          }
+        ]
+      },
+      {
+        question: "Chữ <code>x</code> ở cuối các đuôi tệp văn phòng hiện đại như <code>.docx</code>, <code>.xlsx</code> và <code>.pptx</code> đại diện cho điều gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Viết tắt của 'eXtra', nghĩa là tệp có dung lượng lớn hơn phiên bản cũ.",
+            explanation: "Thực tế tệp chuẩn mới thường nhẹ hơn vì được nén ZIP; chữ 'x' không mang nghĩa dung lượng lớn."
+          },
+          {
+            text: "Viết tắt của 'eXclusive', nghĩa là chỉ mở được duy nhất trên hệ điều hành Windows.",
+            explanation: "Ngược lại, đây là chuẩn quốc tế mở giúp macOS, Linux, Google Docs, Google Sheets và LibreOffice đều đọc ghi được."
+          },
+          {
+            text: "Viết tắt của XML (trong chuẩn mở OOXML — Office Open XML), thể hiện tệp được xây dựng từ các tệp văn bản có thẻ cấu trúc XML.",
+            explanation: "Chính xác: XML là định dạng văn bản cấu trúc chuẩn mở giúp mọi phần mềm và mã chương trình do AI tạo ra đều tương tác được với tài liệu Office."
+          },
+          {
+            text: "Ký hiệu chỉ ra rằng tệp này đã được tạo ra bởi trí tuệ nhân tạo.",
+            explanation: "Chuẩn đuôi .docx và .xlsx ra đời từ Microsoft Office 2007, rất lâu trước kỷ nguyên mô hình ngôn ngữ lớn phổ biến."
+          }
+        ]
+      },
+      {
+        question: "Bản chất của AI Model (LLM) là chỉ sinh văn bản (tokens). Cơ chế phổ biến và mạnh nhất giúp một hệ thống AI tạo ra được tệp Excel <code>.xlsx</code> thật cho bạn tải về là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Model viết một đoạn mã lập trình (ví dụ Python dùng thư viện <code>openpyxl</code> hoặc <code>pandas</code>), sau đó Harness chạy đoạn mã đó trong môi trường Sandbox để tạo ra tệp <code>.xlsx</code> thật.",
+            explanation: "Chính xác: LLM tận dụng thế mạnh viết mã rõ ràng, còn Harness chạy mã đó qua thư viện chuẩn để đóng gói ra tệp Excel hợp lệ."
+          },
+          {
+            text: "Model tự điều khiển con trỏ chuột trên máy tính của bạn để mở Microsoft Excel rồi gõ từng ô.",
+            explanation: "Các hệ thống tạo tệp Office chuẩn không cần chiếm chuột bấm từng ô trên máy bạn mà tạo tệp trực tiếp bằng mã trong môi trường chạy an toàn."
+          },
+          {
+            text: "Model chụp ảnh bảng Markdown trong khung trò chuyện rồi đổi tên tệp ảnh đó thành <code>.xlsx</code>.",
+            explanation: "Đổi tên ảnh sang .xlsx không tạo ra tệp Excel hợp lệ và Excel sẽ báo lỗi không mở được."
+          },
+          {
+            text: "Model gửi yêu cầu qua internet nhờ một nhân viên nhập liệu ngồi gõ tay hộ trong vài giây.",
+            explanation: "Quá trình xuất tệp hoàn toàn tự động bằng chương trình máy tính thực thi mã, không có người gõ hộ phía sau."
+          }
+        ]
+      },
+      {
+        question: "Trong Excel, vì sao việc để AI viết mã chèn công thức sống như <code>=SUM(B2:B10)</code> quan trọng hơn hẳn việc để AI tự cộng nhẩm rồi điền con số tĩnh vào ô <code>B11</code>?",
+        correct: 3,
+        options: [
+          {
+            text: "Vì Excel không cho phép lưu các con số tĩnh nếu không có dấu bằng phía trước.",
+            explanation: "Excel lưu số tĩnh hoàn toàn bình thường; lý do tránh số tĩnh nằm ở độ chính xác và khả năng tự động cập nhật."
+          },
+          {
+            text: "Vì viết công thức tốn nhiều dung lượng ổ cứng hơn nên tệp trông chuyên nghiệp hơn.",
+            explanation: "Dung lượng lớn hơn không phải lợi ích; thực tế chuỗi công thức rất nhẹ."
+          },
+          {
+            text: "Vì AI không thể viết các chữ số từ 0 đến 9 trong văn bản.",
+            explanation: "AI viết chữ số bình thường, nhưng điểm yếu nằm ở việc thực hiện phép tính số học chính xác bằng cơ chế dự đoán xác suất."
+          },
+          {
+            text: "Vì LLM dễ tính nhẩm sai do bản chất dự đoán xác suất; chèn công thức sống giao phép tính cho bộ máy toán học chính xác tuyệt đối của Excel và bảng tự cập nhật khi bạn sửa số đầu vào.",
+            explanation: "Chính xác: kết hợp điểm mạnh lập công thức của AI với bộ tính toán tất định của Excel giúp loại bỏ sai số số học và giữ bảng tính luôn linh hoạt."
+          }
+        ]
+      },
+      {
+        question: "Khi nào Cơ chế 2 (AI sinh văn bản cấu trúc như HTML kết hợp CSS hoặc Markdown rồi chuyển đổi sang PDF hoặc Word) đặc biệt phát huy ưu thế?",
+        correct: 1,
+        options: [
+          {
+            text: "Khi cần xây dựng mô hình tài chính 10 trang tính với hàng trăm công thức Excel liên kết chéo nhau.",
+            explanation: "Mô hình tài chính nhiều trang tính có công thức sống là thế mạnh tuyệt đối của Cơ chế 1 (Python và openpyxl), không phải HTML hay Markdown."
+          },
+          {
+            text: "Khi cần tạo nhanh các tài liệu PDF trình bày đẹp mắt như hồ sơ năng lực, báo cáo tóm tắt (từ HTML và CSS sang PDF) hoặc chuyển tài liệu chữ thuần từ Markdown sang Word.",
+            explanation: "Chính xác: HTML kết hợp CSS cho phép kiểm soát thẩm mỹ trang PDF rất linh hoạt, còn Markdown chuyển qua Pandoc rất gọn nhẹ cho văn bản hành chính đơn giản."
+          },
+          {
+            text: "Khi cần xử lý thống kê trên tệp CSV nặng 100.000 dòng dữ liệu giao dịch.",
+            explanation: "Với 100.000 dòng dữ liệu, bắt buộc phải dùng Cơ chế 1 (mã Python và pandas) vì dữ liệu quá lớn để AI đọc và viết lại thủ công dạng văn bản."
+          },
+          {
+            text: "Khi máy tính không có kết nối với bất kỳ phần mềm chuyển đổi hay Harness nào.",
+            explanation: "Để chuyển HTML hoặc Markdown thành tệp PDF hoặc DOCX thật, Harness vẫn cần công cụ chuyển đổi như WeasyPrint, trình duyệt chạy ngầm hoặc Pandoc."
+          }
+        ]
+      },
+      {
+        question: "Trong kiến trúc phối hợp ba lớp (Model, Skill và Harness) khi tạo báo cáo tài chính Excel, vai trò chính xác của lớp <strong>Skill</strong> là gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Cung cấp bộ xử lý đồ họa để tăng tốc độ chạy mã Python.",
+            explanation: "Phần cứng và môi trường chạy mã thuộc về hạ tầng và Harness, không phải Skill."
+          },
+          {
+            text: "Thay thế hoàn toàn AI Model để tự động hiểu yêu cầu tiếng Việt của người dùng.",
+            explanation: "Skill chỉ là tập hướng dẫn và tiêu chuẩn chuyên môn dạng văn bản hoặc quy trình; AI Model vẫn là bộ não đọc hiểu yêu cầu và viết mã."
+          },
+          {
+            text: "Quy định các tiêu chuẩn nghề nghiệp và danh mục kiểm định (như mã màu phân biệt số nhập tay và công thức, cấm gõ cứng kết quả tổng, bắt buộc quét sạch các lỗi <code>#REF!</code>, <code>#DIV/0!</code> và căn lề chuẩn in).",
+            explanation: "Chính xác: Skill đóng gói chuẩn mực của chuyên gia tài chính và văn phòng để định hướng Model viết mã đúng chuẩn ngay từ đầu."
+          },
+          {
+            text: "Lưu mật khẩu tài khoản Microsoft 365 của người dùng.",
+            explanation: "Skill không liên quan tới việc lưu trữ mật khẩu hay tài khoản cá nhân."
+          }
+        ]
+      },
+      {
+        question: "Sau khi đoạn mã <code>openpyxl</code> tạo xong tệp <code>bao_cao.xlsx</code>, vì sao một Harness chuyên nghiệp vẫn cần chạy thêm phần mềm <strong>LibreOffice</strong> ở chế độ dòng lệnh?",
+        correct: 0,
+        options: [
+          {
+            text: "Vì <code>openpyxl</code> chỉ ghi chuỗi công thức mà không tự tính ra giá trị hiển thị; chạy LibreOffice giúp tính lại toàn bộ công thức, phát hiện lỗi như <code>#DIV/0!</code> hay <code>#VALUE!</code> và xuất PDF rồi tách ảnh để kiểm tra.",
+            explanation: "Chính xác: bước tính lại công thức và kiểm tra lỗi này đảm bảo công thức chạy thật không sai sót, đồng thời tạo ảnh từng trang để kiểm tra bố cục."
+          },
+          {
+            text: "Vì Microsoft cấm tệp do Python tạo ra mở trực tiếp trên máy tính Windows.",
+            explanation: "Tệp OOXML chuẩn do openpyxl tạo ra hoàn toàn mở được trực tiếp trên Microsoft Excel; LibreOffice được dùng để tính sẵn giá trị và kiểm lỗi tự động."
+          },
+          {
+            text: "Vì LibreOffice tự động dịch toàn bộ báo cáo tiếng Việt sang tiếng Anh.",
+            explanation: "LibreOffice không dịch ngôn ngữ; nó đóng vai trò bộ máy tính bảng tính và bộ xuất trang in."
+          },
+          {
+            text: "Vì cần nén tệp Excel thành tệp âm thanh MP3 cho nhẹ hơn.",
+            explanation: "Không liên quan; LibreOffice chuyển bảng tính sang PDF và hình ảnh phục vụ kiểm tra chất lượng tài liệu."
+          }
+        ]
+      },
+      {
+        question: "Trong quy trình tạo tài liệu nâng cao, mục đích của bước xuất từng trang <code>.docx</code> hoặc <code>.xlsx</code> thành ảnh PNG rồi gửi lại cho <strong>Vision Model</strong> là gì?",
+        correct: 3,
+        options: [
+          {
+            text: "Để giao cho người dùng các tệp ảnh thay vì tệp Word và Excel gốc.",
+            explanation: "Ảnh PNG chỉ là bước kiểm tra nội bộ; sản phẩm cuối bàn giao cho người dùng vẫn là tệp .docx hoặc .xlsx thật có thể chỉnh sửa."
+          },
+          {
+            text: "Để giảm kích thước Context Window của cuộc trò chuyện xuống bằng 0.",
+            explanation: "Gửi thêm ảnh thực tế còn tiêu tốn thêm token đầu vào, nhưng đổi lại nâng cao chất lượng trình bày lên rất nhiều."
+          },
+          {
+            text: "Vì AI không thể đọc được chữ viết trong mã nguồn Python của chính nó.",
+            explanation: "AI đọc mã Python rất tốt, nhưng đọc mã không giúp thấy được hình dạng hiển thị thực tế khi dàn trang, chẳng hạn khi biểu đồ vô tình đè lên chữ."
+          },
+          {
+            text: "Để AI tự nhìn bằng mắt kiểm tra lỗi thẩm mỹ thực tế (như tràn cột hiện <code>###</code>, biểu đồ chồng lên bảng, vỡ lề hay tiêu đề bị tách trang) rồi tự sửa mã trước khi bàn giao.",
+            explanation: "Chính xác: vòng lặp kiểm tra thị giác (Visual Inspection Loop) giúp bắt những lỗi dàn trang mà việc kiểm tra cú pháp mã không bao giờ phát hiện ra."
+          }
+        ]
+      },
+      {
+        question: "Bạn có một tệp Excel 800 dòng đơn hàng và muốn tính tổng doanh thu theo từng tỉnh thành. Cách làm nào dưới đây là <strong>Anti-pattern</strong> (nên tránh)?",
+        correct: 1,
+        options: [
+          {
+            text: "Tải tệp lên công cụ AI có chạy mã và yêu cầu viết mã Python tạo trang tính tổng hợp dùng công thức <code>=SUMIFS(...)</code>.",
+            explanation: "Đây là cách làm rất tốt: vừa xử lý chính xác 800 dòng, vừa giữ được công thức sống trong tệp kết quả."
+          },
+          {
+            text: "Sao chép toàn bộ 800 dòng dán vào khung trò chuyện văn bản thuần (không chạy mã) rồi nhờ AI tự cộng nhẩm và in ra bảng tổng hợp để bạn dán vào báo cáo.",
+            explanation: "Chính xác, đây là Anti-pattern: LLM rất dễ cộng sai hoặc bỏ sót các dòng ở giữa khi tính nhẩm bằng chữ trên dữ liệu dài, lại cho ra con số chết không tự cập nhật."
+          },
+          {
+            text: "Nhờ AI viết sẵn công thức <code>=SUMIFS(...)</code> hoặc hướng dẫn tạo Pivot Table để bạn áp dụng ngay trong Excel.",
+            explanation: "Đây là cách làm thông minh và an toàn vì Excel trực tiếp thực hiện mọi phép cộng trên dữ liệu gốc."
+          },
+          {
+            text: "Ẩn danh hóa tên khách hàng trong tệp rồi dùng AI phân tích bằng Python trong Sandbox và kiểm tra lại công thức ở trang tính kết quả.",
+            explanation: "Đây là quy trình chuẩn mẫu mực cả về độ chính xác số liệu lẫn an toàn quyền riêng tư."
+          }
+        ]
+      },
+      {
+        question: "Một tệp Excel do AI tạo không hề báo bất kỳ mã lỗi nào (không có <code>#REF!</code>, <code>#DIV/0!</code> hay <code>#VALUE!</code>). Điều này có đảm bảo 100 phần trăm số liệu trong báo cáo đã đúng về mặt nghiệp vụ chưa?",
+        correct: 2,
+        options: [
+          {
+            text: "Có, vì Excel sẽ tự động hiện thông báo đỏ nếu công thức hiểu sai định nghĩa kinh doanh của công ty bạn.",
+            explanation: "Excel chỉ kiểm tra cú pháp và lỗi toán học, hoàn toàn không biết công thức đó có khớp định nghĩa KPI nghiệp vụ của bạn hay không."
+          },
+          {
+            text: "Có, miễn là AI đã dùng thư viện Python <code>openpyxl</code> thì mọi con số đều chắc chắn đúng.",
+            explanation: "Thư viện chỉ ghi đúng những gì đoạn mã yêu cầu; nếu logic trong mã chọn thiếu dòng hoặc sai mẫu số thì kết quả vẫn sai."
+          },
+          {
+            text: "Chưa chắc — AI vẫn có thể hiểu sai công thức nghiệp vụ (ví dụ tính biên lợi nhuận lại chia cho giá vốn thay vì chia cho doanh thu) hoặc chọn thiếu dòng cuối trong vùng <code>SUM</code>, nên con người vẫn phải kiểm tra công thức trọng yếu.",
+            explanation: "Chính xác: sạch lỗi kỹ thuật không đồng nghĩa với đúng logic nghiệp vụ; bấm F2 rà soát vùng tham chiếu và đối chiếu một đến hai dòng mẫu luôn là bước bắt buộc."
+          },
+          {
+            text: "Không bao giờ đúng vì công thức Excel không thể tính được số thập phân.",
+            explanation: "Excel xử lý số thập phân và phép tính tài chính rất chính xác; rủi ro nằm ở sai lệch logic nghiệp vụ chứ không phải khả năng tính toán của Excel."
+          }
+        ]
+      },
+      {
+        question: "Trong tệp Excel AI tạo ra, một cột số tiền hiển thị toàn ký tự <code>#######</code> thay vì con số. Nguyên nhân gốc rễ và cách xử lý đúng là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Độ rộng cột đang nhỏ hơn chiều dài chuỗi số đã định dạng; chỉ cần nới rộng cột (hoặc yêu cầu AI và Skill tự tính độ rộng cột cộng thêm khoảng đệm).",
+            explanation: "Chính xác: Excel dùng dấu ### để cảnh báo con số bị cắt khuất do cột quá hẹp, không phải dữ liệu bị xóa mất."
+          },
+          {
+            text: "AI đã tự ý mã hóa số tiền thành mật khẩu để bảo mật.",
+            explanation: "Dấu ### là cơ chế hiển thị của Excel khi cột quá hẹp, hoàn toàn không phải mã hóa bảo mật."
+          },
+          {
+            text: "Tệp <code>.xlsx</code> bị hỏng cấu trúc ZIP và không thể khôi phục số liệu.",
+            explanation: "Giá trị số bên trong ô vẫn còn nguyên vẹn 100 phần trăm, chỉ cần kéo rộng cột là số hiện ra đầy đủ."
+          },
+          {
+            text: "Công thức trong ô đang bị lỗi chia cho số không.",
+            explanation: "Lỗi chia cho số không trong Excel hiển thị là <code>#DIV/0!</code>, không phải <code>#######</code>."
+          }
+        ]
+      },
+      {
+        question: "Bạn muốn nhờ AI định dạng lại một bảng lương có đầy đủ họ tên, số Căn cước công dân (CCCD) và mức lương thực nhận của 120 nhân viên trên một tài khoản chatbot AI miễn phí cá nhân. Hành động nào sau đây là an toàn nhất?",
+        correct: 3,
+        options: [
+          {
+            text: "Tải thẳng tệp gốc lên vì chatbot chỉ đọc trong vài giây rồi tự quên.",
+            explanation: "Tài khoản miễn phí cá nhân thường không có cam kết bảo mật doanh nghiệp và dữ liệu có thể bị lưu lại hoặc dùng để cải thiện mô hình."
+          },
+          {
+            text: "Đổi đuôi tệp từ <code>.xlsx</code> sang <code>.zip</code> rồi tải lên để AI không biết đây là bảng lương.",
+            explanation: "Đổi đuôi sang .zip không hề che giấu thông tin; giải nén ra vẫn đọc nguyên vẹn họ tên, số CCCD và lương nhân viên."
+          },
+          {
+            text: "Chụp ảnh màn hình bảng lương gửi lên thay vì gửi tệp Excel.",
+            explanation: "Vision Model đọc chữ trên ảnh cực kỳ rõ, nên gửi ảnh chứa dữ liệu nhạy cảm cũng gây rủi ro lộ lọt tương tự gửi tệp."
+          },
+          {
+            text: "Không tải dữ liệu thật lên công cụ cá nhân: hãy dùng dữ liệu giả đã ẩn danh (ví dụ mã <code>NV_001</code>, xóa cột CCCD) để AI viết mã hoặc mẫu công thức rồi tự áp dụng trên máy mình, hoặc dùng môi trường AI doanh nghiệp đã được cấp phép.",
+            explanation: "Chính xác: nguyên tắc tách biệt dữ liệu nhạy cảm khỏi công cụ không được cấp phép giúp bạn vẫn tận dụng được sức mạnh của AI mà giữ trọn an toàn thông tin."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

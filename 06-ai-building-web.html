@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 06: Ứng dụng AI tạo Website — Bản chất HTML, CSS và JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    /* Scoped styles for the interactive Coffee Card Mini-Demo */
+    .demo-stage {
+      background: #ffffff;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 280px;
+    }
+
+    .demo-status-bar {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .demo-status-bar.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* Styled mode (CSS ON) */
+    .coffee-card.css-on {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      border: 1px solid #fde68a;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.12);
+      font-family: var(--font-sans);
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+
+    .coffee-card.css-on .coffee-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .coffee-card.css-on .coffee-title {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .coffee-card.css-on .coffee-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .coffee-card.css-on .coffee-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      margin-bottom: 14px;
+    }
+
+    .coffee-card.css-on .coffee-unit-price {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .coffee-card.css-on .coffee-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .coffee-card.css-on .coffee-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .coffee-card.css-on .coffee-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #f59e0b;
+      background: #ffffff;
+      color: #92400e;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .coffee-card.css-on .coffee-btn:hover {
+      background: #fef3c7;
+    }
+
+    .coffee-card.css-on .coffee-btn-order {
+      flex: 1;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    .coffee-card.css-on .coffee-btn-order:hover {
+      background: linear-gradient(135deg, #b45309, #92400e);
+    }
+
+    .coffee-card.css-on .coffee-qty-pill {
+      min-width: 58px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .coffee-card.css-on .coffee-msg {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #15803d;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 38px;
+    }
+
+    /* Raw 1995 HTML mode (CSS OFF) */
+    .coffee-card.css-off {
+      width: 100%;
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      line-height: 1.45;
+    }
+
+    .coffee-card.css-off .coffee-badge {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .coffee-card.css-off .coffee-title {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 4px 0 8px;
+      color: #000000;
+    }
+
+    .coffee-card.css-off .coffee-desc {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #000000;
+    }
+
+    .coffee-card.css-off .coffee-price-row {
+      margin: 8px 0;
+    }
+
+    .coffee-card.css-off .coffee-unit-price,
+    .coffee-card.css-off .coffee-total {
+      display: block;
+      font-size: 1rem;
+      color: #000000;
+      font-weight: 400;
+    }
+
+    .coffee-card.css-off .coffee-actions {
+      margin: 10px 0;
+    }
+
+    .coffee-card.css-off .coffee-btn {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.92rem;
+      padding: 2px 8px;
+      background: #e5e5e5;
+      color: #000000;
+      border: 2px outset #a3a3a3;
+      border-radius: 0;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .coffee-card.css-off .coffee-qty-pill {
+      margin: 0 6px;
+      font-weight: 400;
+    }
+
+    .coffee-card.css-off .coffee-msg {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      color: #000000;
+    }
+  </style>
+</head>
+<body data-page="06">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần III • Bài 06 / 09</div>
+      <h1>Ứng dụng AI tạo Website: Bản chất HTML, CSS và JavaScript</h1>
+      <p class="lesson-subtitle">
+        Bóc tách ba lớp văn bản tạo nên mọi trang web trên internet, tự tay bật tắt từng lớp ngay trên bài học, hiểu rõ vì sao AI kết hợp Harness tạo web xuất sắc đến vậy và đâu là ranh giới giữa trang web tĩnh với một hệ thống hoàn chỉnh.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. Ba lớp HTML, CSS và JS</a>
+      <a href="#sec-2">2. Trình duyệt dựng trang</a>
+      <a href="#sec-3">3. Mini-Demo tương tác</a>
+      <a href="#sec-4">4. Vì sao AI làm web giỏi?</a>
+      <a href="#sec-5">5. Giới hạn cần biết</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (12 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Nếu trước đây việc tạo ra một trang web giới thiệu dự án, một máy tính lãi suất tương tác hay một tài liệu học tập sinh động đòi hỏi nhiều ngày thiết kế và lập trình, thì ngày nay bạn có thể mô tả ý tưởng bằng tiếng Việt tự nhiên và nhìn thấy AI dựng xong một trang web chạy thật chỉ trong vài chục giây — thậm chí chính trang bài học bạn đang đọc cũng được xây dựng theo đúng cơ chế đó. Điều thú vị là phía sau vẻ ngoài mượt mà của mọi trang web lại là một cấu trúc rất gọn gàng chỉ gồm ba loại tệp văn bản: <strong>HTML</strong> (khung nội dung), <strong>CSS</strong> (định kiểu giao diện) và <strong>JavaScript</strong> (hành vi tương tác). Khi hiểu rõ từng mảnh ghép này cùng cách AI và Harness phối hợp để tạo, xem trước và tự sửa trang web, bạn sẽ biết cách đặt đề bài sắc bén để nhận được đúng giao diện mình cần, tự nhận diện nhanh nguyên nhân mỗi khi gặp lỗi hiển thị, và biết chính xác lúc nào có thể dùng web AI tạo ngay, lúc nào cần hạ tầng máy chủ và kiểm duyệt bảo mật chuyên sâu.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Phân biệt chính xác vai trò của ba thành phần cấu tạo nên mọi trang web: <strong>HTML</strong> (khung xương và nội dung), <strong>CSS</strong> (giao diện và bố cục) và <strong>JavaScript</strong> (hành vi và tương tác).</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Mô tả quy trình <strong>Trình duyệt (Browser)</strong> đọc ba loại tệp văn bản thuần để dựng cây cấu trúc nội dung (<strong>DOM</strong>), áp kiểu hiển thị và xử lý tương tác người dùng.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>Nhận diện trực quan tác động của việc bật hoặc tắt riêng lẻ CSS và JavaScript trên một thành phần web thực tế.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Giải thích <strong>ba nguyên nhân gốc rễ</strong> vì sao AI Model kết hợp cùng <strong>Harness và Skill</strong> có thể tạo Website nhanh và chuẩn xác đến vậy.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>Phân biệt rõ ranh giới năng lực giữa phần giao diện web tĩnh (<strong>Frontend</strong>) mà AI làm rất nhanh với hệ thống máy chủ, cơ sở dữ liệu và bảo mật phía sau (<strong>Backend</strong> và <strong>Database</strong>).</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 06</div>
+      <p>
+        Mọi trang web trên internet đều được ghép từ ba lớp văn bản thuần: <strong>HTML</strong> dựng khung nội dung, <strong>CSS</strong> tô màu và căn chỉnh bố cục, còn <strong>JavaScript</strong> thổi vào khả năng tương tác khi người dùng bấm nút. Chính vì cả ba đều là văn bản thuần có kho ví dụ chuẩn hóa khổng lồ trên internet, lại kết hợp thêm vòng lặp Harness tự mở trình duyệt đọc lỗi và nhìn ảnh chụp màn hình để tự sửa, nên AI dựng các trang web tĩnh (<em>Frontend</em>) cực kỳ xuất sắc. Tuy nhiên, ngay khi trang web cần lưu dữ liệu nhiều người dùng, đăng nhập bảo mật hay thanh toán tiền thật, đó là lãnh địa của máy chủ (<em>Backend</em>) và cơ sở dữ liệu (<em>Database</em>) vốn luôn đòi hỏi hạ tầng chuẩn cùng khâu kiểm duyệt an ninh nghiêm ngặt.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>Giải phẫu 3 thành phần cấu tạo nên mọi trang Web: HTML, CSS và JavaScript</h2>
+      <p>
+        Dù bạn đang mở một tờ báo điện tử, một cửa hàng mua sắm trực tuyến hay chính bài học tương tác này, mọi thứ hiển thị trước mắt bạn trên trình duyệt đều được lắp ghép từ đúng <strong>ba lớp công nghệ nền tảng</strong>. Để dễ hình dung ngay lập tức, bạn hãy so sánh một trang web với cơ thể con người hoặc một ngôi nhà hoàn chỉnh: mỗi lớp đảm nhận một nhiệm vụ hoàn toàn tách biệt nhưng bổ sung chặt chẽ cho nhau.
+      </p>
+      <p>
+        Lớp nền đầu tiên là <strong>HTML</strong> (viết tắt của <em>HyperText Markup Language</em> — Ngôn ngữ đánh dấu siêu văn bản). Đây là phần khung xương và nội dung quy định xem trang web <em>có những thành phần gì</em>, chẳng hạn tiêu đề lớn, đoạn văn, bức ảnh minh họa, bảng số liệu hay chiếc nút bấm. HTML dùng các cặp thẻ mở và thẻ đóng (ví dụ <code>&lt;h3&gt;...&lt;/h3&gt;</code> cho tiêu đề hay <code>&lt;button&gt;...&lt;/button&gt;</code> cho nút bấm) để gắn nhãn ý nghĩa rõ ràng cho từng mẩu thông tin.
+      </p>
+      <p>
+        Tuy nhiên, nếu chỉ có HTML trần trụi thì trang web sẽ giống một trang văn bản trắng đen xếp dọc thô sơ. Vì thế lớp thứ hai mang tên <strong>CSS</strong> (viết tắt của <em>Cascading Style Sheets</em> — Ngôn ngữ định kiểu xếp tầng) ra đời để quyết định mọi thứ <em>trông như thế nào</em>. CSS kiểm soát màu sắc, phông chữ, khoảng cách lề, góc bo tròn, bóng đổ, cách chia nhiều cột và đặc biệt là tính <strong>Responsive</strong> — khả năng tự động co giãn bố cục để trang web vừa gọn đẹp trên màn hình điện thoại nhỏ lẫn màn hình máy tính rộng.
+      </p>
+      <p>
+        Cuối cùng, dù có đủ khung nội dung HTML và lớp áo CSS bắt mắt, trang web vẫn chỉ giống một tấm áp phích in giấy đứng yên nếu thiếu lớp thứ ba là <strong>JavaScript</strong> (thường viết tắt là <strong>JS</strong>). Đây là ngôn ngữ lập trình quyết định trang web <em>phản ứng ra sao</em> khi bạn tương tác: bấm nút cộng thêm một ly cà phê thì tổng tiền tự tăng lên, gõ từ khóa vào ô tìm kiếm thì bảng dữ liệu lập tức lọc gọn, hay bấm nộp bài trắc nghiệm thì điểm số hiện ra ngay mà không cần tải lại cả trang.
+      </p>
+
+      <h3>Nhìn cận cảnh 3 đoạn mã ngắn tạo nên cùng một nút đặt hàng</h3>
+      <p>
+        Bạn không cần phải thuộc lòng cú pháp lập trình để hiểu cách ba lớp này phối hợp với nhau. Chỉ cần liếc qua ba mẩu văn bản ngắn bên dưới, bạn sẽ thấy ngay HTML tạo ra chiếc nút và dòng giá tiền, CSS tô cam và bo tròn chiếc nút đó, còn JavaScript lắng nghe cú bấm chuột để nhân số ly với đơn giá 35.000đ.
+      </p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4><span class="tag">1. HTML</span> Nội dung</h4>
+<pre><code>&lt;h3&gt;Cà phê Sữa Đá&lt;/h3&gt;
+&lt;p&gt;Giá: 35.000đ&lt;/p&gt;
+&lt;button id="addBtn"&gt;
+  +1 ly
+&lt;/button&gt;</code></pre>
+        </div>
+        <div class="mini-card">
+          <h4><span class="tag purple">2. CSS</span> Làm đẹp</h4>
+<pre><code>#addBtn {
+  background: #d97706;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+}</code></pre>
+        </div>
+        <div class="mini-card">
+          <h4><span class="tag amber">3. JavaScript</span> Tương tác</h4>
+<pre><code>let count = 1;
+addBtn.onclick = () =&gt; {
+  count += 1;
+  alert("Tổng: " + count * 35000 + "đ");
+};</code></pre>
+        </div>
+      </div>
+
+      <h3>Giải phẫu trực quan một Thẻ Sản Phẩm qua 3 lớp</h3>
+      <div class="visual-box">
+        <svg viewBox="0 0 860 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giải phẫu chiếc thẻ sản phẩm qua 3 lớp: Chỉ HTML, HTML và CSS, và đủ cả HTML, CSS, JavaScript">
+          <defs>
+            <marker id="webArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Column 1: HTML Only -->
+          <rect x="14" y="16" width="252" height="324" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+          <rect x="30" y="30" width="118" height="24" rx="12" fill="#e2e8f0" />
+          <text x="89" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">1. CHỈ CÓ HTML</text>
+          <text x="30" y="72" font-size="12" fill="#64748b">Đủ nội dung, giao diện thô sơ</text>
+
+          <!-- Raw wireframe card -->
+          <rect x="30" y="88" width="220" height="196" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+          <rect x="42" y="100" width="70" height="44" fill="#f1f5f9" stroke="#64748b" />
+          <text x="77" y="126" text-anchor="middle" font-size="10.5" fill="#475569">[Ảnh ly]</text>
+          <text x="42" y="168" font-size="15" font-weight="700" font-family="Georgia, serif" fill="#000000">Cà phê Sữa Đá</text>
+          <text x="42" y="188" font-size="12" font-family="Georgia, serif" fill="#000000">Giá: 35.000đ mỗi ly</text>
+          <text x="42" y="208" font-size="12" font-family="Georgia, serif" fill="#000000">Số lượng: 1</text>
+          <rect x="42" y="222" width="62" height="24" fill="#e5e7eb" stroke="#6b7280" />
+          <text x="73" y="238" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#000000">+1 ly</text>
+          <rect x="112" y="222" width="78" height="24" fill="#e5e7eb" stroke="#6b7280" />
+          <text x="151" y="238" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#000000">Đặt ngay</text>
+          <text x="42" y="272" font-size="10.5" fill="#94a3b8">Bấm nút vẫn không có phản hồi</text>
+
+          <text x="140" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Khung xương và Nội dung</text>
+          <text x="140" y="328" text-anchor="middle" font-size="11" fill="#64748b">(Kiểu web sơ khai năm 1995)</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="268" y1="178" x2="296" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#webArr)" />
+
+          <!-- Column 2: HTML + CSS -->
+          <rect x="304" y="16" width="252" height="324" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
+          <rect x="320" y="30" width="122" height="24" rx="12" fill="#ede9fe" />
+          <text x="381" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">2. HTML + CSS</text>
+          <text x="320" y="72" font-size="12" fill="#5b21b6">Đẹp mắt, cân đối nhưng đứng yên</text>
+
+          <!-- Styled card -->
+          <rect x="320" y="88" width="220" height="196" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5" />
+          <rect x="334" y="100" width="192" height="52" rx="10" fill="#fef3c7" />
+          <text x="430" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">Cà phê Sữa Đá</text>
+          <text x="334" y="174" font-size="12" fill="#475569">Đậm vị rang xay, sữa đặc</text>
+          <text x="334" y="196" font-size="13.5" font-weight="800" fill="#b45309">35.000đ</text>
+          <text x="526" y="196" text-anchor="end" font-size="11" fill="#64748b">Số lượng: 1</text>
+          <rect x="334" y="212" width="64" height="30" rx="8" fill="#fffbeb" stroke="#f59e0b" />
+          <text x="366" y="231" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">+1 ly</text>
+          <rect x="406" y="212" width="120" height="30" rx="8" fill="#d97706" />
+          <text x="466" y="231" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Đặt ngay</text>
+          <text x="334" y="268" font-size="10.5" fill="#94a3b8">Vẫn tĩnh: bấm +1 chưa đổi số</text>
+
+          <text x="430" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">+ Màu sắc, Phông chữ và Bố cục</text>
+          <text x="430" y="328" text-anchor="middle" font-size="11" fill="#6d28d9">(Giống tờ thực đơn in giấy đẹp)</text>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="558" y1="178" x2="586" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#webArr)" />
+
+          <!-- Column 3: HTML + CSS + JS -->
+          <rect x="594" y="16" width="252" height="324" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+          <rect x="610" y="30" width="160" height="24" rx="12" fill="#dcfce7" />
+          <text x="690" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">3. HTML + CSS + JS</text>
+          <text x="610" y="72" font-size="12" fill="#166534">Đẹp mắt và tương tác tức thì!</text>
+
+          <!-- Interactive card -->
+          <rect x="610" y="88" width="220" height="196" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+          <rect x="624" y="100" width="192" height="52" rx="10" fill="#fef3c7" />
+          <text x="720" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">Cà phê Sữa Đá</text>
+          <text x="624" y="174" font-size="12" font-weight="700" fill="#0f172a">Tổng: 70.000đ</text>
+          <rect x="752" y="159" width="64" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+          <text x="784" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">2 ly</text>
+          <rect x="624" y="192" width="44" height="28" rx="8" fill="#fffbeb" stroke="#f59e0b" />
+          <text x="646" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">-1</text>
+          <rect x="674" y="192" width="48" height="28" rx="8" fill="#fffbeb" stroke="#f59e0b" />
+          <text x="698" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">+1</text>
+          <rect x="728" y="192" width="88" height="28" rx="8" fill="#16a34a" />
+          <text x="772" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Đặt ngay</text>
+          <rect x="624" y="232" width="192" height="36" rx="8" fill="#dcfce7" stroke="#86efac" />
+          <text x="720" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">✓ Đã đặt 2 ly (70.000đ)!</text>
+
+          <text x="720" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">+ Logic tính tiền và Phản hồi</text>
+          <text x="720" y="328" text-anchor="middle" font-size="11" fill="#166534">(Ứng dụng sống động ngay tại chỗ)</text>
+        </svg>
+        <div class="visual-caption">Cùng một mẩu nội dung HTML, thêm CSS sẽ khoác lên diện mạo đẹp mắt, còn thêm JavaScript sẽ thổi vào khả năng tương tác sống động.</div>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> Tách biệt ba lớp giúp việc chỉnh sửa cực kỳ rõ ràng: muốn sửa chữ hay thêm mục thì nhìn vào <strong>HTML</strong>, muốn đổi màu sắc hay bố cục trên điện thoại thì chỉnh <strong>CSS</strong>, còn muốn thay đổi cách nút bấm phản hồi hay công thức tính toán thì sửa <strong>JavaScript</strong>.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Trình duyệt (Browser) biến 3 tệp văn bản thuần thành trang web sống động như thế nào?</h2>
+      <p>
+        Điểm khiến nhiều người bất ngờ nhất khi lần đầu mở mã nguồn của một trang web là phát hiện ra rằng <strong>cả HTML, CSS và JavaScript đều chỉ là những dòng văn bản thuần</strong> (<em>plain text</em>) — bạn hoàn toàn có thể mở và đọc chúng bằng trình soạn thảo Notepad bình thường trên máy tính. Vậy điều gì đã biến những dòng chữ khô khan ấy thành nút bấm bo góc, màu nền chuyển sắc và hiệu ứng tính tiền mượt mà?
+      </p>
+      <p>
+        Toàn bộ phép biến hóa đó do <strong>Trình duyệt (Browser)</strong> như Chrome, Safari, Edge hay Firefox thực hiện. Mỗi khi bạn bấm vào một đường dẫn trang web (hoặc nhấp đúp mở thẳng một tệp <code>.html</code> lưu trên máy), trình duyệt lập tức chạy qua một dây chuyền ba bước chỉ trong tích tắc.
+      </p>
+
+      <h3>Bước 1: Đọc HTML để dựng cây nội dung DOM trong bộ nhớ</h3>
+      <p>
+        Đầu tiên, trình duyệt đọc lần lượt từng cặp thẻ trong tệp HTML và sắp xếp chúng thành một cấu trúc hình cây nằm trong bộ nhớ, gọi là <strong>DOM</strong> (viết tắt của <em>Document Object Model</em> — Mô hình đối tượng tài liệu). Bạn có thể tưởng tượng cây DOM giống sơ đồ phả hệ của trang web: gốc cây là toàn bộ trang, chia ra các cành lớn như phần đầu trang hay chiếc thẻ sản phẩm, rồi trên mỗi cành lại mọc ra những chiếc lá nhỏ hơn như tiêu đề, giá tiền và nút bấm.
+      </p>
+
+      <h3>Bước 2: Áp quy tắc CSS để tính bố cục và vẽ lên màn hình</h3>
+      <p>
+        Khi đã có cây DOM trong tay, trình duyệt đọc tệp CSS rồi đối chiếu từng nhánh trên cây với các quy tắc định kiểu tương ứng. Nó đo chiều rộng màn hình hiện tại (xem bạn đang dùng điện thoại hay màn hình máy tính lớn) để tính chính xác vị trí và kích thước của từng khối theo thiết kế Responsive, sau đó mới tô màu nền, vẽ phông chữ, bo góc và đổ bóng lên màn hình cho mắt bạn nhìn thấy.
+      </p>
+
+      <h3>Bước 3: Chạy JavaScript để lắng nghe thao tác và cập nhật DOM</h3>
+      <p>
+        Sau khi trang đã hiện ra, bộ máy JavaScript bên trong trình duyệt tiếp tục chạy ngầm để chờ các sự kiện từ người dùng, chẳng hạn một cú bấm chuột vào nút <code>+1 ly</code> hay thao tác gõ phím vào ô tìm kiếm. Ngay khi sự kiện xảy ra, đoạn mã JavaScript tính lại tổng tiền rồi sửa trực tiếp giá trị của nhánh <em>Tổng tiền</em> ngay trên cây DOM trong bộ nhớ. Thấy cây DOM thay đổi, trình duyệt lập tức vẽ lại đúng phần vừa đổi chỉ trong vài mili-giây nên cảm giác tương tác cực kỳ tức thì.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">Lớp công nghệ</th>
+              <th style="width: 18%;">Đuôi tệp phổ biến</th>
+              <th style="width: 32%;">Trình duyệt làm gì với nó?</th>
+              <th>Điều gì xảy ra nếu thiếu lớp này?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HTML</strong></td>
+              <td><code>.html</code></td>
+              <td>Đọc thẻ đánh dấu để dựng cây nội dung <strong>DOM</strong> (chữ, ảnh, bảng, nút bấm).</td>
+              <td>Trang web trống trơn, không có nội dung hay thành phần nào để hiển thị.</td>
+            </tr>
+            <tr>
+              <td><strong>CSS</strong></td>
+              <td><code>.css</code></td>
+              <td>Tính kích thước, bố cục và vẽ màu sắc, phông chữ, hiệu ứng lên màn hình.</td>
+              <td>Trang web vẫn có đủ chữ và nút nhưng xếp dọc lộn xộn, thô sơ kiểu văn bản năm 1995.</td>
+            </tr>
+            <tr>
+              <td><strong>JavaScript</strong></td>
+              <td><code>.js</code></td>
+              <td>Lắng nghe cú bấm chuột hoặc gõ phím, chạy phép tính và cập nhật trực tiếp cây DOM.</td>
+              <td>Trang web vẫn đẹp mắt nhưng đứng yên: bấm nút tính tiền, lọc bảng hay làm bài trắc nghiệm đều không phản hồi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3 • Thực hành trực tiếp</div>
+      <h2>Mini-Demo tương tác: Tự tay bật tắt CSS và JavaScript ngay tại đây!</h2>
+      <p>
+        Thay vì chỉ tưởng tượng qua chữ viết, bạn hãy trực tiếp thử nghiệm trên chiếc <strong>Thẻ đặt cà phê mini</strong> ngay bên dưới. Đầu tiên, hãy bấm nút <strong>+1 ly</strong> và <strong>Đặt ngay</strong> khi cả hai lớp đều đang bật để xem trạng thái hoàn chỉnh. Sau đó, bạn hãy lần lượt bỏ dấu tích ở ô <strong>CSS</strong> rồi bỏ dấu tích ở ô <strong>JavaScript</strong> (và thử tắt cả hai cùng lúc) để quan sát tận mắt xem từng lớp đang gánh vác chính xác nhiệm vụ nào.
+      </p>
+
+      <div class="demo-box" id="webLayersDemo">
+        <div class="demo-controls">
+          <label class="demo-toggle" for="toggleCss">
+            <input type="checkbox" id="toggleCss" checked />
+            <span>Bật CSS (Giao diện và Bố cục)</span>
+          </label>
+          <label class="demo-toggle" for="toggleJs">
+            <input type="checkbox" id="toggleJs" checked />
+            <span>Bật JavaScript (Tương tác tính tiền)</span>
+          </label>
+          <button type="button" class="btn" id="demoResetBtn">Đặt lại (1 ly)</button>
+        </div>
+
+        <div class="demo-stage">
+          <div class="coffee-card css-on" id="coffeeCard">
+            <span class="coffee-badge">Best Seller • Giao nhanh 15 phút</span>
+            <h3 class="coffee-title">Cà phê Sữa Đá Sài Gòn</h3>
+            <p class="coffee-desc">Robusta rang mộc đậm đà pha phin truyền thống, kết hợp sữa đặc béo dịu và đá già.</p>
+            <div class="coffee-price-row">
+              <span class="coffee-unit-price">Đơn giá: 35.000đ mỗi ly</span>
+              <span class="coffee-total" id="coffeeTotal">Tổng: 35.000đ</span>
+            </div>
+            <div class="coffee-actions">
+              <button type="button" class="coffee-btn" id="coffeeMinusBtn">-1 ly</button>
+              <span class="coffee-qty-pill" id="coffeeQty">1 ly</span>
+              <button type="button" class="coffee-btn" id="coffeePlusBtn">+1 ly</button>
+              <button type="button" class="coffee-btn coffee-btn-order" id="coffeeOrderBtn">Đặt ngay</button>
+            </div>
+            <p class="coffee-msg" id="coffeeMsg">Sẵn sàng: hãy bấm "+1 ly" hoặc "Đặt ngay" để thử tương tác.</p>
+          </div>
+        </div>
+
+        <div class="demo-status-bar" id="demoStatusBar">
+          <strong>Trạng thái hiện tại: HTML, CSS và JavaScript đều đang BẬT.</strong> Giao diện cân đối, bắt mắt và mọi nút bấm đều tính tiền ngay lập tức.
+        </div>
+      </div>
+
+      <div class="note-small">
+        <strong>Mẹo chẩn đoán lỗi cực nhanh khi nhờ AI làm web:</strong> Từ thí nghiệm nhỏ này, mỗi khi thấy một trang web AI tạo ra bị vỡ khung, chữ đè lên nhau hoặc mất màu sắc, bạn biết ngay nguyên nhân nằm ở <strong>CSS</strong>. Ngược lại, nếu giao diện đã rất đẹp nhưng bấm nút không thấy nhảy số hay không chuyển mục, vấn đề gần như chắc chắn nằm ở <strong>JavaScript</strong> — nhờ vậy bạn có thể nhắc AI sửa trúng đích ngay ở câu yêu cầu tiếp theo.
+      </div>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Vì sao AI có thể tạo Website xuất sắc đến vậy?</h2>
+      <p>
+        Trong tất cả các loại sản phẩm số hiện nay, xây dựng Website — đặc biệt là trang giao diện và công cụ tương tác — là một trong những lĩnh vực mà AI đạt chất lượng ấn tượng và ổn định nhất. Kết quả vượt trội này không phải sự tình cờ mà bắt nguồn từ <strong>ba nguyên nhân gốc rễ</strong> bổ trợ chặt chẽ cho nhau.
+      </p>
+
+      <h3>1. Toàn bộ mã web đều là văn bản thuần, khớp tuyệt đối với bản chất của LLM</h3>
+      <p>
+        Khác với những định dạng tệp đồ họa hay tệp nhị phân độc quyền cần phần mềm chuyên biệt mới dựng được, toàn bộ một trang web — từ nội dung, màu sắc cho đến hành vi tương tác — đều được biểu diễn trọn vẹn bằng những dòng chữ văn bản thuần có cú pháp rõ ràng. Trong khi đó, như bạn đã biết từ Bài 01, sở trường cốt lõi của một <strong>Large Language Model (LLM)</strong> chính là dự đoán chuỗi <em>tokens</em> văn bản. Chính vì vậy, việc viết mã HTML, CSS và JavaScript khớp 100 phần trăm với năng lực tự nhiên của mô hình mà không cần qua lớp chuyển đổi trung gian rườm rà.
+      </p>
+
+      <h3>2. Kho dữ liệu huấn luyện khổng lồ và chuẩn hóa cao trên internet</h3>
+      <p>
+        Trong suốt hơn ba thập kỷ phát triển của mạng toàn cầu, internet công khai đã tích lũy hàng tỷ trang web, hàng triệu dự án mã nguồn mở cùng các bộ tài liệu tiêu chuẩn quốc tế rất chặt chẽ (như bộ chuẩn web của tổ chức <em>W3C</em> và thư viện tài liệu tham khảo <em>MDN</em>). Những mẫu giao diện quen thuộc như thanh điều hướng, thẻ sản phẩm, bảng biểu, biểu mẫu đăng ký hay lưới bố cục Responsive xuất hiện lặp đi lặp lại với quy ước rõ ràng. Nhờ được huấn luyện trên kho ví dụ chuẩn mực khổng lồ đó, AI Model nắm rất vững cách phối màu hài hòa, căn khoảng cách dễ đọc và viết đoạn mã tương tác gọn gàng.
+      </p>
+
+      <h3>3. Vòng lặp khép kín của Harness và Skill: tạo, mở xem thật rồi tự sửa</h3>
+      <p>
+        Nếu bạn chỉ dùng một ô trò chuyện văn bản trần, AI phải viết mã "mù" trong một lượt duy nhất rồi hy vọng đoạn mã chạy đúng khi bạn tự sao chép về máy. Thế nhưng khi đặt AI Model vào trong một <strong>Agent Harness</strong> (như đã phân tích ở Bài 05) kết hợp cùng <strong>Skill thiết kế web</strong>, chất lượng lập tức nhảy vọt. Lúc này, Harness cho phép AI ghi trực tiếp các tệp <code>index.html</code>, <code>styles.css</code> và <code>app.js</code> ra ổ đĩa, rồi tự động mở chính trang web vừa viết bằng một trình duyệt thật.
+      </p>
+      <p>
+        Trong lúc mở trang web, Harness thu thập hai nguồn phản hồi cực kỳ giá trị. Thứ nhất là danh sách thông báo từ <strong>Console</strong> (bảng nhật ký báo lỗi kỹ thuật nằm bên trong trình duyệt), giúp bắt ngay tức khắc bất kỳ lỗi cú pháp hay lỗi logic JavaScript nào vừa xảy ra. Thứ hai, Harness chụp ảnh màn hình trang web thực tế rồi gửi ngược cho khả năng nhìn của <strong>Vision Model</strong> (mô hình có khả năng đọc hiểu hình ảnh) để AI tự kiểm tra bằng "mắt thật" xem chữ có bị tràn khung, màu chữ có bị chìm vào nền hay giao diện điện thoại có bị lệch cột không. Mọi lỗi phát hiện được đều quay lại vòng lặp Agent để AI tự chỉnh sửa cho đến khi trang web hiển thị gọn đẹp và bấm chạy trơn tru.
+      </p>
+
+      <div class="mermaid-box">
+        <div class="mermaid">
+flowchart LR
+    A["Yêu cầu của bạn<br/>(Mô tả mục tiêu và phong cách)"] --> B["AI Model + Skill Web<br/>(Lên bố cục và viết HTML, CSS, JS)"]
+    B --> C["Harness ghi tệp thật<br/>(.html, .css và .js)"]
+    C --> D["Harness mở Trình duyệt thật<br/>(Đọc lỗi Console và Chụp màn hình)"]
+    D --> E{"Giao diện đẹp và<br/>không lỗi JS?"}
+    E -- "Có lỗi hoặc lệch bố cục" --> B
+    E -- "Đạt chuẩn" --> F["Bàn giao Website hoàn chỉnh<br/>sẵn sàng mở và sử dụng"]
+        </div>
+        <div class="visual-caption">Nhờ vòng lặp khép kín của Harness (ghi tệp, mở trình duyệt kiểm tra, đọc lỗi Console, nhìn ảnh chụp rồi tự sửa), AI tạo web chính xác hơn hẳn so với viết một lượt không kiểm chứng.</div>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> AI làm web giỏi không chỉ vì nó thuộc nhiều mẫu HTML và CSS, mà còn vì khi có Agent Harness đi kèm trình duyệt thật, bảng lỗi Console và Vision Model, AI có thể <em>tự nhìn và tự sửa</em> sản phẩm của mình giống hệt một lập trình viên thực thụ.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>Giới hạn cần biết: Web tĩnh (Frontend) và Hệ thống hoàn chỉnh (Backend và Bảo mật)</h2>
+      <p>
+        Biết AI mạnh ở đâu là điều tuyệt vời, nhưng hiểu đúng <strong>ranh giới giới hạn</strong> của nó còn quan trọng hơn nhiều để bạn tránh rủi ro khi đưa sản phẩm ra sử dụng thực tế. Trong kiến trúc web, mọi ứng dụng trên mạng đều được chia thành hai nửa có trách nhiệm rất khác nhau.
+      </p>
+      <p>
+        Nửa thứ nhất gọi là <strong>Frontend</strong> (phần mặt tiền giao diện, hay thường đi cùng các trang <em>web tĩnh</em>). Toàn bộ mã HTML, CSS và JavaScript của phần này chạy trực tiếp ngay trên trình duyệt của người xem. Bạn chỉ cần mở tệp trên máy tính hoặc đưa lên một dịch vụ lưu trữ tĩnh miễn phí là mọi người có thể truy cập ngay. Những sản phẩm như trang giới thiệu sự kiện (<em>Landing Page</em>), hồ sơ năng lực cá nhân (<em>Portfolio</em>), tài liệu học tập tương tác, máy tính báo giá chạy cục bộ hay bản mẫu giao diện (<em>Prototype</em>) dùng để chốt ý tưởng nhóm đều thuộc nhóm này. Nếu cần nhớ tạm chút lựa chọn cá nhân (như tiến độ học ngay trên máy bạn), Frontend có thể tận dụng <code>localStorage</code> — một vùng nhớ nhỏ nằm sẵn trên chính trình duyệt của từng người dùng. Vì không nắm giữ mật khẩu hay tiền bạc của ai, rủi ro bảo mật ở nhóm này rất thấp và AI có thể tạo ra để dùng ngay cực kỳ hiệu quả.
+      </p>
+      <p>
+        Ngược lại, nửa thứ hai gọi là <strong>Backend</strong> (phần máy chủ xử lý nghiệp vụ chạy âm thầm phía sau), luôn đi liền với <strong>Database</strong> (cơ sở dữ liệu trung tâm lưu trữ và đồng bộ thông tin lâu dài cho hàng nghìn người dùng trên nhiều thiết bị khác nhau) cùng hệ thống bảo mật nghiêm ngặt. Bất cứ trang web nào có tài khoản đăng nhập thật, quản lý hồ sơ khách hàng, phân quyền nhân sự nhiều vai trò hay thu tiền qua thẻ ngân hàng và mã chuyển khoản đều bắt buộc phải có Backend và Database hoạt động ổn định 24 giờ mỗi ngày. Ở vùng này, chỉ một sơ suất nhỏ trong đoạn mã AI sinh ra — chẳng hạn quên kiểm tra quyền truy cập của người dùng, để lộ <strong>API Key</strong> (khóa bí mật dùng để xác thực quyền gọi dịch vụ trả phí) ngay trong mã Frontend, hay hở lỗ hổng cơ sở dữ liệu — đều có thể khiến kẻ xấu đánh cắp dữ liệu hoặc làm sai lệch giao dịch.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Khía cạnh</th>
+              <th style="width: 38%;">Frontend và Web tĩnh<br /><span class="tag green">AI tạo cực nhanh và dùng ngay</span></th>
+              <th style="width: 38%;">Backend, Database và Bảo mật<br /><span class="tag red">Cần hạ tầng và kiểm duyệt kỹ</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chạy ở đâu?</strong></td>
+              <td>Chạy trực tiếp trên trình duyệt của người xem (HTML, CSS và JavaScript); chỉ cần mở tệp hoặc đặt lên nơi lưu trữ tĩnh.</td>
+              <td>Cần máy chủ riêng (Server), cơ sở dữ liệu trung tâm (Database) và hệ thống xác thực hoạt động liên tục phía sau.</td>
+            </tr>
+            <tr>
+              <td><strong>Ví dụ thực tế</strong></td>
+              <td>Trang giới thiệu sản phẩm (Landing Page), hồ sơ cá nhân (Portfolio), bài học tương tác, máy tính lãi suất cục bộ, bản mẫu giao diện (Prototype).</td>
+              <td>Website thương mại điện tử có thanh toán thật, cổng đăng nhập quản lý khách hàng, ứng dụng ngân hàng, hệ thống phân quyền nội bộ.</td>
+            </tr>
+            <tr>
+              <td><strong>Lưu dữ liệu</strong></td>
+              <td>Không lưu tập trung cho nhiều người (hoặc chỉ lưu tạm trên chính trình duyệt cá nhân bằng <code>localStorage</code>).</td>
+              <td>Lưu trữ bền vững, đồng bộ giữa nhiều thiết bị và bảo vệ tách biệt dữ liệu của hàng nghìn tài khoản khác nhau.</td>
+            </tr>
+            <tr>
+              <td><strong>Rủi ro bảo mật</strong></td>
+              <td>Thấp vì không nắm giữ mật khẩu, dữ liệu nhạy cảm hay cổng thanh toán của người dùng.</td>
+              <td>Cao: nếu mã sinh ra thiếu kiểm tra phân quyền, lộ khóa bí mật (API Key) trên Frontend hay hở lỗi cơ sở dữ liệu, tin tặc có thể đánh cắp thông tin.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-small">
+        <strong>Vì sao tuyệt đối không đặt mật khẩu thật trong mã Frontend?</strong> Mọi dòng mã HTML, CSS và JavaScript gửi xuống trình duyệt đều nằm công khai trên máy người xem; bất kỳ ai cũng có thể nhấn chuột phải chọn xem mã nguồn (hoặc mở công cụ kiểm tra <em>DevTools</em>) để đọc nguyên văn từng dòng chữ bên trong. Do đó, việc kiểm tra mật khẩu hay quyền truy cập an toàn luôn phải diễn ra kín đáo ở phía máy chủ Backend.
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Quy tắc vàng khi ứng dụng AI tạo Website</div>
+        Với các <strong>trang tĩnh, công cụ tính toán cục bộ, tài liệu tương tác và bản mẫu giao diện (Prototype)</strong>, bạn có thể tự tin dùng AI tạo và đưa vào sử dụng gần như ngay lập tức. Tuy nhiên, bất cứ khi nào website có <strong>tài khoản đăng nhập thật, lưu dữ liệu khách hàng hoặc thanh toán tiền thật</strong>, hãy coi mã AI viết là bản nháp giúp tăng tốc ban đầu — luôn cần hạ tầng Backend chuẩn mực và khâu kiểm duyệt bảo mật (<em>Security Review</em>) kỹ lưỡng trước khi công bố rộng rãi.
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">Mẹo viết đề bài giúp AI tạo Website đẹp ngay từ lượt đầu</div>
+        Thay vì nhắn chung chung kiểu <em>"Tạo cho tôi một trang web bán cà phê"</em>, bạn hãy cung cấp đủ bốn mảnh ghép ngắn gọn: thứ nhất là <strong>mục đích và người xem</strong> (Ví dụ: trang giới thiệu thực đơn cho khách văn phòng đặt nhanh trên điện thoại); thứ hai là <strong>các khối nội dung cần có</strong> (phần mở đầu nổi bật, sáu món chủ lực, bộ lọc theo nhóm đồ uống và ô tạm tính đơn hàng); thứ ba là <strong>phong cách thẩm mỹ</strong> (nền sáng sạch, tông nâu ấm, chữ to dễ đọc); và thứ tư là <strong>tương tác mong muốn</strong> (bấm chọn món thì tổng tiền tự cộng dồn và hiển thị gọn đẹp theo chuẩn Responsive trên điện thoại).
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Cầu nối sang Bài 07</div>
+      <h2>Từ trang web văn bản thuần sang tài liệu văn phòng Word và Excel</h2>
+      <p>
+        Bạn vừa thấy một lý do lớn giúp AI tạo Website mượt mà đến vậy là vì HTML, CSS và JavaScript đều là những tệp văn bản thuần đơn giản mà mô hình ngôn ngữ viết thẳng ra được. Thế nhưng trong công việc văn phòng hằng ngày, hai định dạng quen thuộc nhất lại là tệp Word (<code>.docx</code>) và bảng tính Excel (<code>.xlsx</code>) — vốn không phải văn bản thuần mà là những gói tệp có cấu trúc phức tạp kèm định dạng trang và công thức tính toán. Ở Bài 07, chúng ta sẽ khám phá cách AI kết hợp Harness viết mã tạo ra những tệp Word chuẩn trình bày và bảng tính Excel có công thức chạy thật.
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Hãy tự nhắc lại từng ý chính bằng lời của mình trước khi bấm mở để đối chiếu phần tóm tắt và mẹo nhớ nhanh.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích vai trò khác nhau của HTML, CSS và JavaScript trong một trang web</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> <strong>HTML</strong> định nghĩa cấu trúc và nội dung của trang như tiêu đề, đoạn văn, ảnh và nút bấm; <strong>CSS</strong> quy định màu sắc, phông chữ, bố cục và tính Responsive co giãn đẹp trên mọi cỡ màn hình; còn <strong>JavaScript</strong> tạo hành vi tương tác, lắng nghe cú bấm nút, chạy phép tính và cập nhật nội dung trực tiếp trên trang.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Cơ thể người):</strong> <strong>HTML</strong> là bộ xương và nội dung, <strong>CSS</strong> là quần áo và ngoại hình, còn <strong>JavaScript</strong> là hệ thần kinh và cơ bắp giúp cử động và phản hồi.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích cách Trình duyệt biến 3 tệp văn bản thuần thành giao diện sống động</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Cả ba loại tệp đều là văn bản thuần (<em>plain text</em>). Trình duyệt xử lý theo ba bước tuần tự: trước hết đọc HTML để dựng cây nội dung <strong>DOM</strong> trong bộ nhớ, tiếp theo áp các quy tắc CSS để tính bố cục và vẽ giao diện lên màn hình, cuối cùng chạy JavaScript để lắng nghe thao tác người dùng và chỉnh sửa trực tiếp cây DOM mỗi khi có tương tác.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (3 bước D-V-C):</strong> <strong>D</strong>ựng cây DOM từ HTML, <strong>V</strong>ẽ giao diện đẹp bằng CSS, rồi <strong>C</strong>hạy tương tác cập nhật DOM bằng JavaScript.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích điều gì xảy ra khi tắt riêng CSS hoặc tắt riêng JavaScript</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Tắt <strong>CSS</strong> khiến trang web mất hết màu sắc, bo góc và bố cục cột rồi quay về kiểu văn bản xếp dọc thô sơ, nhưng phần logic tính toán của JavaScript vẫn chạy được bình thường. Ngược lại, tắt <strong>JavaScript</strong> vẫn giữ nguyên vẻ ngoài đẹp mắt của HTML và CSS, nhưng mọi nút tương tác như tính tiền, lọc bảng hay chấm điểm đều đứng yên không phản hồi.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Mất CSS thì trang <em>xấu đi nhưng vẫn bấm chạy được</em>; mất JavaScript thì trang <em>vẫn đẹp nhưng đứng yên như một tấm ảnh chụp</em>.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích 3 nguyên nhân gốc rễ vì sao AI tạo Website đặc biệt xuất sắc</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Ba nguyên nhân gồm: toàn bộ mã web là <strong>văn bản thuần</strong> nên khớp hoàn hảo với bản chất dự đoán token của mô hình ngôn ngữ lớn; internet cung cấp <strong>kho dữ liệu web và mã nguồn mở chuẩn hóa khổng lồ</strong> để huấn luyện; và <strong>Harness kết hợp Skill</strong> cho phép AI ghi tệp thật, mở trình duyệt xem trước, đọc nhật ký lỗi Console, nhìn ảnh chụp màn hình qua Vision Model rồi tự sửa lặp lại.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (3 chữ T-D-H):</strong> <strong>T</strong>ext thuần đúng sở trường LLM, <strong>D</strong>ữ liệu web chuẩn hóa khổng lồ, và <strong>H</strong>arness mở trình duyệt để tự nhìn lỗi rồi tự sửa.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích ranh giới giữa Web tĩnh (Frontend) và Hệ thống hoàn chỉnh (Backend và Bảo mật)</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> AI tạo rất nhanh và an toàn các trang <strong>Frontend (web tĩnh)</strong> như trang giới thiệu, hồ sơ cá nhân, bài học tương tác, công cụ tính toán cục bộ hay bản mẫu giao diện. Ngược lại, các hệ thống cần <strong>Backend</strong> như đăng nhập thật, lưu đồng bộ dữ liệu nhiều người dùng trong Database hay thanh toán tiền thật luôn đòi hỏi hạ tầng máy chủ chuẩn và kiểm duyệt bảo mật chặt chẽ để tránh lộ dữ liệu hay sai lệch giao dịch.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Mặt tiền trưng bày (Frontend) AI dựng cực nhanh, nhưng kho két sắt và quầy thu ngân (Backend, Database và thanh toán) luôn cần hệ thống máy chủ chuẩn cùng khâu kiểm duyệt bảo mật nghiêm ngặt.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (12 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/12 • Đã trả lời: 0/12</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    // Interactive Mini-Demo Logic (HTML + CSS + JS Playground)
+    (function () {
+      const UNIT_PRICE = 35000;
+      let qty = 1;
+
+      const toggleCss = document.getElementById("toggleCss");
+      const toggleJs = document.getElementById("toggleJs");
+      const resetBtn = document.getElementById("demoResetBtn");
+      const card = document.getElementById("coffeeCard");
+      const qtyEl = document.getElementById("coffeeQty");
+      const totalEl = document.getElementById("coffeeTotal");
+      const msgEl = document.getElementById("coffeeMsg");
+      const statusEl = document.getElementById("demoStatusBar");
+      const minusBtn = document.getElementById("coffeeMinusBtn");
+      const plusBtn = document.getElementById("coffeePlusBtn");
+      const orderBtn = document.getElementById("coffeeOrderBtn");
+
+      if (!card || !toggleCss || !toggleJs) return;
+
+      function formatVnd(amount) {
+        return amount.toLocaleString("vi-VN") + "đ";
+      }
+
+      function renderCardData() {
+        qtyEl.textContent = qty + " ly";
+        totalEl.textContent = "Tổng: " + formatVnd(qty * UNIT_PRICE);
+      }
+
+      function updateStatus(customWarn) {
+        const cssOn = toggleCss.checked;
+        const jsOn = toggleJs.checked;
+
+        if (customWarn) {
+          statusEl.className = "demo-status-bar warn";
+          statusEl.innerHTML = customWarn;
+          return;
+        }
+
+        statusEl.className = cssOn && jsOn ? "demo-status-bar" : "demo-status-bar warn";
+        if (cssOn && jsOn) {
+          statusEl.innerHTML =
+            "<strong>Trạng thái hiện tại: HTML, CSS và JavaScript đều đang BẬT.</strong> Giao diện cân đối, bắt mắt và mọi nút bấm đều tính tiền ngay lập tức.";
+        } else if (!cssOn && jsOn) {
+          statusEl.innerHTML =
+            "<strong>CSS đang TẮT (chỉ còn HTML và JavaScript):</strong> Giao diện quay về kiểu văn bản thô năm 1995, nhưng hãy thử bấm <em>+1 ly</em> — JavaScript vẫn chạy và tổng tiền vẫn tăng bình thường!";
+        } else if (cssOn && !jsOn) {
+          statusEl.innerHTML =
+            "<strong>JavaScript đang TẮT (chỉ còn HTML và CSS):</strong> Chiếc thẻ vẫn rất đẹp mắt, nhưng hãy thử bấm <em>+1 ly</em> hoặc <em>Đặt ngay</em> — mọi nút đều đứng yên không tính tiền được!";
+        } else {
+          statusEl.innerHTML =
+            "<strong>Cả CSS và JavaScript đều đang TẮT (chỉ còn HTML thuần):</strong> Bạn đang nhìn thấy đúng 'khung xương nội dung' nguyên thủy — không màu sắc bố cục và không có tương tác.";
+        }
+      }
+
+      toggleCss.addEventListener("change", () => {
+        if (toggleCss.checked) {
+          card.classList.remove("css-off");
+          card.classList.add("css-on");
+        } else {
+          card.classList.remove("css-on");
+          card.classList.add("css-off");
+        }
+        updateStatus();
+      });
+
+      toggleJs.addEventListener("change", () => {
+        updateStatus();
+      });
+
+      function handleJsOffClick(btnLabel) {
+        updateStatus(
+          "<strong>Bạn vừa bấm nút \"" +
+            btnLabel +
+            "\" khi JavaScript đang TẮT:</strong> Trình duyệt chỉ nhìn thấy nút HTML đứng yên, không có mã xử lý sự kiện nên số lượng và tổng tiền hoàn toàn không đổi. Hãy bật lại JavaScript để thấy sự khác biệt!"
+        );
+      }
+
+      plusBtn.addEventListener("click", () => {
+        if (!toggleJs.checked) {
+          handleJsOffClick("+1 ly");
+          return;
+        }
+        qty += 1;
+        renderCardData();
+        msgEl.textContent = "Đã tăng lên " + qty + " ly — Tạm tính: " + formatVnd(qty * UNIT_PRICE);
+        updateStatus();
+      });
+
+      minusBtn.addEventListener("click", () => {
+        if (!toggleJs.checked) {
+          handleJsOffClick("-1 ly");
+          return;
+        }
+        if (qty > 1) {
+          qty -= 1;
+          renderCardData();
+          msgEl.textContent = "Đã giảm còn " + qty + " ly — Tạm tính: " + formatVnd(qty * UNIT_PRICE);
+        } else {
+          msgEl.textContent = "Số lượng tối thiểu là 1 ly.";
+        }
+        updateStatus();
+      });
+
+      orderBtn.addEventListener("click", () => {
+        if (!toggleJs.checked) {
+          handleJsOffClick("Đặt ngay");
+          return;
+        }
+        msgEl.textContent =
+          "✓ Xác nhận đặt " + qty + " ly Cà phê Sữa Đá (" + formatVnd(qty * UNIT_PRICE) + ") thành công!";
+        updateStatus();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        qty = 1;
+        renderCardData();
+        msgEl.textContent = "Đã đặt lại giỏ về 1 ly (35.000đ).";
+        updateStatus();
+      });
+    })();
+
+    // Quiz Data (12 Questions)
+    window.QUIZ_DATA = [
+      {
+        question: "Trong cấu tạo 3 lớp của một trang web, vai trò chính xác của <strong>HTML</strong> là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Xác định khung xương cấu trúc và nội dung của trang (tiêu đề, đoạn văn, ảnh, bảng biểu, nút bấm).",
+            explanation: "HTML dùng các thẻ đánh dấu (như &lt;h1&gt;, &lt;p&gt;, &lt;button&gt;) để khai báo các thành phần nội dung hiện có trên trang."
+          },
+          {
+            text: "Tạo hiệu ứng tính tổng tiền tự động mỗi khi người dùng bấm nút +1.",
+            explanation: "Xử lý tương tác và tính toán theo thao tác bấm nút là nhiệm vụ của JavaScript, không phải HTML."
+          },
+          {
+            text: "Quy định màu nền, bo góc, bóng đổ và co giãn cột trên điện thoại.",
+            explanation: "Màu sắc, bo góc và bố cục thẩm mỹ là nhiệm vụ của CSS."
+          },
+          {
+            text: "Lưu trữ mật khẩu người dùng và xử lý thanh toán thẻ ngân hàng.",
+            explanation: "Xác thực và thanh toán thuộc phần máy chủ Backend bảo mật, không phải HTML."
+          }
+        ]
+      },
+      {
+        question: "Bạn muốn đổi màu nút 'Đặt ngay' từ xanh sang cam, bo tròn góc 12px và giúp trang web tự xếp gọn 1 cột khi mở trên điện thoại. Bạn đang yêu cầu AI chỉnh sửa lớp nào?",
+        correct: 2,
+        options: [
+          {
+            text: "Chỉ cần sửa nội dung chữ trong HTML.",
+            explanation: "HTML chỉ khai báo sự tồn tại của nút bấm và dòng chữ trên nút, không phụ trách màu sắc hay bố cục Responsive."
+          },
+          {
+            text: "Cài thêm cơ sở dữ liệu (Database).",
+            explanation: "Cơ sở dữ liệu dùng để lưu thông tin lâu dài ở máy chủ, không liên quan đến màu nút hay bố cục hiển thị."
+          },
+          {
+            text: "CSS (Cascading Style Sheets).",
+            explanation: "Màu sắc, bo góc (border-radius), khoảng cách và bố cục thích ứng di động (Responsive) là sở trường của CSS."
+          },
+          {
+            text: "Tắt hết JavaScript để trang web đẹp hơn.",
+            explanation: "Tắt JavaScript chỉ làm mất tương tác chứ không đổi màu sắc hay bố cục."
+          }
+        ]
+      },
+      {
+        question: "Điều gì xảy ra với chiếc Thẻ đặt cà phê nếu bạn <strong>TẮT CSS</strong> nhưng vẫn <strong>GIỮ HTML và JavaScript</strong>?",
+        correct: 1,
+        options: [
+          {
+            text: "Trang web biến mất hoàn toàn thành màn hình trắng tinh.",
+            explanation: "Nội dung HTML vẫn còn nguyên nên chữ, giá tiền và nút bấm vẫn hiển thị đầy đủ."
+          },
+          {
+            text: "Giao diện trở nên thô sơ (phông chữ mặc định, mất màu sắc và bo góc), nhưng bấm nút '+1 ly' tổng tiền vẫn tăng bình thường.",
+            explanation: "Mất CSS chỉ làm mất lớp thẩm mỹ và bố cục; JavaScript vẫn hoạt động bình thường trên các thẻ HTML đó."
+          },
+          {
+            text: "Giao diện vẫn đẹp lung linh nhưng bấm nút '+1 ly' không đổi số tiền.",
+            explanation: "Đó là trạng thái khi BẬT CSS và TẮT JavaScript, ngược lại với đề bài."
+          },
+          {
+            text: "Trình duyệt tự động xóa tệp trên máy tính của bạn.",
+            explanation: "Tắt CSS chỉ thay đổi cách hiển thị trên trình duyệt, không xóa tệp nào cả."
+          }
+        ]
+      },
+      {
+        question: "Điều gì xảy ra nếu một trang web có đầy đủ <strong>HTML và CSS</strong> nhưng <strong>TẮT JavaScript</strong>?",
+        correct: 3,
+        options: [
+          {
+            text: "Toàn bộ chữ viết trên trang biến thành ký tự lỗi không đọc được.",
+            explanation: "Chữ viết do HTML và bảng mã văn bản phụ trách, hoàn toàn hiển thị rõ khi không có JavaScript."
+          },
+          {
+            text: "Trang web vẫn tự động tính toán giỏ hàng và chấm điểm bài trắc nghiệm như thường.",
+            explanation: "Các logic tính toán động và chấm điểm tức thì trên trình duyệt phụ thuộc vào JavaScript."
+          },
+          {
+            text: "Các màu sắc, phông chữ và bo góc bị mất hết về kiểu năm 1995.",
+            explanation: "Giao diện thẩm mỹ do CSS đảm nhận nên vẫn giữ nguyên đẹp mắt khi tắt JavaScript."
+          },
+          {
+            text: "Trang web vẫn hiển thị đẹp mắt và đầy đủ nội dung, nhưng đứng yên — các nút tính tiền, lọc bảng hay chuyển tab không phản hồi.",
+            explanation: "HTML và CSS đủ để vẽ một trang đẹp tĩnh, nhưng cần JavaScript để lắng nghe sự kiện và tạo hành vi tương tác."
+          }
+        ]
+      },
+      {
+        question: "Khi mở một trang web, <strong>DOM (Document Object Model)</strong> do trình duyệt tạo ra là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Cây cấu trúc trong bộ nhớ do trình duyệt dựng từ các thẻ HTML, để CSS biết chỗ vẽ giao diện và JavaScript có thể cập nhật nội dung trực tiếp.",
+            explanation: "DOM là cầu nối sống giữa HTML, CSS và JavaScript: mọi thay đổi mà JavaScript thực hiện lên cây DOM đều lập tức được trình duyệt vẽ lại trên màn hình."
+          },
+          {
+            text: "Tên một công ty bán tên miền website.",
+            explanation: "Đó là nhà cung cấp tên miền (Domain Registrar), không phải khái niệm DOM trong trình duyệt."
+          },
+          {
+            text: "Một loại AI Model chuyên dùng để vẽ hình ảnh.",
+            explanation: "DOM là chuẩn kiến trúc của trình duyệt web có từ rất lâu trước kỷ nguyên AI tạo sinh."
+          },
+          {
+            text: "Phần mềm chống virus cài thêm bên ngoài trình duyệt.",
+            explanation: "DOM là biểu diễn nội bộ của tài liệu HTML ngay bên trong trình duyệt."
+          }
+        ]
+      },
+      {
+        question: "Thứ tự 3 bước mà Trình duyệt (Chrome, Safari, Edge...) xử lý 3 loại tệp văn bản để tạo trang web tương tác là gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Chạy JavaScript trước, xóa hết HTML, rồi cuối cùng mới đọc CSS.",
+            explanation: "Không thể xóa HTML hay vẽ giao diện trước khi có khung cấu trúc nội dung."
+          },
+          {
+            text: "Đọc HTML dựng cây DOM, sau đó áp CSS tính bố cục và vẽ lên màn hình, cuối cùng chạy JavaScript lắng nghe thao tác và cập nhật DOM.",
+            explanation: "Đây là dây chuyền cốt lõi giúp trình duyệt biến ba tệp văn bản thuần thành giao diện tương tác mượt mà."
+          },
+          {
+            text: "Dịch cả 3 tệp thành video MP4 rồi phát lại cho người dùng xem.",
+            explanation: "Trang web không phải video mà là cây DOM tương tác vẽ trực tiếp theo thời gian thực."
+          },
+          {
+            text: "Gửi toàn bộ tệp lên AI Model để AI vẽ từng điểm ảnh trả về trình duyệt.",
+            explanation: "Trình duyệt tự có bộ dựng hình và bộ máy chạy JavaScript cục bộ, không cần gọi AI Model mỗi khi mở web."
+          }
+        ]
+      },
+      {
+        question: "Vì sao bản chất <strong>văn bản thuần (Plain Text)</strong> của HTML, CSS và JavaScript lại là lợi thế lớn giúp AI Model tạo Website rất giỏi?",
+        correct: 2,
+        options: [
+          {
+            text: "Vì văn bản thuần tự động có bảo mật tuyệt đối không bao giờ bị lỗi.",
+            explanation: "Mã văn bản thuần vẫn có thể có lỗi cú pháp hoặc lỗ hổng bảo mật nếu không kiểm thử."
+          },
+          {
+            text: "Vì AI Model chỉ đọc được tệp có kích thước dưới 100 chữ cái.",
+            explanation: "AI Model hiện đại có Context Window hàng trăm nghìn tokens, không bị giới hạn ở 100 chữ cái."
+          },
+          {
+            text: "Vì sở trường gốc của LLM là dự đoán chuỗi token văn bản — nên sinh mã HTML, CSS và JavaScript khớp 100% với cơ chế hoạt động tự nhiên của Model.",
+            explanation: "Khác với định dạng đồ họa độc quyền khó biểu diễn bằng chữ, toàn bộ giao diện và logic web đều diễn đạt trực tiếp bằng chuỗi token văn bản."
+          },
+          {
+            text: "Vì trình duyệt không cho phép con người viết văn bản thuần nữa.",
+            explanation: "Con người và AI đều viết cùng một chuẩn văn bản thuần HTML, CSS và JavaScript."
+          }
+        ]
+      },
+      {
+        question: "Ngoài bản chất văn bản thuần, yếu tố dữ liệu nào khiến AI Model nắm rất vững các mẫu thiết kế web hiện đại?",
+        correct: 0,
+        options: [
+          {
+            text: "Internet công khai chứa hàng tỷ trang web, tài liệu chuẩn hóa (như W3C và MDN) cùng hàng triệu dự án mã nguồn mở được đưa vào quá trình huấn luyện.",
+            explanation: "Khối lượng ví dụ web chuẩn mực khổng lồ giúp Model học sâu các mẫu bố cục, phối màu và tương tác phổ biến."
+          },
+          {
+            text: "Mọi trang web trên thế giới chỉ được phép dùng đúng 1 màu xanh và 1 bố cục duy nhất.",
+            explanation: "Web cực kỳ đa dạng về màu sắc và bố cục, nhưng tuân theo chuẩn ngôn ngữ HTML, CSS và JavaScript thống nhất."
+          },
+          {
+            text: "Các trình duyệt tự gửi mật khẩu của người dùng cho AI học mỗi ngày.",
+            explanation: "Dữ liệu huấn luyện lấy từ trang web và mã nguồn công khai, không phải mật khẩu cá nhân trên trình duyệt."
+          },
+          {
+            text: "HTML và CSS không hề thay đổi gì suốt 50 năm qua.",
+            explanation: "HTML5 và CSS hiện đại phát triển liên tục, nhưng có tài liệu chuẩn hóa và cộng đồng mã nguồn mở rất lớn."
+          }
+        ]
+      },
+      {
+        question: "Khi đặt AI Model vào một <strong>Agent Harness</strong> có công cụ tệp tin và trình duyệt để làm website, vòng lặp nào giúp kết quả vượt trội so với việc chỉ hỏi trên ô trò chuyện web trần?",
+        correct: 3,
+        options: [
+          {
+            text: "Harness tự động tăng giá tiền của trang web lên gấp đôi.",
+            explanation: "Harness là hạ tầng kỹ thuật điều phối công cụ, không liên quan đến định giá bán hàng."
+          },
+          {
+            text: "Harness cắt bỏ toàn bộ phần CSS để trang web tải nhanh hơn.",
+            explanation: "Cắt bỏ CSS sẽ khiến trang web xấu và thô sơ; Harness giúp kiểm tra để giao diện đẹp chuẩn hơn."
+          },
+          {
+            text: "Harness bỏ qua việc tạo tệp mà chỉ viết một đoạn văn mô tả trang web tưởng tượng.",
+            explanation: "Ngược lại, Agent Harness tạo trực tiếp các tệp chạy thật chứ không chỉ mô tả suông."
+          },
+          {
+            text: "Harness ghi tệp .html, .css và .js thật, mở trên trình duyệt thật, đọc nhật ký lỗi Console và chụp ảnh màn hình cho Vision Model tự nhìn lại bố cục rồi lặp lại sửa lỗi cho đến khi hoàn chỉnh.",
+            explanation: "Vòng lặp phản hồi đóng (tạo tệp, chạy thật, kiểm tra bằng mắt qua ảnh chụp lẫn nhật ký lỗi rồi tự sửa) loại bỏ phần lớn lỗi hiển thị và lỗi JavaScript."
+          }
+        ]
+      },
+      {
+        question: "Trường hợp nào dưới đây thuộc nhóm <strong>Frontend (Web tĩnh)</strong> mà bạn có thể dùng AI tạo ra và sử dụng gần như ngay lập tức với rủi ro thấp nhất?",
+        correct: 1,
+        options: [
+          {
+            text: "Cổng thanh toán thu tiền thẻ tín dụng cho 10.000 khách hàng toàn quốc.",
+            explanation: "Thanh toán thật đòi hỏi máy chủ Backend, cổng thanh toán đạt chuẩn bảo mật quốc tế và kiểm duyệt chặt chẽ."
+          },
+          {
+            text: "Trang Landing Page giới thiệu sự kiện kèm máy tính ước lượng chi phí vé chạy ngay trên trình duyệt.",
+            explanation: "Đây là web tĩnh kết hợp tính toán JavaScript cục bộ (Frontend thuần), không lưu dữ liệu nhạy cảm hay xử lý tiền thật nên AI tạo cực nhanh và an toàn."
+          },
+          {
+            text: "Hệ thống lưu hồ sơ bệnh án điện tử có đăng nhập phân quyền bác sĩ và bệnh nhân.",
+            explanation: "Dữ liệu y tế và phân quyền nhiều người dùng đòi hỏi hạ tầng Backend, cơ sở dữ liệu mã hóa và tuân thủ bảo mật nghiêm ngặt."
+          },
+          {
+            text: "Ứng dụng chuyển khoản ngân hàng trực tuyến.",
+            explanation: "Hệ thống tài chính cốt lõi cần kiến trúc máy chủ và kiểm thử an ninh chuyên sâu, tuyệt đối không chỉ là một tệp web tĩnh."
+          }
+        ]
+      },
+      {
+        question: "Một đồng nghiệp nhờ AI tạo 1 tệp <code>index.html</code> có ô nhập mật khẩu đăng nhập nội bộ, và AI viết thẳng mật khẩu đúng <code>if (pass === 'CongTy2026')</code> ngay trong mã JavaScript của trang web đó. Rủi ro lớn nhất ở đây là gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Không có rủi ro nào vì trình duyệt tự khóa mã nguồn không cho ai xem.",
+            explanation: "Mọi mã HTML, CSS và JavaScript gửi xuống trình duyệt (Frontend) đều có thể bị bất kỳ ai mở công cụ kiểm tra mã nguồn DevTools để đọc nguyên văn."
+          },
+          {
+            text: "Tệp HTML sẽ tự động đổi màu nền sang màu đỏ.",
+            explanation: "Viết mật khẩu trong JavaScript không làm đổi màu nền, mà gây lỗ hổng bảo mật lộ mật khẩu."
+          },
+          {
+            text: "Bất kỳ ai mở mã nguồn trang web trên trình duyệt cũng đọc được ngay mật khẩu thật; xác thực đăng nhập an toàn bắt buộc phải xử lý ở phía máy chủ Backend.",
+            explanation: "Đây là ranh giới sống còn giữa Frontend và Backend: tuyệt đối không đặt mật khẩu, khóa bí mật hay kiểm tra quyền thật ở mã trình duyệt."
+          },
+          {
+            text: "Trình duyệt sẽ không hiểu dấu ngoặc đơn trong JavaScript.",
+            explanation: "Cú pháp JavaScript đó chạy hoàn toàn hợp lệ về mặt kỹ thuật, nhưng cực kỳ mất an toàn về mặt bảo mật."
+          }
+        ]
+      },
+      {
+        question: "Để AI tạo ra một trang web giới thiệu dự án sát ý muốn ngay từ lượt đầu tiên, cách đặt yêu cầu nào hiệu quả nhất?",
+        correct: 0,
+        options: [
+          {
+            text: "Nêu rõ mục đích và đối tượng xem, liệt kê các khối nội dung cần có, định hướng phong cách màu sắc, yêu cầu tương thích điện thoại (Responsive) và mô tả cụ thể tương tác mong muốn.",
+            explanation: "Cung cấp đủ bốn mảnh ghép (mục tiêu, cấu trúc khối, thẩm mỹ và tương tác) giúp thu hẹp không gian phỏng đoán và tạo ra trang web chuẩn ngay từ bản đầu."
+          },
+          {
+            text: "Chỉ gõ đúng 4 chữ: 'Làm trang web đẹp' rồi để AI tự đoán toàn bộ nội dung.",
+            explanation: "Đề bài quá mơ hồ sẽ khiến AI sinh ra một trang mẫu chung chung, không khớp mục đích hay thương hiệu của bạn."
+          },
+          {
+            text: "Cấm AI dùng cả CSS lẫn JavaScript để tệp được gọn nhất.",
+            explanation: "Bỏ CSS và JavaScript sẽ khiến trang web thô sơ và không có tương tác nào."
+          },
+          {
+            text: "Yêu cầu AI tuyệt đối không kiểm tra lại kết quả sau khi viết xong.",
+            explanation: "Ngược lại, việc kiểm tra hiển thị trên trình duyệt và sửa lỗi là bước giúp chất lượng trang web tăng vọt."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

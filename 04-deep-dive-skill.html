@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 04: Đi sâu vào Skill — Đóng gói Chuyên môn &amp; Quy trình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="04">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần II • Bài 04 / 09</div>
+      <h1>Đi sâu vào Skill: Đóng gói Chuyên môn &amp; Quy trình</h1>
+      <p class="lesson-subtitle">
+        Hiểu đúng bản chất gốc rễ của Skill, cơ chế tiết lộ từng tầng (Progressive Disclosure) giúp tối ưu ngữ cảnh, sự khác biệt giữa Ad-hoc Prompt, System Prompt và Skill, giải phẫu một Skill thực tế trong công việc cùng những sai lầm cần tránh.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. Bản chất của Skill</a>
+      <a href="#sec-2">2. Progressive Disclosure</a>
+      <a href="#sec-3">3. Ba cấp độ chỉ dẫn</a>
+      <a href="#sec-4">4. Giải phẫu Skill thực tế</a>
+      <a href="#sec-5">5. Khi nào dùng &amp; Anti-patterns</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (12 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Vì sao hai đội ngũ cùng trả tiền sử dụng chung một AI Model mạnh nhất thị trường, nhưng một bên chỉ nhận về những bản nháp chung chung phải chỉnh sửa suốt hàng giờ đồng hồ, còn bên kia lại tạo ra bản rà soát hợp đồng hay báo cáo tổng kết tuần sắc bén, đúng chuẩn nội bộ ngay từ lần chạy đầu tiên? Bí mật không nằm ở việc họ sở hữu một mô hình bí mật hay tốn hàng chục nghìn đô-la để huấn luyện lại trọng số bên trong AI. Điểm tạo ra sự chênh lệch đó nằm ở lớp <strong>Skill</strong> — cách họ đóng gói chuyên môn nghiệp vụ, quy trình vận hành chuẩn từng bước (<strong>SOP</strong> — <em>Standard Operating Procedure</em>, hay còn gọi là <em>Playbook</em>), tiêu chuẩn kiểm duyệt và ví dụ mẫu thành những gói hướng dẫn có cấu trúc để AI gọi ra áp dụng nhất quán mỗi khi gặp đúng đầu việc. Nắm vững tư duy thiết kế Skill chính là bước nhảy từ việc nhắn hỏi ngẫu hứng với AI sang xây dựng năng lực làm việc chuẩn hóa, tái sử dụng và nhân rộng được cho cả tập thể.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Giải thích đúng <strong>bản chất gốc rễ của Skill</strong> là gói đóng gói chuyên môn nghiệp vụ, quy trình chuẩn (<em>SOP</em>), tiêu chí chất lượng, danh mục tự kiểm tra (<em>Checklist</em>) và ví dụ mẫu — hoàn toàn khác với việc huấn luyện tinh chỉnh lại trọng số mô hình (<em>fine-tuning</em>).</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Trình bày cơ chế <strong>tiết lộ từng tầng (Progressive Disclosure)</strong> giúp nạp đúng Skill vào khung ngữ cảnh (<strong>Context Window</strong>) vào đúng thời điểm cần, tránh lãng phí token và loãng ngữ cảnh.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>So sánh rạch ròi ba cấp độ chỉ dẫn gồm lời nhắn lẻ (<strong>Ad-hoc Prompt</strong>), chỉ dẫn nền luôn bật (<strong>System Prompt</strong>) và gói chuyên môn (<strong>Skill</strong>) theo cơ chế nạp, chi phí ngữ cảnh và khả năng chia sẻ trong đội ngũ.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Giải phẫu được cấu trúc đầy đủ của một <strong>Skill thực tế</strong> trong công việc và lý giải vì sao cùng một AI Model nhưng có Skill lại cho kết quả vượt trội và đồng đều hơn hẳn.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>Quyết định đúng <strong>khi nào nên đóng gói thành Skill</strong> thay vì nhắn prompt thông thường, đồng thời nhận diện và khắc phục năm thói quen sai lầm (<strong>Anti-patterns</strong>) phổ biến nhất khi viết hoặc dùng Skill.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 04</div>
+      <p>
+        Skill không phải là huấn luyện lại bộ não AI (<em>fine-tuning</em>), mà giống như một cuốn sổ tay quy trình nghiệp vụ được tổ chức thành bốn lớp rõ ràng để nạp vào khung ngữ cảnh (<em>Context Window</em>) khi gặp đúng việc. Để một doanh nghiệp có thể vận hành hàng chục Skill mà không làm nghẽn hay đội chi phí ngữ cảnh, lớp phần mềm bao quanh (<em>Harness</em>) dùng cơ chế <em>Progressive Disclosure</em>: luôn giữ sẵn mục lục siêu nhẹ ở tầng 1, chỉ mở toàn văn quy trình ở tầng 2 khi nhiệm vụ khớp, và chỉ đọc phụ lục hay chạy đoạn mã hỗ trợ ở tầng 3 khi gặp ngoại lệ. Hiểu ranh giới giữa <em>Ad-hoc Prompt</em>, <em>System Prompt</em> và <em>Skill</em> cùng năm lỗi thiết kế thường gặp sẽ giúp bạn biến tri thức ngầm của chuyên gia thành chuẩn mực làm việc nhất quán cho cả đội ngũ.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>Bản chất gốc rễ của Skill là gì?</h2>
+      <p>
+        Khi mới nghe từ <strong>"Skill" (kỹ năng)</strong>, rất nhiều người dễ lầm tưởng rằng mình đang huấn luyện thêm kiến thức vào trong bộ não của AI thông qua kỹ thuật <strong>fine-tuning</strong> (huấn luyện tinh chỉnh để sửa đổi trực tiếp hàng tỷ trọng số toán học bên trong AI Model). Thực tế lại hoàn toàn ngược lại: <strong>Skill không hề chạm vào hay thay đổi bất kỳ trọng số nào của mô hình</strong>.
+      </p>
+      <p>
+        Về mặt bản chất, Skill là một <strong>gói chuyên môn có cấu trúc</strong> — thông thường là một thư mục chứa tệp hướng dẫn viết bằng định dạng văn bản <strong>Markdown</strong> (loại văn bản thuần dùng ký hiệu đơn giản cho tiêu đề, danh sách và bảng biểu để cả người lẫn AI đều đọc cực kỳ rõ ràng), đi kèm khung mẫu định dạng (<em>Templates</em>), ví dụ mẫu và đôi khi có thêm đoạn mã tự động (<em>Scripts</em>). Khi bạn giao đúng nhiệm vụ tương ứng, ứng dụng AI sẽ nạp nội dung gói đó vào <strong>Context Window</strong> (khung ngữ cảnh) để mô hình đọc và làm theo.
+      </p>
+      <p>
+        Để dễ hình dung, hãy mượn một ẩn dụ văn phòng quen thuộc. Một AI Model giống như một nhân sự mới tuyển cực kỳ thông minh, học rộng biết nhiều nhưng ngày đầu tiên bước chân vào công ty bạn. Bạn không thể — và cũng không cần — phẫu thuật não họ để cài quy định nội bộ. Thay vào đó, bạn trao cho họ <strong>cuốn sổ tay quy trình vận hành chuẩn (SOP)</strong> của phòng ban: khi nhận một hợp đồng dịch vụ thì bước một phải kiểm tra điều khoản nào, bước hai gắn cờ rủi ro theo thang Đỏ, Vàng hay Xanh ra sao, mẫu biên bản chuẩn trông thế nào và danh sách những mục bắt buộc phải rà lại trước khi gửi cấp trên. Cuốn sổ tay chuyên môn được đóng gói bài bản đó chính là Skill.
+      </p>
+
+      <blockquote class="key-idea">
+        <strong>Điểm giá trị nhất của Skill:</strong> Vì tách rời khỏi trọng số của mô hình, Skill cực kỳ linh hoạt và cập nhật gần như tức thì. Khi chính sách công ty thay đổi (chẳng hạn bổ sung một tiêu chí duyệt chi hoặc sửa mẫu báo cáo quý), bạn chỉ cần mở tệp Skill lên sửa vài dòng chữ trong hai phút là toàn bộ đội ngũ chạy AI sẽ áp dụng ngay chuẩn mới, thay vì tốn hàng tuần và hàng chục nghìn đô-la để huấn luyện lại mô hình.
+      </blockquote>
+
+      <h3>Giải phẫu bốn lớp cấu thành một gói Skill chuẩn</h3>
+      <p>
+        Một Skill hiệu quả không phải là một đoạn văn viết vội vài dòng, mà thường được tổ chức thành <strong>bốn lớp bổ trợ cho nhau</strong>. Lớp đầu tiên là <strong>Metadata và Trigger</strong>: trong đó <em>Metadata</em> là phần thông tin tóm tắt mô tả bên ngoài (tên gọi cùng vài câu mô tả ngắn gọn), còn <em>Trigger</em> là tín hiệu kích hoạt nói rõ khi nào nên gọi Skill này và khi nào không nên gọi. Nhờ phần này siêu nhẹ (chỉ khoảng 30 đến 60 token), hệ thống có thể luôn giữ sẵn trong danh mục để nhận diện nhiệm vụ khớp.
+      </p>
+      <p>
+        Lớp thứ hai là <strong>Instructions và SOP</strong> — phần xương sống chứa quy trình thực hiện từng bước, tiêu chuẩn đánh giá đạt hay chưa đạt, cách xử lý tình huống ngoại lệ và một <strong>Checklist</strong> (danh mục tự kiểm tra) ở cuối cùng. Lớp thứ ba là <strong>Examples và Templates</strong>, nơi bạn cung cấp khung mẫu đầu ra cố định kèm các ví dụ mẫu đạt chuẩn (gọi là <strong>Few-shot Examples</strong> — kỹ thuật cho AI nhìn trực tiếp một vài bài làm mẫu để khóa chặt giọng văn, bố cục và độ sâu phân tích). Cuối cùng, lớp thứ tư mang tính tùy chọn là <strong>Scripts và Assets</strong>, chứa các phụ lục tra cứu chuyên sâu hoặc đoạn mã tự động hỗ trợ (ví dụ một đoạn mã kiểm tra công thức bảng tính) chỉ được mở ra khi gặp trường hợp đặc thù thông qua lớp phần mềm bao quanh (<strong>Harness</strong>).
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 920 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ giải phẫu 4 lớp của một gói Skill: Metadata và Trigger, Instructions và SOP, Examples và Templates, Scripts và Assets">
+          <defs>
+            <marker id="arr-sk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Outer Package Frame -->
+          <rect x="16" y="14" width="888" height="428" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+          <text x="40" y="42" font-size="13.5" font-weight="800" fill="#0f172a">GIẢI PHẪU 4 LỚP CỦA MỘT GÓI SKILL</text>
+          <text x="880" y="42" text-anchor="end" font-size="11.5" font-weight="600" fill="#64748b">Không sửa trọng số Model — Nạp vào ngữ cảnh khi cần</text>
+
+          <!-- Layer 1 -->
+          <rect x="36" y="60" width="848" height="78" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <rect x="52" y="75" width="236" height="48" rx="10" fill="#2563eb" />
+          <text x="170" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">LỚP 1: METADATA</text>
+          <text x="170" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbeafe">&amp; TÍN HIỆU KÍCH HOẠT</text>
+          <text x="306" y="86" font-size="13" font-weight="700" fill="#1e3a8a">Tên Skill cùng mô tả ngắn khi nào nên gọi và khi nào không</text>
+          <text x="306" y="106" font-size="11.5" fill="#334155">Dung lượng siêu nhẹ (chỉ khoảng 30 đến 60 token), luôn nằm sẵn trong</text>
+          <text x="306" y="124" font-size="11.5" fill="#334155">danh mục để Harness nhận diện ngay nhiệm vụ phù hợp.</text>
+
+          <line x1="460" y1="138" x2="460" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arr-sk)" />
+
+          <!-- Layer 2 -->
+          <rect x="36" y="156" width="848" height="78" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
+          <rect x="52" y="171" width="236" height="48" rx="10" fill="#7c3aed" />
+          <text x="170" y="192" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">LỚP 2: HƯỚNG DẪN</text>
+          <text x="170" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ede9fe">&amp; QUY TRÌNH (SOP)</text>
+          <text x="306" y="182" font-size="13" font-weight="700" fill="#4c1d95">Quy trình từng bước (SOP), tiêu chuẩn đánh giá và Checklist tự kiểm</text>
+          <text x="306" y="202" font-size="11.5" fill="#334155">Chỉ nạp vào Context Window khi Skill được kích hoạt. Quy định rõ</text>
+          <text x="306" y="220" font-size="11.5" fill="#334155">các bước thực hiện, cách xử lý ngoại lệ và những giới hạn bắt buộc.</text>
+
+          <line x1="460" y1="234" x2="460" y2="248" stroke="#475569" stroke-width="2" marker-end="url(#arr-sk)" />
+
+          <!-- Layer 3 -->
+          <rect x="36" y="252" width="848" height="78" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" />
+          <rect x="52" y="267" width="236" height="48" rx="10" fill="#15803d" />
+          <text x="170" y="288" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">LỚP 3: VÍ DỤ MẪU</text>
+          <text x="170" y="305" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dcfce7">&amp; KHUNG ĐỊNH DẠNG</text>
+          <text x="306" y="278" font-size="13" font-weight="700" fill="#14532d">Ví dụ mẫu đạt chuẩn (Few-shot) và khung mẫu đầu ra (Templates)</text>
+          <text x="306" y="298" font-size="11.5" fill="#334155">Cho AI nhìn tận mắt mẫu đạt chuẩn và lỗi cần tránh, từ đó khóa chặt</text>
+          <text x="306" y="316" font-size="11.5" fill="#334155">giọng văn, cấu trúc bảng biểu và độ sâu phân tích.</text>
+
+          <line x1="460" y1="330" x2="460" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arr-sk)" />
+
+          <!-- Layer 4 -->
+          <rect x="36" y="348" width="848" height="78" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+          <rect x="52" y="363" width="236" height="48" rx="10" fill="#d97706" />
+          <text x="170" y="384" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">LỚP 4: PHỤ LỤC</text>
+          <text x="170" y="401" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef3c7">&amp; SCRIPT (TÙY CHỌN)</text>
+          <text x="306" y="374" font-size="13" font-weight="700" fill="#92400e">Phụ lục chuyên sâu, biểu mẫu hoặc đoạn mã tự động (Scripts)</text>
+          <text x="306" y="394" font-size="11.5" fill="#334155">Chỉ mở thêm khi gặp trường hợp đặc thù cần tra cứu phụ lục riêng</text>
+          <text x="306" y="412" font-size="11.5" fill="#334155">hoặc chạy đoạn mã kiểm tra bảng tính thông qua Harness.</text>
+        </svg>
+        <div class="visual-caption">Một gói Skill được tổ chức rõ thành bốn lớp vừa giúp con người dễ bảo trì, vừa giúp AI tuân thủ nhất quán ở mọi lần chạy.</div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Cơ chế trong Context Window: Progressive Disclosure (Tiết lộ từng tầng)</h2>
+      <p>
+        Hãy đặt ra một bài toán rất thực tế khi một tổ chức bắt đầu ứng dụng AI ở quy mô lớn. Giả sử sau vài tháng, công ty bạn xây dựng được một thư viện gồm <strong>50 Skill khác nhau</strong> cho đủ mọi phòng ban, từ rà soát hợp đồng, sàng lọc hồ sơ ứng viên, tổng hợp báo cáo tuần, kiểm tra hóa đơn, soạn thông cáo báo chí cho đến phân tích phản hồi khách hàng. Nếu mỗi Skill dài trung bình 2.000 token, chuyện gì sẽ xảy ra khi hệ thống nhồi toàn bộ 50 Skill (tương đương 100.000 token) vào đầu mọi cuộc trò chuyện?
+      </p>
+      <p>
+        Cách làm nhồi tất cả một lượt đó lập tức tạo ra ba hệ lụy nghiêm trọng. Thứ nhất là <strong>lãng phí chi phí token khổng lồ</strong>: dù nhân viên chỉ nhờ một việc nhỏ như viết email xin dời lịch họp sang thứ Năm, hệ thống vẫn phải trả tiền để mô hình đọc qua 100.000 token quy trình tuyển dụng, tài chính và pháp chế hoàn toàn không liên quan. Thứ hai là hiện tượng <strong>loãng ngữ cảnh (Context Dilution)</strong>: 49 bộ quy định thừa thãi cạnh tranh sự chú ý với yêu cầu chính, đẩy chỉ dẫn quan trọng chìm vào vùng dễ bị bỏ sót (<em>Lost in the Middle</em> như đã học ở Bài 01), thậm chí tạo ra xung đột chỉ dẫn khi Skill truyền thông yêu cầu viết sinh động còn Skill pháp lý lại bắt viết khô khan chặt chẽ. Thứ ba, thời gian chờ chữ đầu tiên — <strong>TTFT</strong> (<em>Time to First Token</em>, đã học ở Bài 03) — sẽ tăng vọt vì mô hình phải tiêu hóa một khối văn bản đầu vào khổng lồ trước khi kịp nhả ra từ đầu tiên.
+      </p>
+
+      <h3>Giải pháp kiến trúc: Tiết lộ từng tầng theo nhu cầu (Progressive Disclosure)</h3>
+      <p>
+        Để doanh nghiệp có thể sử dụng hàng chục, thậm chí hàng trăm Skill mà khung ngữ cảnh vẫn gọn nhẹ và sắc bén, các hệ thống Harness hiện đại áp dụng cơ chế <strong>Progressive Disclosure</strong> — tiết lộ thông tin từng tầng, chỉ nạp đúng phần cần dùng vào đúng thời điểm cần. Cơ chế này vận hành qua ba tầng rất giống cách bạn bước vào một thư viện có tổ chức.
+      </p>
+      <p>
+        Ở <strong>Tầng 1 (Danh mục siêu nhẹ — Metadata Index)</strong>, ngay đầu mỗi phiên làm việc, Harness chỉ đưa vào Context Window tên gọi và một đến hai câu mô tả điều kiện kích hoạt của từng Skill. Vì mỗi mục chỉ tốn khoảng 30 đến 60 token, cả thư viện 50 Skill cộng lại cũng chỉ chiếm cỡ 2.000 token — giống như bạn liếc qua gáy sách trên kệ để biết thư viện đang có những cuốn sổ tay nào.
+      </p>
+      <p>
+        Khi người dùng gửi một yêu cầu cụ thể, chẳng hạn <em>"Rà soát giúp tôi hợp đồng cung cấp dịch vụ đính kèm"</em>, hệ thống đối chiếu với danh mục Tầng 1 và bước sang <strong>Tầng 2 (Nạp toàn văn theo nhu cầu — On-demand Skill Load)</strong>. Lúc này, Harness mới mở đúng tệp hướng dẫn toàn văn (thường đặt tên là <code>SKILL.md</code>) của riêng Skill rà soát hợp đồng rồi nạp vào Context Window, trong khi 49 Skill còn lại vẫn nằm yên trên ổ đĩa và không tốn một token nào. Nếu câu hỏi của người dùng là việc giao tiếp thông thường không khớp Skill nào, mô hình sẽ trả lời trực tiếp ngay lập tức.
+      </p>
+      <p>
+        Cuối cùng, nếu trong lúc thực hiện quy trình Tầng 2 mà AI gặp một trường hợp đặc thù — ví dụ bản hợp đồng có điều khoản chuyển dữ liệu cá nhân ra nước ngoài — hệ thống mới bước sang <strong>Tầng 3 (Phụ lục chuyên sâu và Script — Deep Assets)</strong> để đọc thêm tệp phụ lục tương ứng hoặc chạy đoạn mã kiểm tra chuyên biệt qua Harness.
+      </p>
+
+      <div class="mermaid-box">
+        <div class="mermaid">
+flowchart TD
+    U["Người dùng gửi yêu cầu (Prompt)"] --> C1["Context Window ban đầu chỉ chứa<br/>Tầng 1: Danh mục Tên + Mô tả ngắn của 50 Skills<br/>(~2.000 tokens, gọn nhẹ)"]
+    C1 --> M{"Yêu cầu có khớp<br/>Skill nào không?"}
+    M -- "Không khớp<br/>(việc thông thường)" --> Direct["Model trả lời trực tiếp<br/>bằng kiến thức nền<br/>(Tiết kiệm 100% token Skill)"]
+    M -- "Có khớp<br/>(Ví dụ: Rà soát hợp đồng)" --> L2["Harness nạp Tầng 2:<br/>Toàn văn SOP, Tiêu chuẩn, Checklist<br/>và Few-shot của đúng Skill đó"]
+    L2 --> Exec["Model thực thi từng bước theo SOP"]
+    Exec --> Sub{"Có gặp ngoại lệ cần<br/>phụ lục hoặc script?"}
+    Sub -- "Có" --> L3["Nạp Tầng 3:<br/>Đọc phụ lục chuyên sâu<br/>hoặc chạy Script hỗ trợ"]
+    L3 --> Check["Tự rà soát theo Checklist chất lượng"]
+    Sub -- "Không" --> Check
+    Check --> Out["Trả kết quả chuẩn hóa, đồng nhất"]
+        </div>
+        <div class="visual-caption">Luồng Progressive Disclosure đi qua ba tầng nối tiếp nhau: từ danh mục siêu nhẹ ở Tầng 1, sang toàn văn quy trình đúng việc ở Tầng 2, rồi mới mở phụ lục hoặc chạy script ở Tầng 3 khi gặp ngoại lệ.</div>
+      </div>
+
+      <div class="note-small">
+        <strong>Liên kết với Bài 02 (Model, Skill và Harness):</strong> Bản thân AI Model không tự lưu nhớ 50 cuốn sổ tay trong bộ trọng số của nó. Chính <strong>Harness</strong> là bên lưu giữ thư viện Skill trên ổ đĩa, nạp trước danh mục Tầng 1 vào Context Window, rồi thực hiện nạp Tầng 2 và Tầng 3 ngay khi nhiệm vụ khớp. Progressive Disclosure là minh chứng rõ nhất cho sự phối hợp giữa Skill và Harness nhằm tối ưu bộ nhớ ngữ cảnh của Model.
+      </div>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3</div>
+      <h2>So sánh rạch ròi: Ad-hoc Prompt, System Prompt và Skill</h2>
+      <p>
+        Trong thực tế làm việc hằng ngày với AI, có ba cấp độ khác nhau để bạn đưa chỉ dẫn cho mô hình. Việc không phân định rõ ranh giới giữa chúng là nguyên nhân hàng đầu khiến nhiều người rơi vào một trong hai thái cực: hoặc ngày nào cũng phải chép đi dán lại những đoạn yêu cầu dài lê thê đầy mệt mỏi, hoặc nhồi nhét hàng chục quy trình nghiệp vụ vào System Prompt khiến mọi câu hỏi đơn giản đều trở nên nặng nề và đắt đỏ.
+      </p>
+      <p>
+        Cấp độ quen thuộc nhất là <strong>Ad-hoc Prompt</strong> (lời yêu cầu nhắn lẻ ngẫu hứng), tức câu lệnh bạn gõ trực tiếp trong khung trò chuyện cho một đầu việc cụ thể ngay lúc đó. Bạn có thể xem nó như một tin nhắn giao nhanh một việc lẻ trên nhóm chat công việc: cực kỳ tiện cho tình huống phát sinh một lần, chi phí token chỉ tính đúng ở lượt hỏi đó, nhưng khả năng tái sử dụng và đồng bộ cho cả đội ngũ gần như bằng không vì mỗi người sẽ nhớ và gõ theo một kiểu khác nhau.
+      </p>
+      <p>
+        Cấp độ thứ hai là <strong>System Prompt</strong> (chỉ dẫn nền luôn bật), đóng vai trò như <em>tấm bảng nội quy chung treo ngay sảnh công ty</em>. Nó định hình vai trò tổng quát, ngôn ngữ giao tiếp, giọng điệu và các nguyên tắc an toàn cơ bản. Điểm đặc trưng của System Prompt là nó <strong>luôn luôn được nạp ở đầu mọi phiên trò chuyện</strong> bất kể bạn hỏi chuyện gì. Chính vì tốn một lượng token cố định ở mọi lượt hỏi như vậy, System Prompt chỉ nên giữ thật ngắn gọn cho những quy tắc đúng trong 100% tình huống.
+      </p>
+      <p>
+        Cấp độ thứ ba là <strong>Skill</strong>, đóng vai trò như <em>những cuốn sổ tay SOP chuyên môn xếp ngăn nắp trên kệ thư viện</em>. Thay vì luôn bật mọi lúc như System Prompt hay phải gõ tay lại mỗi lần như Ad-hoc Prompt, Skill được đóng gói thành thư mục chuẩn có đầy đủ quy trình nhiều bước, tiêu chuẩn chấm điểm, ví dụ mẫu và phụ lục, dễ quản lý phiên bản và chia sẻ cho cả phòng ban dùng đồng bộ, nhưng chỉ thực sự tiêu tốn token toàn văn khi gặp đúng nghiệp vụ tương ứng nhờ cơ chế Progressive Disclosure.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">Tiêu chí</th>
+              <th style="width: 26%;">Ad-hoc Prompt<br /><span class="tag">Nhắn lẻ từng lần</span></th>
+              <th style="width: 26%;">System Prompt<br /><span class="tag purple">Chỉ dẫn nền luôn bật</span></th>
+              <th style="width: 30%;">Skill<br /><span class="tag green">Gói chuyên môn theo nhu cầu</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ẩn dụ văn phòng</strong></td>
+              <td>Lời nhắn nhanh trên chat giao một đầu việc lẻ ngay lúc đó.</td>
+              <td>Bảng nội quy chung treo ở sảnh, áp dụng cho mọi hoạt động.</td>
+              <td>Cuốn sổ tay SOP trên kệ thư viện: làm việc nào rút đúng cuốn đó.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời điểm nạp ngữ cảnh</strong></td>
+              <td>Chỉ xuất hiện ở lượt trò chuyện mà bạn trực tiếp gõ vào.</td>
+              <td>Luôn luôn nạp ở đầu mọi phiên làm việc, bất kể chủ đề.</td>
+              <td>Nạp theo Progressive Disclosure: danh mục siêu nhẹ luôn sẵn, toàn văn chỉ nạp khi khớp việc.</td>
+            </tr>
+            <tr>
+              <td><strong>Chi phí Token nền</strong></td>
+              <td>Thấp, chỉ phát sinh ở đúng lượt hỏi đó.</td>
+              <td>Cố định ở mọi lượt; nhồi quá dài sẽ đội chi phí và làm loãng ngữ cảnh.</td>
+              <td>Rất tối ưu: gần như không đáng kể khi chưa gọi, chỉ tốn khi đúng nghiệp vụ cần dùng.</td>
+            </tr>
+            <tr>
+              <td><strong>Tái sử dụng và chia sẻ</strong></td>
+              <td>Rất thấp, phải nhớ lại hoặc sao chép thủ công; mỗi người viết một kiểu.</td>
+              <td>Trung bình, thường cấu hình gắn cứng cho từng ứng dụng hoặc từng trợ lý riêng.</td>
+              <td>Rất cao: đóng gói chuẩn, quản lý phiên bản và chia sẻ đồng bộ cho cả phòng ban.</td>
+            </tr>
+            <tr>
+              <td><strong>Độ phức tạp quy trình</strong></td>
+              <td>Phù hợp việc đơn giản một đến hai bước, phát sinh ngẫu hứng.</td>
+              <td>Phù hợp nguyên tắc ngắn gọn, phổ quát như ngôn ngữ, xưng hô và bảo mật chung.</td>
+              <td>Xuất sắc cho quy trình nhiều bước, có tiêu chí kiểm duyệt, mẫu biểu và phụ lục đi kèm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Quy tắc phân bổ gọn gàng:</strong> Hãy giữ <strong>System Prompt</strong> ngắn gọn cho những quy tắc luôn đúng trong 100% tình huống (ví dụ: <em>"Trả lời bằng tiếng Việt rõ ràng, không tự bịa số liệu và luôn ghi rõ giả định khi thiếu dữ kiện"</em>). Toàn bộ quy trình nghiệp vụ lặp lại theo từng tác vụ hãy đưa vào <strong>Skill</strong>; còn những yêu cầu riêng của ngày hôm nay (chẳng hạn <em>"ưu tiên soi kỹ tiến độ giao hàng vì dự án này đang gấp"</em>) thì gõ thêm bằng <strong>Ad-hoc Prompt</strong>.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Giải phẫu một Skill thực tế trong công việc</h2>
+      <p>
+        Để thấy một gói Skill thực sự trông như thế nào chứ không hề trừu tượng hay xa vời, hãy cùng xem cấu trúc tinh gọn của Skill <code>contract-service-review</code> dành cho bộ phận vận hành và pháp chế khi rà soát hợp đồng cung cấp dịch vụ giữa doanh nghiệp với doanh nghiệp — thường gọi là hợp đồng <strong>B2B</strong> (<em>Business-to-Business</em>).
+      </p>
+      <p>
+        Trong tệp Skill này, bạn sẽ nhận ra đủ cả bốn lớp kiến trúc vừa học. Phần đầu nằm giữa hai dòng gạch ngang là <strong>Metadata và Trigger</strong> mô tả rõ phạm vi áp dụng lẫn phạm vi không áp dụng để tránh kích hoạt nhầm. Phần giữa là quy trình bốn bước kiểm tra đủ năm trụ cột pháp lý thiết yếu, bao gồm hai điều khoản cực kỳ nhạy cảm mà người mới hay bỏ sót là <strong>trần giới hạn trách nhiệm bồi thường</strong> (<em>Liability Cap</em> — mức tiền đền bù tối đa nếu có sự cố) và <strong>quyền sở hữu trí tuệ</strong> (<em>IP Ownership</em> — <em>Intellectual Property Ownership</em>, quy định sản phẩm bàn giao thuộc bản quyền của bên nào). Tiếp theo là <strong>Checklist tự kiểm</strong>, một <strong>ví dụ mẫu đạt chuẩn (Few-shot)</strong> giúp khóa cứng định dạng đầu ra, và cuối cùng là đường dẫn tới tài liệu phụ lục Tầng 3 chỉ đọc khi hợp đồng có yếu tố chuyển dữ liệu xuyên biên giới.
+      </p>
+
+<pre><code>---
+name: contract-service-review
+description: >
+  Dùng khi người dùng gửi hợp đồng cung cấp dịch vụ giữa doanh nghiệp với doanh nghiệp (B2B)
+  cần rà soát rủi ro pháp lý, tài chính và vận hành trước khi ký kết.
+  KHÔNG dùng để soạn mới hợp đồng lao động hay tư vấn tranh chấp tại tòa án.
+---
+
+# Quy trình rà soát hợp đồng cung cấp dịch vụ (4 bước SOP)
+
+## Bước 1: Quét nhanh thông tin khung
+Trích xuất thành bảng gồm: Tên hai bên, Phạm vi dịch vụ, Giá trị hợp đồng, Thời hạn và Điều khoản gia hạn tự động.
+
+## Bước 2: Đánh giá rủi ro theo 5 trụ cột bắt buộc
+Luôn kiểm tra đủ 5 mảng sau (nếu hợp đồng KHÔNG nhắc tới, ghi rõ "THIẾU ĐIỀU KHOẢN"):
+1. Phạm vi bàn giao và Tiêu chí nghiệm thu (Deliverables &amp; Acceptance)
+2. Tiến độ thanh toán và Phạt chậm (Payment &amp; Penalties)
+3. Trần giới hạn trách nhiệm bồi thường (Liability Cap)
+4. Quyền sở hữu trí tuệ đối với sản phẩm bàn giao (IP Ownership)
+5. Bảo mật dữ liệu và Quyền chấm dứt hợp đồng (Confidentiality &amp; Termination)
+
+## Bước 3: Gắn nhãn mức độ rủi ro và Đề xuất câu chữ sửa
+- [ĐỎ - Rủi ro cao]: Bắt buộc đàm phán sửa trước khi ký (Ví dụ: không có trần bồi thường, tự động gia hạn không báo trước, quyền sở hữu trí tuệ không thuộc về bên mua).
+- [VÀNG - Cần làm rõ]: Dễ gây hiểu nhầm khi triển khai (Ví dụ: mốc nghiệm thu mơ hồ).
+- [XANH - Đạt chuẩn]: Phù hợp thông lệ công ty.
+Với mỗi mục [ĐỎ] và [VÀNG], PHẢI có đủ 3 ý: (a) Trích nguyên văn điều khoản gốc, (b) Giải thích rủi ro thực tế, (c) Câu chữ đề xuất sửa lại.
+
+## Bước 4: Tự kiểm Checklist trước khi xuất kết quả
+- [ ] Đã kiểm đủ cả 5 trụ cột (kể cả những phần bị thiếu trong hợp đồng)?
+- [ ] Mọi mục [ĐỎ] đều có câu chữ đề xuất thay thế cụ thể?
+- [ ] Đã ghi rõ lưu ý: "Bản rà soát hỗ trợ sơ bộ, cần bộ phận pháp chế xác nhận trước khi ký"?
+
+## Ví dụ mẫu đầu ra đạt chuẩn (Few-shot)
+- **[ĐỎ] Điều 8.2 — Trách nhiệm bồi thường không giới hạn**
+  - *Nguyên văn:* "Bên B bồi thường toàn bộ mọi thiệt hại trực tiếp và gián tiếp không giới hạn..."
+  - *Rủi ro:* Chỉ một sự cố nhỏ có thể tạo nghĩa vụ bồi thường vượt xa giá trị hợp đồng.
+  - *Đề xuất sửa:* "Tổng mức trách nhiệm bồi thường tối đa của mỗi bên không vượt quá 100% tổng phí dịch vụ đã thanh toán trong 12 tháng gần nhất."
+
+## Phụ lục tầng 3 (chỉ đọc khi gặp trường hợp đặc biệt)
+- Nếu hợp đồng có chuyển dữ liệu cá nhân ra nước ngoài, hãy đọc thêm tệp `references/cross-border-data.md`.</code></pre>
+
+      <h3>Cùng một AI Model: Sự chênh lệch khi không có Skill và khi có Skill</h3>
+      <p>
+        Đặt hai kết quả cạnh nhau trên cùng một AI Model và cùng một bản hợp đồng đầu vào, bạn sẽ thấy ngay vì sao Skill mang lại sức mạnh vượt trội. Trong rà soát hợp đồng, điều nguy hiểm nhất thường không nằm ở những câu chữ viết sai, mà nằm ở những điều khoản quan trọng bị <strong>bỏ trống hoàn toàn</strong>. Khi chỉ nhắn một câu yêu cầu chung chung, mô hình thường chỉ bình luận dựa trên những gì có sẵn trên mặt giấy. Ngược lại, khung năm trụ cột kèm quy tắc báo "THIẾU ĐIỀU KHOẢN" trong Skill ép AI phải kiểm đếm có hệ thống từng mảnh ghép còn khuyết.
+      </p>
+      <div class="grid-2">
+        <div class="mini-card" style="background: var(--danger-bg); border-color: var(--danger-border);">
+          <h4 style="color: var(--danger);">Không có Skill (chỉ nhắn Ad-hoc Prompt)</h4>
+          <p style="font-size: 0.92rem;"><strong>Yêu cầu:</strong> <em>"Đọc và góp ý hợp đồng này giúp tôi."</em></p>
+          <p style="font-size: 0.92rem;">
+            Mô hình thường trả lời chung chung theo kiểu sách giáo khoa như khuyên bạn nên xem kỹ điều khoản thanh toán và bảo mật. Nó chỉ bình luận trên những câu chữ sẵn có trong văn bản nên rất dễ bỏ sót việc hợp đồng thiếu hẳn điều khoản quyền sở hữu trí tuệ. Ngoài ra, vì không phân cấp rủi ro Đỏ, Vàng hay Xanh, người duyệt không biết điểm nào là sống còn, và mỗi lần đồng nghiệp khác hỏi lại sẽ nhận được một bố cục khác hẳn.
+          </p>
+        </div>
+        <div class="mini-card" style="background: var(--success-bg); border-color: var(--success-border);">
+          <h4 style="color: var(--success);">Có Skill <code>contract-service-review</code></h4>
+          <p style="font-size: 0.92rem;"><strong>Yêu cầu:</strong> <em>"Rà soát hợp đồng cung cấp dịch vụ đính kèm."</em></p>
+          <p style="font-size: 0.92rem;">
+            Hệ thống tự động trích xuất bảng khung hợp đồng ngay đầu trang để đối chiếu trong ba mươi giây, rồi soi lần lượt đủ năm trụ cột và chỉ đích danh mục nào đang thiếu điều khoản. Các rủi ro nghiêm trọng được gắn nhãn <code>[ĐỎ]</code> kèm nguyên văn điều khoản và câu chữ đề xuất sửa sẵn để gửi thẳng cho đối tác đàm phán. Quan trọng hơn cả, mọi thành viên trong phòng ban chạy trên cùng một Skill đều nhận được báo cáo đồng nhất về tiêu chuẩn.
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Điều mấu chốt cần khắc sâu:</strong> Skill biến tri thức ngầm trong đầu những chuyên gia dày dạn kinh nghiệm thành tiêu chuẩn chạy được lặp đi lặp lại. Nhờ đó, ngay cả một nhân sự mới vào nhóm cũng có thể tạo ra bản rà soát sơ bộ đạt tới 80% đến 90% khung chuẩn của chuyên gia kỳ cựu.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>Khi nào nên tạo Skill và năm Anti-patterns cần tránh</h2>
+
+      <h3>Khi nào nên đóng gói thành Skill, khi nào chỉ cần Ad-hoc Prompt?</h3>
+      <p>
+        Dù Skill rất mạnh, không phải đầu việc nào cũng đáng tốn công thiết kế và bảo trì thành một gói quy trình riêng. Nếu bạn chỉ gặp một tác vụ phát sinh một lần rồi thôi — chẳng hạn viết thiệp chúc mừng đồng nghiệp, hỏi giải thích nhanh một thuật ngữ lạ, hay gợi ý vài địa điểm dã ngoại cuối tuần — thì một câu <strong>Ad-hoc Prompt</strong> ngắn gọn trong hai đến ba dòng là đã quá đủ và linh hoạt hơn nhiều. Tương tự, khi bạn đang trong giai đoạn động não khám phá ý tưởng tự do và chưa hề có quy chuẩn cố định, việc đóng khung quá sớm bằng Skill lại dễ làm bó hẹp sự sáng tạo.
+      </p>
+      <p>
+        Ngược lại, bạn nên nghiêm túc đầu tư đóng gói thành <strong>Skill</strong> khi công việc hội tụ các dấu hiệu rõ ràng: công việc đó <strong>lặp đi lặp lại định kỳ</strong> hằng tuần hay hằng tháng (như viết báo cáo tổng kết tuần, sàng lọc hồ sơ xin việc <strong>CV</strong> — <em>Curriculum Vitae</em>, rà soát hợp đồng hay biên tập bài viết chuẩn thương hiệu); quy trình có <strong>nhiều bước và nhiều tiêu chí kiểm tra dễ bị quên</strong> nếu chỉ nhớ trong đầu rồi gõ lại mỗi lần; <strong>nhiều thành viên trong nhóm</strong> cần tạo ra đầu ra đồng đều theo cùng một thước đo chất lượng; hoặc mỗi lần AI làm lệch chuẩn đều khiến bạn mất nhiều thời gian sửa tay và tiềm ẩn rủi ro nghiệp vụ.
+      </p>
+
+      <h3>Năm thói quen sai lầm (Anti-patterns) phổ biến khi viết và dùng Skill</h3>
+      <p>
+        Ngay cả khi đã quyết định đúng việc cần tạo Skill, nhiều đội ngũ vẫn thất bại ở khâu triển khai do vướng phải năm lỗi thiết kế lặp đi lặp lại sau đây. Hiểu rõ nguyên nhân gốc rễ của từng lỗi sẽ giúp bạn viết được những Skill gọn, sắc và bền vững ngay từ đầu.
+      </p>
+
+      <div class="antipattern-list">
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 1: "Skill bách khoa toàn thư" — Nhồi mọi thứ vào một tệp khổng lồ</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện:</strong> Gộp toàn bộ quy trình của cả một phòng ban — từ tuyển dụng, tính lương, hợp đồng cho đến tổ chức sự kiện — vào duy nhất một tệp Skill dài tới 15.000 token.</p>
+            <p><strong>Lý do gốc rễ:</strong> Cách làm này phá vỡ hoàn toàn lợi ích của cơ chế Progressive Disclosure. Mỗi khi Skill được gọi, hàng chục nghìn token không liên quan bị bơm tràn vào Context Window, vừa đội chi phí vừa đẩy những quy tắc sống còn rơi vào vùng dễ bị lãng quên ở đoạn giữa (<em>Lost in the Middle</em>).</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Hãy tách nhỏ để mỗi Skill chỉ làm xuất sắc một nhóm nhiệm vụ rõ ràng. Giữ tệp hướng dẫn Tầng 2 cô đọng, dễ quét, và đẩy các bảng tra cứu hay phụ lục dài sang tài liệu Tầng 3 để hệ thống chỉ đọc khi thực sự gặp trường hợp đặc thù.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 2: Mô tả tín hiệu kích hoạt (Trigger) quá mơ hồ hoặc trùng chéo nhau</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện:</strong> Đặt phần mô tả <code>description</code> chung chung kiểu <em>"Hỗ trợ công việc hành chính và văn bản văn phòng"</em> giống na ná nhau cho ba đến bốn Skill khác nhau.</p>
+            <p><strong>Lý do gốc rễ:</strong> Ở Tầng 1 của Progressive Disclosure, hệ thống dựa trực tiếp vào phần mô tả ngắn này để quyết định chọn Skill nào. Khi mô tả mờ nhạt hoặc chồng lấn, Skill rất dễ bị bỏ qua không kích hoạt, hoặc bị nạp nhầm sang một tác vụ không hề liên quan.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Viết mô tả ngắn gọn nhưng sắc nét: chỉ rõ loại tài liệu đầu vào đặc trưng, mục tiêu sử dụng cụ thể và bổ sung cả ranh giới <strong>khi nào không dùng</strong> giống như mẫu <code>contract-service-review</code> ở Phần 4.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 3: Chỉ dẫn mâu thuẫn và lạm dụng tính từ chung chung</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện:</strong> Ghi trong Skill những câu kiểu <em>"Hãy phân tích thật sâu sắc, chuyên nghiệp, đầy đủ mọi góc độ nhưng đồng thời phải cực kỳ ngắn gọn súc tích"</em> mà không đưa ra định nghĩa hay thứ tự ưu tiên.</p>
+            <p><strong>Lý do gốc rễ:</strong> Mô hình không có thước đo cố định cho các tính từ mơ hồ như "chuyên nghiệp", và khi hai mục tiêu "đầy đủ mọi góc độ" với "cực kỳ ngắn gọn" xung đột nhau, kết quả giữa các lần chạy sẽ trở nên chập chờn khó đoán.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Thay tính từ cảm tính bằng tiêu chí đo lường được (chẳng hạn <em>"Mỗi mục rủi ro gồm đúng ba ý: nguyên văn, rủi ro thực tế và câu chữ đề xuất sửa"</em>) và nêu rõ quy tắc ưu tiên nếu hai ràng buộc chạm nhau.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 4: Bỏ quên ví dụ mẫu (Few-shot Examples) và Checklist tự kiểm</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện:</strong> Chỉ liệt kê một loạt nguyên tắc lý thuyết suông mà không đính kèm mẫu đầu ra đạt chuẩn và không thiết kế bước rà soát cuối quy trình.</p>
+            <p><strong>Lý do gốc rễ:</strong> Như đã phân tích ở Bài 01, khi thiếu mẫu neo (<em>anchor</em>), không gian xác suất cho cách trình bày và độ sâu phân tích vẫn còn quá rộng nên AI phải tự đoán ý bạn. Thiếu checklist ở bước cuối cũng khiến mô hình dễ bỏ sót một hoặc hai tiêu chí bắt buộc khi tài liệu dài.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Luôn đính kèm ít nhất một ví dụ mẫu đạt chuẩn (có thể thêm một lỗi phổ biến cần tránh) và chốt cuối quy trình bằng danh mục tự kiểm từ ba đến năm mục để AI tự đối chiếu trước khi trả bài.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 5: Nhầm lẫn Skill với khả năng kỹ thuật của Harness</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện:</strong> Viết thẳng vào tệp Skill yêu cầu <em>"Sau khi rà soát hợp đồng xong, hãy tự động gửi email cho giám đốc pháp chế và cập nhật trạng thái lên phần mềm quản trị doanh nghiệp ERP"</em> (<strong>ERP</strong> — <em>Enterprise Resource Planning</em>, hệ thống hoạch định nguồn lực nội bộ) trong khi ứng dụng AI bạn đang dùng không hề có kết nối kỹ thuật tới hộp thư hay ERP.</p>
+            <p><strong>Lý do gốc rễ:</strong> Skill chỉ là bộ hướng dẫn bằng văn bản dạy quy trình, chứ không thể tự tạo ra cổng kết nối phần mềm (<strong>API</strong> — <em>Application Programming Interface</em>) hay quyền truy cập hệ thống ngoài. Khi bị ép làm một hành động nằm ngoài công cụ của Harness, AI sẽ báo lỗi, dừng giữa chừng, hoặc tệ hơn là rơi vào ảo giác (<strong>Hallucination</strong>) và tự tin tuyên bố rằng nó đã gửi email thành công dù thực tế chưa làm gì cả.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Phân tách rạch ròi: <strong>Skill dạy cách làm</strong>, còn <strong>Harness cung cấp đôi tay và công cụ</strong>. Nếu Harness chưa được nối công cụ gửi email, Skill phải hướng dẫn rõ rằng AI chỉ soạn sẵn nội dung email mẫu để người dùng rà soát và tự bấm gửi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Giới hạn của Skill &amp; Cầu nối sang Bài 05</div>
+      <h2>Skill đã dạy AI "cách làm", vậy ai cung cấp "đôi tay" để AI thực sự hành động?</h2>
+      <p>
+        Ở Anti-pattern số 5 vừa rồi, chúng ta đã chạm tới ranh giới rất rõ ràng của Skill: dù cuốn sổ tay quy trình của bạn được viết sắc sảo đến đâu, nó vẫn chỉ là văn bản hướng dẫn nằm trong Context Window. Muốn AI không chỉ dừng ở việc gợi ý câu chữ mà còn tự mở tệp trên máy tính, chạy đoạn mã đối chiếu bảng tính, tra cứu thông tin trực tuyến, nạp đúng Skill theo Progressive Disclosure và tự lặp lại cho đến khi hoàn thành trọn vẹn công việc, mọi chuyện đều phụ thuộc vào lớp kiến trúc thứ ba mà ta sẽ mổ xẻ ở Bài 05: <strong>Harness</strong> (cơ chế gọi công cụ Tool Call, vòng lặp Agent và kinh tế học token).
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Thử tự trả lời nhẩm bằng lời của mình trước khi bấm mở từng mục để củng cố trí nhớ dài hạn.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích bản chất gốc rễ của Skill và phân biệt nó với fine-tuning</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Skill không sửa đổi trọng số hay huấn luyện lại AI Model như kỹ thuật fine-tuning. Thực chất, Skill là một gói chuyên môn có cấu trúc đóng gói tri thức nghiệp vụ, quy trình từng bước (SOP), tiêu chuẩn chất lượng, checklist tự kiểm, ví dụ mẫu (Few-shot) và tùy chọn phụ lục hay script hỗ trợ để nạp vào Context Window, giúp AI làm việc chuẩn hóa, nhất quán và cập nhật được ngay trong vài phút.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Fine-tuning giống như phẫu thuật não nhân viên nên rất tốn kém và chậm cập nhật; còn Skill giống như trao cuốn sổ tay SOP của phòng ban cho một nhân viên thông minh đọc và làm theo nên vừa nhanh, vừa rẻ lại sửa được ngay.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích cơ chế Progressive Disclosure của Skill trong Context Window</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Thay vì nhồi toàn bộ hàng chục Skill vào đầu mọi cuộc trò chuyện gây lãng phí token, tăng độ trễ TTFT và loãng ngữ cảnh, Harness áp dụng cơ chế tiết lộ từng tầng (<strong>Progressive Disclosure</strong>). Tầng 1 chỉ nạp sẵn danh mục tên và mô tả ngắn siêu nhẹ; Tầng 2 nạp toàn văn SOP của đúng Skill khớp với yêu cầu; còn Tầng 3 chỉ mở thêm phụ lục chuyên sâu hoặc chạy script khi gặp ngoại lệ đặc thù.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ba bước vào thư viện:</strong> Tầng 1 là liếc gáy sách trên kệ để xem mục lục (Metadata); Tầng 2 là rút đúng một cuốn sách khớp việc xuống đọc toàn văn; còn Tầng 3 là mở thêm phụ lục ở cuối sách khi gặp trường hợp đặc biệt.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích sự khác nhau giữa Ad-hoc Prompt, System Prompt và Skill</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Ad-hoc Prompt là lời yêu cầu nhắn lẻ cho một lượt làm việc cụ thể ngay lúc đó; System Prompt là tập nguyên tắc nền ngắn gọn luôn được nạp trong 100% phiên làm việc; còn Skill là gói quy trình chuyên môn có cấu trúc đầy đủ, dễ chia sẻ cho cả đội ngũ và chỉ được nạp toàn văn khi gặp đúng nghiệp vụ tương ứng.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ẩn dụ văn phòng:</strong> Ad-hoc Prompt là tin nhắn giao một việc lẻ; System Prompt là bảng nội quy treo ngay sảnh áp dụng mọi lúc; còn Skill là cuốn SOP chuyên môn trên kệ chỉ rút ra dùng khi đúng việc.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích giải phẫu một Skill thực tế và vì sao nó nâng vọt chất lượng đầu ra</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Một Skill tốt tổ chức thành bốn lớp gồm Metadata và Trigger rõ ràng, hướng dẫn quy trình SOP kèm tiêu chí chấm và Checklist, ví dụ mẫu đạt chuẩn (Few-shot) cùng khung định dạng để neo chặt độ sâu đầu ra, và lớp phụ lục hay script tùy chọn. Nhờ khóa chặt khung kiểm tra có hệ thống (như kiểm đủ năm trụ cột hợp đồng và bắt buộc báo phần bị thiếu), cùng một AI Model sẽ cho kết quả đồng nhất vượt xa câu hỏi chung chung.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh bốn chữ M-S-E-A:</strong> <strong>M</strong>etadata cho biết khi nào gọi; <strong>S</strong>OP và Checklist quy định làm từng bước gì; <strong>E</strong>xamples cho thấy mẫu đạt chuẩn trông ra sao; còn <strong>A</strong>ssets và Scripts cung cấp phụ lục hay đoạn mã khi gặp ngoại lệ.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích khi nào nên tạo Skill và 5 Anti-patterns cần tránh</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Nên tạo Skill khi công việc lặp lại định kỳ, có nhiều bước dễ sót, cần đồng bộ giữa nhiều người và sai lệch gây tốn công chỉnh sửa; còn việc phát sinh một lần rồi thôi thì chỉ cần Ad-hoc Prompt. Năm thói quen sai lầm cần tránh gồm nhồi quá nhiều việc thành một tệp khổng lồ, viết mô tả Trigger mơ hồ hoặc trùng chéo, đưa chỉ dẫn mâu thuẫn bằng tính từ chung chung, bỏ quên ví dụ mẫu cùng checklist, và nhầm lẫn văn bản Skill với công cụ kỹ thuật của Harness.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh bốn nguyên tắc viết Skill:</strong> Gọn đúng một việc, rõ điều kiện kích hoạt, có ví dụ mẫu kèm checklist đo được, và không bao giờ ra lệnh cho AI dùng công cụ mà Harness không hề có.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (12 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/12 • Đã trả lời: 0/12</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = [
+      {
+        question: "Phát biểu nào mô tả ĐÚNG NHẤT bản chất gốc rễ của một AI Skill?",
+        correct: 2,
+        options: [
+          {
+            text: "Là quá trình huấn luyện lại (fine-tuning) để thay đổi vĩnh viễn hàng tỷ trọng số bên trong AI Model.",
+            explanation: "Skill không chạm vào hay sửa đổi trọng số của mô hình; mọi hướng dẫn của Skill hoạt động thông qua việc nạp vào Context Window."
+          },
+          {
+            text: "Là việc mua thêm chip GPU gắn vào máy tính cá nhân để AI chạy nhanh hơn.",
+            explanation: "Chip GPU là hạ tầng phần cứng tính toán (Compute), hoàn toàn không phải lớp Skill đóng gói tri thức nghiệp vụ."
+          },
+          {
+            text: "Là gói đóng gói có cấu trúc gồm tri thức nghiệp vụ, quy trình từng bước (SOP), tiêu chuẩn chất lượng, checklist, ví dụ mẫu và tài nguyên hỗ trợ để AI tái sử dụng nhất quán trong Context Window.",
+            explanation: "Đây là bản chất chính xác của Skill: chuẩn hóa cách làm của chuyên gia thành gói tài liệu mà AI nạp vào ngữ cảnh khi gặp đúng nhiệm vụ."
+          },
+          {
+            text: "Là một mật khẩu đặc biệt giúp mở khóa phiên bản mô hình bí mật của nhà cung cấp.",
+            explanation: "Skill chạy trên chính AI Model bạn đang dùng, không phải mật khẩu mở khóa một mô hình khác."
+          }
+        ]
+      },
+      {
+        question: "Khi quy định kiểm duyệt hợp đồng của công ty thay đổi (ví dụ bổ sung thêm một tiêu chí bắt buộc về bảo vệ dữ liệu), ưu điểm lớn nhất của cách đóng gói bằng Skill so với fine-tuning mô hình là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Chỉ cần chỉnh sửa trực tiếp vài dòng trong tệp Skill là toàn bộ đội ngũ áp dụng ngay chuẩn mới trong vài phút, không cần huấn luyện lại mô hình.",
+            explanation: "Vì Skill là gói hướng dẫn dạng văn bản tách rời khỏi trọng số mô hình, việc cập nhật, quản lý phiên bản và triển khai thay đổi diễn ra tức thì với chi phí gần như bằng 0."
+          },
+          {
+            text: "Skill tự động dự đoán được sự thay đổi luật nội bộ mà con người không cần cập nhật gì cả.",
+            explanation: "Skill là tài liệu do con người thiết kế và bảo trì; khi quy trình công ty thay đổi, người phụ trách vẫn cần cập nhật nội dung Skill."
+          },
+          {
+            text: "Skill giúp nén dung lượng tệp trọng số của mô hình xuống còn một phần mười.",
+            explanation: "Skill không hề tác động hay nén tệp trọng số của AI Model."
+          },
+          {
+            text: "Skill loại bỏ hoàn toàn sự cần thiết của Context Window.",
+            explanation: "Ngược lại, Skill hoạt động nhờ được nạp vào Context Window của mô hình tại thời điểm thực thi."
+          }
+        ]
+      },
+      {
+        question: "Nếu một doanh nghiệp có 50 Skill (mỗi Skill dài 2.000 tokens) và nhồi toàn bộ 50 Skill đó vào đầu MỌI cuộc trò chuyện với AI, điều nào KHÔNG phải là hệ quả trực tiếp?",
+        correct: 3,
+        options: [
+          {
+            text: "Lãng phí lượng lớn chi phí Input tokens cho cả những câu hỏi không hề liên quan đến 50 Skill đó.",
+            explanation: "Đây là hệ quả trực tiếp vì mỗi lượt gọi đều phải xử lý 100.000 token thừa thãi."
+          },
+          {
+            text: "Gây loãng ngữ cảnh (Context Dilution) và xung đột chỉ dẫn giữa các phòng ban khác nhau.",
+            explanation: "Đây là hệ quả trực tiếp vì 49 bộ quy tắc không liên quan làm giảm mức độ tập trung của mô hình vào nhiệm vụ hiện tại."
+          },
+          {
+            text: "Làm tăng thời gian chờ chữ đầu tiên (TTFT) vì mô hình phải đọc khối đầu vào khổng lồ.",
+            explanation: "Đây là hệ quả trực tiếp vì lượng đầu vào quá lớn làm chậm khâu xử lý mở đầu trước khi sinh token đầu tiên."
+          },
+          {
+            text: "Giúp AI Model tự động tăng tốc độ suy luận nhanh gấp đôi và rẻ hơn một nửa.",
+            explanation: "Đây đúng là đáp án cần chọn: nhồi 100.000 token thừa hoàn toàn không thể làm AI chạy nhanh hơn hay rẻ hơn; ngược lại nó khiến hệ thống chậm và đắt hơn rất nhiều."
+          }
+        ]
+      },
+      {
+        question: "Cơ chế Progressive Disclosure (tiết lộ từng tầng) giải quyết bài toán quản lý nhiều Skill trong Context Window bằng cách nào?",
+        correct: 1,
+        options: [
+          {
+            text: "Chỉ cho phép công ty tạo tối đa một Skill duy nhất để tránh đầy bộ nhớ.",
+            explanation: "Progressive Disclosure được sinh ra chính để doanh nghiệp có thể vận hành hàng chục, hàng trăm Skill mà vẫn nhẹ nhàng."
+          },
+          {
+            text: "Tầng 1 luôn nạp sẵn danh mục tên cùng mô tả ngắn siêu nhẹ; khi phát hiện nhiệm vụ khớp mới nạp Tầng 2 (toàn văn Skill); và chỉ mở Tầng 3 (phụ lục hoặc script) nếu gặp tình huống đặc thù.",
+            explanation: "Cơ chế nạp từng tầng đúng thứ cần vào đúng lúc cần giữ Context Window gọn gàng, tiết kiệm token và tập trung tối đa vào đúng quy trình đang chạy."
+          },
+          {
+            text: "Xóa ngẫu nhiên một nửa câu chữ trong mọi Skill để tiết kiệm token.",
+            explanation: "Xóa ngẫu nhiên câu chữ sẽ phá hỏng quy trình SOP; Progressive Disclosure giữ nguyên độ đầy đủ của Skill được chọn và chỉ không nạp các Skill không liên quan."
+          },
+          {
+            text: "Yêu cầu người dùng phải tự học thuộc lòng tất cả 50 Skill rồi gõ tay lại mỗi lần hỏi.",
+            explanation: "Gõ tay lại mỗi lần là Ad-hoc Prompt thủ công, hoàn toàn trái ngược với mục đích tự động hóa nạp Skill của Progressive Disclosure."
+          }
+        ]
+      },
+      {
+        question: "Trong cơ chế Progressive Disclosure, thành phần nào chịu trách nhiệm lưu trữ thư viện Skill, đưa danh mục Tầng 1 vào Context Window và nạp toàn văn Skill Tầng 2 khi cần?",
+        correct: 2,
+        options: [
+          {
+            text: "Embedding Model tự động gửi thư điện tử chứa Skill.",
+            explanation: "Embedding Model chỉ chuyển văn bản thành vector số để tìm kiếm theo ý nghĩa, không điều phối ngữ cảnh hay nạp Skill."
+          },
+          {
+            text: "Bộ Tokenizer của mô hình tự ghi nhớ vĩnh viễn các tệp trên ổ cứng.",
+            explanation: "Tokenizer chỉ cắt văn bản thành mã số, không có chức năng đọc thư mục hay quản lý Skill."
+          },
+          {
+            text: "Lớp Harness (ứng dụng và môi trường vận hành bao quanh AI Model).",
+            explanation: "Chính Harness quản lý tệp Skill trên ổ đĩa, xây dựng Context Window theo từng tầng Progressive Disclosure và cung cấp công cụ đọc phụ lục hoặc chạy script khi Skill yêu cầu."
+          },
+          {
+            text: "Tham số Temperature tự động tải Skill từ internet về.",
+            explanation: "Temperature chỉ điều chỉnh mức độ ngẫu nhiên khi chọn mẫu xác suất cho token tiếp theo."
+          }
+        ]
+      },
+      {
+        question: "Ghép cặp ẩn dụ văn phòng nào mô tả CHÍNH XÁC nhất ba khái niệm: Ad-hoc Prompt, System Prompt và Skill?",
+        correct: 0,
+        options: [
+          {
+            text: "Ad-hoc Prompt là tin nhắn giao một việc lẻ lúc đó; System Prompt là bảng nội quy chung treo ở sảnh áp dụng mọi lúc; còn Skill là cuốn sổ tay SOP chuyên môn trên kệ, gặp đúng việc mới rút xuống dùng.",
+            explanation: "Ẩn dụ này phản ánh chính xác phạm vi, tần suất nạp vào Context Window và vai trò bổ trợ nhau của cả ba cấp độ chỉ dẫn."
+          },
+          {
+            text: "Ad-hoc Prompt là nội quy chung treo sảnh; System Prompt là tin nhắn lẻ từng lần; còn Skill là phần cứng máy chủ.",
+            explanation: "Bị tráo đổi giữa Ad-hoc Prompt và System Prompt, đồng thời nhầm Skill với phần cứng."
+          },
+          {
+            text: "Cả ba khái niệm đều giống hệt nhau, đều là tin nhắn ngắn gõ ngẫu hứng mỗi lần trò chuyện.",
+            explanation: "Ba lớp này khác nhau rõ rệt về thời điểm nạp Context Window, chi phí token nền, mức độ cấu trúc và khả năng chia sẻ trong đội ngũ."
+          },
+          {
+            text: "System Prompt chỉ dùng cho lập trình viên, còn Skill chỉ dùng cho thiết kế đồ họa.",
+            explanation: "Cả System Prompt và Skill đều áp dụng rộng rãi cho mọi lĩnh vực công việc như pháp chế, tài chính, vận hành, truyền thông và kỹ thuật."
+          }
+        ]
+      },
+      {
+        question: "Một nhóm nhân sự muốn quy định một nguyên tắc áp dụng cho 100% mọi cuộc trò chuyện của trợ lý nội bộ: 'Luôn trả lời bằng tiếng Việt rõ ràng, không tự bịa số liệu và ghi rõ giả định khi thiếu dữ kiện.' Nên đặt nguyên tắc này ở đâu là hợp lý nhất?",
+        correct: 1,
+        options: [
+          {
+            text: "Lặp lại nguyên văn câu này vào trong tất cả 50 tệp Skill riêng lẻ.",
+            explanation: "Chép lặp vào 50 Skill gây trùng lặp và khó bảo trì mỗi khi muốn chỉnh sửa quy tắc chung."
+          },
+          {
+            text: "Đặt trong System Prompt (chỉ dẫn nền ngắn gọn, luôn bật).",
+            explanation: "Những nguyên tắc ngắn gọn, phổ quát luôn đúng cho mọi tình huống là vị trí lý tưởng nhất của System Prompt."
+          },
+          {
+            text: "Chỉ nhắn bằng Ad-hoc Prompt khi nào nhớ ra.",
+            explanation: "Rất dễ bị quên và không đảm bảo tính nhất quán giữa các thành viên trong nhóm."
+          },
+          {
+            text: "Đặt trong tài liệu Phụ lục Tầng 3 của một Skill rà soát hợp đồng.",
+            explanation: "Nếu đặt trong phụ lục Tầng 3 của một Skill riêng lẻ thì các tác vụ khác hoàn toàn không nhìn thấy nguyên tắc này."
+          }
+        ]
+      },
+      {
+        question: "Trong ví dụ giải phẫu Skill 'contract-service-review' (rà soát hợp đồng cung cấp dịch vụ), vì sao việc bắt buộc AI kiểm tra đủ 5 trụ cột và ghi rõ 'THIẾU ĐIỀU KHOẢN' nếu không thấy lại tạo khác biệt lớn so với câu hỏi thông thường?",
+        correct: 3,
+        options: [
+          {
+            text: "Vì nó làm cho câu trả lời dài hơn ít nhất 10 trang giấy.",
+            explanation: "Mục tiêu không phải viết dài mà là phát hiện trúng rủi ro và không bỏ sót điểm sống còn."
+          },
+          {
+            text: "Vì nó khiến AI tự động kết nối tới tòa án để tra cứu án lệ mới nhất.",
+            explanation: "Skill không tự tạo kết nối mạng hay công cụ tra cứu pháp lý nếu Harness không có công cụ đó."
+          },
+          {
+            text: "Vì nó ép AI đổi sang dùng một ngôn ngữ lập trình thay vì tiếng Việt.",
+            explanation: "Skill vẫn xuất báo cáo tiếng Việt rõ ràng cho bộ phận vận hành và pháp chế."
+          },
+          {
+            text: "Vì nếu không có khung checklist bắt buộc, AI thường chỉ bình luận trên những câu chữ có sẵn trong văn bản mà dễ bỏ qua rủi ro nghiêm trọng nằm ở những điều khoản bị thiếu vắng.",
+            explanation: "Trong thực tế rà soát hợp đồng, điều nguy hiểm nhất thường là thứ không được viết ra (như thiếu trần bồi thường hay quyền sở hữu trí tuệ); SOP cùng Checklist ép AI kiểm tra có hệ thống cả phần bị thiếu."
+          }
+        ]
+      },
+      {
+        question: "Tình huống nào sau đây XỨNG ĐÁNG nhất để đầu tư đóng gói thành một Skill chuẩn thay vì chỉ dùng Ad-hoc Prompt?",
+        correct: 2,
+        options: [
+          {
+            text: "Hỏi AI gợi ý 5 tên thú cưng dễ thương cho chú mèo mới nuôi.",
+            explanation: "Đây là việc phát sinh một lần, sáng tạo tự do, không cần quy trình hay tiêu chuẩn kiểm duyệt nên chỉ cần Ad-hoc Prompt ngắn."
+          },
+          {
+            text: "Dịch nhanh một câu thông báo dài 15 chữ từ tiếng Anh sang tiếng Việt.",
+            explanation: "Yêu cầu đơn giản, tự giải thích trọn vẹn trong một câu ngắn, đóng gói thành Skill là không cần thiết."
+          },
+          {
+            text: "Quy trình viết Báo cáo tổng kết tuần gồm 6 mục cố định, tiêu chuẩn trình bày số liệu, cách gắn cờ rủi ro dự án và checklist rà soát mà 15 trưởng nhóm đều phải làm mỗi chiều thứ Sáu.",
+            explanation: "Tình huống này hội tụ đủ bốn dấu hiệu vàng của Skill: lặp lại định kỳ, nhiều bước dễ sót, nhiều người dùng cần đồng bộ chuẩn và tiết kiệm lớn thời gian chỉnh sửa."
+          },
+          {
+            text: "Hỏi nhanh xem ngày mai thời tiết Hà Nội dự báo có mưa hay không.",
+            explanation: "Đây là câu hỏi tra cứu tức thời dùng một lần (cần công cụ tìm kiếm của Harness), không phải quy trình chuyên môn cần viết Skill."
+          }
+        ]
+      },
+      {
+        question: "Một nhóm viết 4 Skill khác nhau nhưng cả 4 tệp đều để phần mô tả (description) giống na ná nhau là: 'Giúp nhân viên xử lý công việc hàng ngày nhanh hơn.' Đây là Anti-pattern nào và gây ra vấn đề gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Anti-pattern 'Mô tả Trigger mơ hồ hoặc trùng chéo' — khiến hệ thống ở Tầng 1 Progressive Disclosure không phân biệt được khi nào cần gọi Skill nào, dễ gọi nhầm hoặc bỏ sót.",
+            explanation: "Phần description là tín hiệu chính ở Tầng 1 để định tuyến đúng Skill; viết chung chung sẽ làm tê liệt cơ chế tự chọn Skill chính xác."
+          },
+          {
+            text: "Anti-pattern 'Nhầm lẫn với công cụ của Harness' — làm hỏng kết nối Wi-Fi của công ty.",
+            explanation: "Mô tả mơ hồ không liên quan tới kết nối mạng hay quyền công cụ của Harness."
+          },
+          {
+            text: "Anti-pattern 'Có quá nhiều ví dụ mẫu' — làm AI không còn sáng tạo được nữa.",
+            explanation: "Tình huống này nói về phần metadata mô tả tín hiệu kích hoạt, không nói về việc dư thừa ví dụ mẫu."
+          },
+          {
+            text: "Không phải Anti-pattern vì AI luôn tự đọc hết toàn bộ nội dung cả 4 Skill trước mọi câu hỏi.",
+            explanation: "Với Progressive Disclosure, ở Tầng 1 hệ thống chỉ đọc tên và mô tả ngắn; mô tả kém sẽ khiến chọn sai Skill ngay từ cửa vào."
+          }
+        ]
+      },
+      {
+        question: "Một quản lý viết vào tệp Skill câu chỉ dẫn: 'Sau khi phân tích báo cáo doanh thu xong, hãy tự động đăng nhập phần mềm kế toán, xuất hóa đơn và gửi email nhắc nợ khách hàng.' Trong khi hệ thống AI đang dùng chỉ là khung trò chuyện văn bản không có công cụ kết nối phần mềm kế toán hay email. Điều gì dễ xảy ra và đây là lỗi gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Skill sẽ tự động nâng cấp phần mềm trò chuyện để kết nối được vào phần mềm kế toán.",
+            explanation: "Văn bản hướng dẫn trong Skill không thể tự tạo ra cổng kết nối API hay quyền truy cập phần mềm nếu Harness không trang bị công cụ đó."
+          },
+          {
+            text: "Đây là Anti-pattern 'Nhầm lẫn Skill với khả năng kỹ thuật của Harness' — AI không thể thực thi, thậm chí có thể rơi vào ảo giác và tự bịa rằng đã xuất hóa đơn và gửi email thành công.",
+            explanation: "Skill chỉ dạy quy trình cách làm, còn Harness mới cung cấp công cụ và đôi tay thực thi. Khi thiếu công cụ, Skill cần hướng dẫn AI xuất bản nháp để con người tự thực hiện."
+          },
+          {
+            text: "Mô hình sẽ tự động kích hoạt kiến trúc MoE để gửi email thay cho Harness.",
+            explanation: "MoE là kiến trúc bên trong mô hình để tính toán token hiệu quả hơn, hoàn toàn không có khả năng gửi email ra bên ngoài."
+          },
+          {
+            text: "Chỉ cần tăng Temperature lên 1.0 là AI sẽ tự đăng nhập được phần mềm kế toán.",
+            explanation: "Temperature chỉ điều chỉnh độ ngẫu nhiên khi chọn chữ, không cấp quyền hay công cụ truy cập hệ thống ngoài."
+          }
+        ]
+      },
+      {
+        question: "Vì sao việc đính kèm ít nhất một ví dụ mẫu đạt chuẩn (Few-shot Example) và Checklist tự kiểm trong Skill lại giúp kết quả ổn định hơn hẳn so với chỉ viết các nguyên tắc lý thuyết?",
+        correct: 3,
+        options: [
+          {
+            text: "Vì ví dụ mẫu giúp AI bỏ qua hoàn toàn bước đọc tài liệu người dùng gửi vào.",
+            explanation: "AI vẫn đọc đầy đủ tài liệu người dùng gửi vào; ví dụ mẫu chỉ định hình cách trình bày và mức độ chi tiết của câu trả lời."
+          },
+          {
+            text: "Vì ví dụ mẫu tự động sửa lại trọng số tiền huấn luyện của mô hình.",
+            explanation: "Ví dụ mẫu trong Skill nằm trong Context Window tại thời điểm chạy, hoàn toàn không làm thay đổi trọng số của mô hình."
+          },
+          {
+            text: "Vì Checklist giúp giảm số token của tài liệu đầu vào xuống bằng 0.",
+            explanation: "Checklist làm tăng độ tuân thủ và hạn chế bỏ sót tiêu chí, không làm giảm số token của tài liệu đầu vào."
+          },
+          {
+            text: "Vì ví dụ mẫu neo chặt hình dạng, giọng văn và độ sâu đầu ra mong muốn (thu hẹp không gian xác suất), còn Checklist tạo bước rà soát có hệ thống để tránh bỏ sót yêu cầu bắt buộc.",
+            explanation: "Thay vì để mô hình tự đoán thế nào là đạt chuẩn, Few-shot cho thấy hình mẫu cụ thể và Checklist buộc mô hình đối chiếu từng tiêu chí quan trọng trước khi trả kết quả."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

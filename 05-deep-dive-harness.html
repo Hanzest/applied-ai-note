@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 05: Đi sâu vào Harness — Tool Call, Vòng lặp Agent và Kinh tế học Token</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="05">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần II • Bài 05 / 09</div>
+      <h1>Đi sâu vào Harness: Tool Call, Vòng lặp Agent và Kinh tế học Token</h1>
+      <p class="lesson-subtitle">
+        Giải mã cơ chế gốc rễ biến một AI Model chỉ biết sinh chữ thành một AI Agent có thể đọc tệp tin, chạy mã tính toán và tra cứu web, đồng thời hiểu rõ vì sao một câu yêu cầu ngắn lại tiêu tốn hàng chục nghìn token cùng cách Harness kiểm soát chi phí lẫn độ an toàn.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. Bản chất Tool Call</a>
+      <a href="#sec-2">2. Vòng lặp Agent</a>
+      <a href="#sec-3">3. Kinh tế học Token</a>
+      <a href="#sec-4">4. Biên độ năng lực Harness</a>
+      <a href="#sec-5">5. Cùng Model, khác Harness</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (16 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Nếu bạn từng thấy một trợ lý trí tuệ nhân tạo tự mở thư mục trên máy tính, đọc năm bảng tính chi phí, chạy phép tính đối chiếu rồi xuất ra báo cáo hoàn chỉnh chỉ sau một câu yêu cầu ngắn, có thể bạn sẽ nghĩ rằng bản thân mô hình AI ngày nay đã biết tự bấm nút và điều khiển máy tính. Sự thật thú vị hơn nhiều: <strong>bản thân AI Model vẫn chỉ là một cỗ máy tính xác suất để sinh văn bản thuần túy</strong>. Mọi hành động chạm vào thế giới thật đều diễn ra nhờ lớp phần mềm bao bọc xung quanh nó gọi là <strong>Harness</strong> — bộ điều phối tiếp nhận đề nghị có cấu trúc từ mô hình, trực tiếp thực thi công cụ ngoài đời thực, ghép kết quả ngược vào ngữ cảnh rồi điều khiển vòng lặp nhiều bước. Hiểu tường tận cách Harness vận hành cơ chế gọi công cụ (<strong>Tool Call</strong>), vòng lặp hành động (<strong>Agent Loop</strong>) và dòng chảy token sẽ giúp bạn lý giải vì sao cùng một mô hình lại tỏ ra thông minh khác hẳn trên các ứng dụng khác nhau, vì sao một yêu cầu ngắn đôi khi làm tụt hạn mức sử dụng rất nhanh, và làm thế nào để giám sát AI Agent vừa hiệu quả vừa an toàn.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Giải thích bản chất gốc rễ của <strong>Tool Call</strong> (còn gọi là <em>Function Calling</em>): AI Model không tự mở tệp hay bấm nút mà chỉ xuất ra văn bản cấu trúc dạng <strong>JSON</strong> để đề nghị, còn <strong>Harness</strong> mới là bên thực thi hành động thật và trả kết quả về.</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Mô tả trọn vẹn <strong>Vòng lặp Agent (Agent Loop)</strong> nhiều lượt giữa Người dùng, Harness, AI Model và thế giới bên ngoài (tệp tin, mã lệnh, web và cổng kết nối phần mềm) cho tới khi hoàn thành tác vụ.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>Phân tích <strong>Kinh tế học Token (Token Economics)</strong> trong vòng lặp nhiều bước — giải thích hiệu ứng <em>bậc thang Input Tokens cộng dồn</em> cùng vai trò của hai kỹ thuật <strong>Prompt Caching</strong> và <strong>Context Compaction</strong>.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Trình bày bốn trụ cột mà <strong>Harness</strong> dùng để định hình biên độ năng lực và độ an toàn của một Agent: bộ công cụ, hộp cát cách ly cùng phân quyền duyệt, tự phục hồi lỗi, và bộ nhớ kết hợp trợ lý phụ.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>So sánh và dự đoán sự chênh lệch kết quả khi đặt <strong>cùng một AI Model</strong> vào hai Harness khác nhau trên cùng một bài toán công việc thực tế.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 05</div>
+      <p>
+        Một AI Model đứng một mình hoàn toàn không có tay chân: nó chỉ nhận văn bản vào và sinh văn bản ra. Để biến mô hình thành trợ lý hành động được, lớp phần mềm bao bọc gọi là <strong>Harness</strong> sẽ cung cấp danh sách công cụ, đọc các phiếu đề nghị bằng văn bản cấu trúc mà mô hình viết ra, tự mình thực thi việc thật rồi nạp kết quả quay ngược vào khung ngữ cảnh trong một vòng lặp gọi là <strong>Agent Loop</strong>. Vì mô hình không tự nhớ giữa các lần gọi, mỗi lượt lặp sau đều phải gửi lại toàn bộ lịch sử trước đó, tạo ra hiệu ứng bậc thang làm tổng token đầu vào tăng rất nhanh; do đó các Harness hiện đại phải kết hợp lưu đệm phần ngữ cảnh lặp lại (<em>Prompt Caching</em>), nén lịch sử cũ (<em>Context Compaction</em>), hộp cát an toàn và cơ chế xin người dùng duyệt để vừa tiết kiệm vừa đáng tin cậy.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>Bản chất gốc rễ của Tool Call (Function Calling): Model không hề tự bấm nút!</h2>
+      <p>
+        Một hiểu lầm rất phổ biến khi dùng các ứng dụng AI hiện đại là nghĩ rằng AI Model có thể trực tiếp mở ổ đĩa máy tính, truy cập trang web hay bấm gửi email. Thực tế, theo đúng cơ chế nền tảng ở Bài 01, <strong>AI Model bị cô lập hoàn toàn trong các phép tính toán học của nó</strong>. Đầu vào mà mô hình nhận được chỉ là một chuỗi <em>tokens</em> (những mảnh văn bản hoặc dữ liệu hình ảnh đã mã hóa thành số), và đầu ra nó sinh ra cũng chỉ là một chuỗi <em>tokens</em> văn bản. Bản thân mô hình không có ổ cứng, không có chuột bàn phím và cũng không có kết nối mạng.
+      </p>
+      <p>
+        Vậy cơ chế <strong>Tool Call</strong> (trong kỹ thuật còn gọi là <strong>Function Calling</strong> — cơ chế gọi công cụ) thực chất diễn ra như thế nào? Nói một cách dễ hiểu, đó không phải phép màu mà là một <strong>giao ước đọc và viết văn bản có cấu trúc</strong> giữa AI Model và phần mềm Harness, diễn ra theo bốn bước nối tiếp nhau rất chặt chẽ.
+      </p>
+
+      <h3>Bước 1: Harness khai báo "thực đơn công cụ" vào đầu ngữ cảnh</h3>
+      <p>
+        Trước khi chuyển câu hỏi của bạn sang cho AI Model, phần mềm Harness âm thầm đính kèm vào phần đầu của <strong>Context Window</strong> (khung ngữ cảnh) một bản mô tả danh sách các công cụ mà Harness đang sở hữu, gọi là <strong>Tool Definitions</strong>. Bản mô tả này ghi rõ tên từng công cụ, công dụng của nó và những thông tin đầu vào cần điền, chẳng hạn công cụ <code>read_file(path)</code> để đọc một tệp tin theo đường dẫn, <code>run_python(code)</code> để chạy mã tính toán, hay <code>web_search(query)</code> để tra cứu thông tin trên mạng. Nhờ đọc danh sách này, mô hình biết chính xác mình được phép nhờ Harness làm những việc gì.
+      </p>
+
+      <h3>Bước 2: Model viết ra "phiếu đề nghị" bằng định dạng JSON</h3>
+      <p>
+        Giả sử bạn hỏi: <em>"Hãy tính tổng doanh thu tháng 9 trong tệp <code>doanh_thu.csv</code>"</em>. Ở đây, <strong>CSV</strong> (<em>Comma-Separated Values</em>) là một định dạng tệp bảng dữ liệu lưu bằng văn bản thuần, trong đó các cột ngăn cách nhau bằng dấu phẩy và có thể mở dễ dàng bằng bảng tính Excel. Khi đọc câu hỏi của bạn, mô hình nhận ra mình không hề có nội dung tệp <code>doanh_thu.csv</code> trong đầu. Thay vì đoán mò hay bịa số liệu, nó xuất ra một đoạn văn bản theo chuẩn <strong>JSON</strong> (<em>JavaScript Object Notation</em> — định dạng văn bản có cấu trúc theo từng cặp <code>tên: giá trị</code> giống một tờ biểu mẫu chuẩn, giúp máy tính đọc chính xác từng trường thông tin mà không bao giờ hiểu nhầm). Kèm theo đoạn JSON đó là một tín hiệu dừng đặc biệt mang tên <code>tool_use</code> để báo cho Harness biết rằng đây là yêu cầu gọi công cụ chứ chưa phải câu trả lời cuối cùng dành cho người dùng.
+      </p>
+
+      <h3>Bước 3: Harness chặn luồng chữ lại và thực thi ngoài đời thực</h3>
+      <p>
+        Phần mềm Harness luôn đứng quan sát luồng văn bản trả về từ AI Model. Ngay khi bắt gặp tín hiệu <code>tool_use</code> cùng đoạn phiếu JSON, Harness lập tức tạm dừng việc hiển thị câu trả lời ra màn hình. Chính phần mềm Harness lúc này mới trực tiếp mở tệp <code>doanh_thu.csv</code> trên ổ cứng máy tính, hoặc gọi sang một <strong>API</strong> (<em>Application Programming Interface</em> — cổng kết nối chuẩn cho phép hai phần mềm trao đổi dữ liệu với nhau) để lấy dữ liệu từ hệ thống bên ngoài. Sau khi lấy được nội dung thật, Harness đóng gói kết quả đó thành một khối văn bản có cấu trúc gọi là <code>tool_result</code>.
+      </p>
+
+      <h3>Bước 4: Harness nạp kết quả ngược vào Context Window và gọi Model tiếp</h3>
+      <p>
+        Có được khối <code>tool_result</code> trong tay, Harness ghép nó vào ngay cuối lịch sử hội thoại hiện tại rồi gửi toàn bộ gói ngữ cảnh mới này sang cho AI Model ở lượt kế tiếp. Lúc này, những con số thật từ tệp <code>doanh_thu.csv</code> đã nằm rõ mồn một ngay trong Context Window của mô hình. Nhờ vậy, mô hình có đủ dữ kiện chính xác để tiếp tục suy luận bước tiếp theo hoặc viết câu trả lời hoàn chỉnh cho bạn.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4><span class="tag purple">Model xuất ra (vẫn là văn bản!)</span></h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">Mô hình không tự mở tệp — nó chỉ viết một phiếu đề nghị theo định dạng JSON chuẩn hóa:</p>
+<pre><code>{
+  "type": "tool_call",
+  "id": "call_01",
+  "tool": "read_file",
+  "args": {
+    "path": "doanh_thu.csv"
+  }
+}</code></pre>
+        </div>
+        <div class="mini-card">
+          <h4><span class="tag green">Harness thực thi và trả kết quả</span></h4>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">Harness mở tệp thật trên ổ cứng rồi nạp nội dung thu được ngược lại vào Context Window:</p>
+<pre><code>{
+  "type": "tool_result",
+  "call_id": "call_01",
+  "status": "ok",
+  "content": "ngay,san_pham,tien\n01/09,Goi Pro,12000000\n..."
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">Phép ẩn dụ giúp nhớ suốt đời: "Chuyên gia trong phòng kín"</div>
+        Hãy hình dung <strong>AI Model</strong> giống như một vị cố vấn cực kỳ thông minh nhưng bị nhốt trong căn phòng kín không có máy tính, tủ hồ sơ hay điện thoại; cách giao tiếp duy nhất của ông là nhận tờ giấy và viết chữ đẩy ra qua khe cửa. <strong>Harness</strong> chính là người trợ lý đứng bên ngoài có đủ chìa khóa tủ hồ sơ, máy tính và đường dây điện thoại. Khi cần kiểm tra sổ sách, vị cố vấn không thể tự bước ra ngoài mà chỉ <em>viết một mẩu giấy chuẩn mẫu</em> ghi <code>"Hãy mở ngăn kéo lấy tệp doanh_thu.csv"</code>. Người trợ lý bên ngoài (Harness) mới là người đi mở tủ, sao chép dữ liệu thật rồi đẩy ngược tờ giấy đó qua khe cửa để vị cố vấn đọc và tính tiếp.
+      </div>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> Cơ chế Tool Call không làm thay đổi bản chất sinh văn bản của AI Model. Mô hình chỉ viết ra lời đề nghị bằng định dạng JSON, còn Harness mới là đôi tay thực thi công việc ngoài đời thực và đưa kết quả quay lại cho mô hình đọc.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Vòng lặp Agent (Agent Loop): Chuyện gì xảy ra sau một câu lệnh?</h2>
+      <p>
+        Với một câu hỏi tra cứu đơn giản chỉ cần gọi một công cụ duy nhất, mọi thứ sẽ kết thúc khá nhanh. Tuy nhiên, phần lớn công việc thực tế lại đòi hỏi nhiều thao tác nối đuôi nhau mà bước sau phụ thuộc trực tiếp vào kết quả của bước trước. Chẳng hạn, khi bạn yêu cầu tổng hợp báo cáo chi phí Quý 3 nằm trong một thư mục, trợ lý trước hết phải liệt kê xem thư mục đó đang chứa những tệp nào. Sau khi biết tên tệp, nó mới mở đọc dữ liệu chi phí, tiếp đó viết và chạy một đoạn mã Python để cộng tổng và lọc ra các khoản bất thường cho chính xác tuyệt đối, rồi cuối cùng mới tổng hợp lại thành bản báo cáo dễ đọc gửi cho bạn.
+      </p>
+      <p>
+        Cơ chế mà Harness tự động cho AI Model gọi công cụ, nhận kết quả thật, suy nghĩ tiếp rồi lại gọi công cụ kế tiếp liên tục qua nhiều lượt cho đến khi hoàn thành trọn vẹn mục tiêu được gọi là <strong>Agent Loop</strong> (Vòng lặp Agent). Ở sơ đồ trình tự bên dưới, bạn có thể quan sát trọn vẹn những gì diễn ra phía sau hậu trường chỉ từ một lần bấm gửi duy nhất của người dùng, trong đó <strong>Sandbox</strong> là môi trường hộp cát tách biệt an toàn để Harness chạy mã tính toán mà không gây ảnh hưởng đến hệ thống máy tính thật.
+      </p>
+
+      <div class="mermaid-box">
+        <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant H as Harness (Bộ điều phối)
+    participant M as AI Model (Bộ não)
+    participant W as Thế giới ngoài (Tệp tin, Mã lệnh và Web)
+
+    U->>H: "Tổng hợp chi phí Quý 3 trong thư mục và tìm khoản bất thường"
+    Note over H: Ghép System Prompt + Tool Definitions + User Prompt
+
+    H->>M: Lượt 1: Gửi Context ban đầu (~2.000 tokens)
+    M-->>H: Xuất JSON Tool Call: list_files("ChiPhi_Quy3/")
+    H->>W: Thực thi thật: Liệt kê thư mục ChiPhi_Quy3/
+    W-->>H: Trả danh sách 5 tệp CSV
+
+    Note over H: Nối Tool Call 1 + Tool Result 1 vào Context
+    H->>M: Lượt 2: Gửi toàn bộ lịch sử (~5.080 tokens)
+    M-->>H: Xuất JSON Tool Call: read_file("ChiPhi_Quy3/T7_T8_T9.csv")
+    H->>W: Thực thi thật: Đọc nội dung dữ liệu chi phí
+    W-->>H: Trả nội dung bảng chi phí (4.000 tokens)
+
+    Note over H: Nối Tool Call 2 + Tool Result 2 vào Context
+    H->>M: Lượt 3: Gửi toàn bộ lịch sử (~9.170 tokens)
+    M-->>H: Xuất JSON Tool Call: run_python("tính tổng và lọc ngoại lệ > 3x")
+    H->>W: Thực thi thật: Chạy Python trong Sandbox
+    W-->>H: Trả kết quả tính chính xác và 2 khoản bất thường
+
+    Note over H: Nối Tool Call 3 + Tool Result 3 vào Context
+    H->>M: Lượt 4: Gửi toàn bộ lịch sử (~12.270 tokens)
+    M-->>H: Xuất văn bản trả lời cuối (stop_reason: end_turn)
+    H-->>U: Hiển thị báo cáo tổng hợp hoàn chỉnh cho người dùng
+        </div>
+        <div class="visual-caption">Người dùng chỉ bấm gửi một lần duy nhất, nhưng phía sau hậu trường Harness đã điều phối bốn lần gọi AI Model và ba lần tương tác với thế giới thật.</div>
+      </div>
+
+      <h3>Vòng lặp Agent dừng lại khi nào?</h3>
+      <p>
+        Nếu vòng lặp cứ tiếp diễn mãi không kiểm soát, hệ thống sẽ vừa tốn kém chi phí vừa có thể gây ra những thao tác ngoài ý muốn. Chính vì thế, mọi Harness đều kiểm soát chặt chẽ ba <strong>điều kiện dừng</strong> (<em>Termination Conditions</em>) rõ ràng.
+      </p>
+      <p>
+        Trường hợp lý tưởng nhất là <strong>hoàn thành tự nhiên</strong>. Ở một lượt gọi nào đó, chẳng hạn Lượt 4 trong sơ đồ trên, AI Model nhận thấy mình đã có đủ mọi số liệu cần thiết nên không xuất thêm phiếu JSON gọi công cụ nữa, mà viết thẳng câu trả lời hoàn chỉnh kèm tín hiệu dừng <code>stop_reason</code> mang giá trị <code>end_turn</code> (tín hiệu báo mô hình đã hoàn tất câu trả lời cho lượt này). Thấy tín hiệu đó, Harness lập tức thoát vòng lặp và hiển thị báo cáo cho bạn.
+      </p>
+      <p>
+        Tuy nhiên, đôi khi Agent có thể bị kẹt vì một tệp bị hỏng hoặc một lỗi thử đi thử lại không giải quyết được. Để tránh tình trạng vòng lặp chạy vô tận làm cạn kiệt thời gian và tiền bạc, Harness luôn đặt sẵn <strong>ngưỡng an toàn</strong> gọi là <code>max_steps</code> (giới hạn số bước lặp tối đa, thường từ 20 đến 50 lượt) hoặc giới hạn ngân sách token. Ngay khi chạm ngưỡng này, Harness sẽ chủ động dừng lại và báo trạng thái cho bạn biết.
+      </p>
+      <p>
+        Điều kiện thứ ba là <strong>tạm dừng để chờ con người phê duyệt</strong>, trong chuyên ngành gọi là cơ chế <strong>Human-in-the-loop</strong> (con người nằm trong vòng quyết định). Bất cứ khi nào AI Model đề nghị gọi một công cụ nhạy cảm có tác động thật khó hoàn tác, ví dụ như xóa tệp quan trọng hay gửi email ra ngoài cho khách hàng, Harness sẽ phanh vòng lặp lại và hiện hộp thoại hỏi ý kiến bạn. Chỉ khi bạn bấm đồng ý, Harness mới thực thi công cụ đó và đi tiếp sang lượt kế tiếp.
+      </p>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3</div>
+      <h2>Kinh tế học Token trong Agent Loop: Hiệu ứng Bậc thang và 2 kỹ thuật cứu nguy</h2>
+      <p>
+        Rất nhiều người lần đầu xem bảng thống kê mức sử dụng của một ứng dụng AI Agent đều cảm thấy bất ngờ: họ chỉ gõ đúng một câu yêu cầu dài mười lăm chữ, câu trả lời cuối cùng hiện ra trên màn hình cũng chỉ dài nửa trang giấy, vậy mà hệ thống lại báo phiên làm việc đó vừa tiêu tốn tới hơn 28.500 <strong>Input Tokens</strong> (token đầu vào).
+      </p>
+      <p>
+        Nguyên nhân gốc rễ nằm ở một tính chất rất quan trọng của mọi AI Model: <strong>mô hình có tính Stateless</strong>, nghĩa là nó không tự lưu giữ bất kỳ trí nhớ nào giữa hai lần gọi qua API. Khi Harness gọi mô hình ở Lượt 2, mô hình hoàn toàn không nhớ một giây trước ở Lượt 1 mình vừa đọc câu hỏi gì hay vừa gọi công cụ nào. Vì vậy, ở mỗi lượt lặp mới trong Agent Loop, Harness bắt buộc phải gửi lại <strong>toàn bộ lịch sử từ Lượt 1</strong> cộng thêm phần kết quả công cụ mới thu được.
+      </p>
+      <p>
+        Hãy theo dõi chính ví dụ bốn lượt ở Phần 2 để thấy con số cộng dồn nhanh đến mức nào. Ở Lượt 1, Harness gửi 2.000 token ban đầu gồm chỉ dẫn hệ thống (System Prompt), danh sách mô tả công cụ và câu hỏi của bạn; mô hình chỉ xuất ra khoảng 80 token phiếu JSON gọi công cụ thứ nhất. Sau khi công cụ thứ nhất trả về 3.000 token dữ liệu đọc tệp, sang Lượt 2 Harness phải gửi trọn gói 2.080 token cũ cộng 3.000 token mới, nâng lượng Input lên 5.080 token. Tương tự, ở Lượt 3 khi công cụ thứ hai trả về bảng dữ liệu lớn dài 4.000 token, lượng Input vọt lên 9.170 token; và đến Lượt 4 sau khi nhận thêm 3.000 token nhật ký chạy mã Python, Harness phải gửi tới 12.270 token để mô hình viết 500 token câu trả lời cuối cùng. Cộng cả bốn lượt lại, chỉ một câu hỏi ngắn của bạn đã tiêu thụ 28.520 Input Tokens, gấp tới 37 lần so với tổng 770 Output Tokens (token đầu ra) mà mô hình sinh ra.
+      </p>
+
+      <h3>Bảng theo dõi lượng Token vào và ra qua 4 lượt lặp</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 11%;">Lượt gọi</th>
+              <th style="width: 41%;">Nội dung Harness phải gửi vào Context Window (Input)</th>
+              <th style="width: 16%;">Input Tokens</th>
+              <th style="width: 16%;">Output Tokens</th>
+              <th style="width: 16%;">Model xuất ra gì?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lượt 1</strong></td>
+              <td>System Prompt, danh sách Tool Definitions và câu hỏi của người dùng</td>
+              <td><code>2.000</code></td>
+              <td><code>80</code></td>
+              <td>Phiếu JSON gọi công cụ 1</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt 2</strong></td>
+              <td>Toàn bộ Lượt 1 (2.080) cộng kết quả công cụ 1 (Ví dụ đọc tệp: 3.000)</td>
+              <td><code>5.080</code></td>
+              <td><code>90</code></td>
+              <td>Phiếu JSON gọi công cụ 2</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt 3</strong></td>
+              <td>Toàn bộ Lượt 2 (5.170) cộng kết quả công cụ 2 (Ví dụ đọc bảng lớn: 4.000)</td>
+              <td><code>9.170</code></td>
+              <td><code>100</code></td>
+              <td>Phiếu JSON gọi công cụ 3</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt 4</strong></td>
+              <td>Toàn bộ Lượt 3 (9.270) cộng kết quả công cụ 3 (Ví dụ nhật ký chạy mã: 3.000)</td>
+              <td><code>12.270</code></td>
+              <td><code>500</code></td>
+              <td>Câu trả lời cuối cho bạn</td>
+            </tr>
+            <tr style="background: #eff6ff; font-weight: 700;">
+              <td colspan="2"><strong>TỔNG CỘNG (chỉ sau 1 câu hỏi duy nhất của người dùng!)</strong></td>
+              <td><code style="background:#dbeafe; color:#1d4ed8;">28.520</code></td>
+              <td><code style="background:#dcfce7; color:#15803d;">770</code></td>
+              <td>Input gấp <strong>37 lần</strong> Output</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 880 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ bậc thang Token Staircase minh họa lượng Input Tokens tăng dồn qua 4 lượt lặp Agent">
+          <!-- Title -->
+          <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Biểu đồ Bậc thang Token (Token Staircase) trong 1 Vòng lặp Agent 4 Lượt</text>
+          <text x="440" y="48" text-anchor="middle" font-size="12" fill="#475569">Mỗi lượt mới phải gửi lại toàn bộ lịch sử trước đó cộng thêm kết quả công cụ mới, khiến tổng Input tăng dần như bậc thang</text>
+
+          <!-- Y-axis unit label placed horizontally above top gridline to avoid overlap or clipping -->
+          <text x="24" y="82" font-size="11.5" font-weight="700" fill="#475569">Input Tokens mỗi lượt</text>
+
+          <!-- Axes (base y=326, scale 15px per 1,000 tokens -> 12,000 at y=146) -->
+          <line x1="92" y1="94" x2="92" y2="326" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="92" y1="326" x2="634" y2="326" stroke="#94a3b8" stroke-width="1.5" />
+
+          <!-- Horizontal gridlines -->
+          <line x1="92" y1="266" x2="634" y2="266" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <text x="80" y="270" text-anchor="end" font-size="11" fill="#64748b">4.000</text>
+
+          <line x1="92" y1="206" x2="634" y2="206" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <text x="80" y="210" text-anchor="end" font-size="11" fill="#64748b">8.000</text>
+
+          <line x1="92" y1="146" x2="634" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4" />
+          <text x="80" y="150" text-anchor="end" font-size="11" fill="#64748b">12.000</text>
+
+          <text x="80" y="330" text-anchor="end" font-size="11" fill="#64748b">0</text>
+
+          <!-- Turn 1: 2,000 tokens = 30px -> y=296..326 -->
+          <rect x="118" y="296" width="98" height="30" rx="4" fill="#3b82f6" />
+          <text x="167" y="315" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Gốc 2,0k</text>
+          <text x="167" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">2.000</text>
+          <text x="167" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 1</text>
+          <text x="167" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~80</text>
+
+          <!-- Turn 2: 5,080 tokens = 76px -> Old 31px (295..326) + Tool1 45px (250..295) -->
+          <rect x="246" y="295" width="98" height="31" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="295" y="314" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e3a8a">Gửi lại 2,08k</text>
+          <rect x="246" y="250" width="98" height="45" rx="4" fill="#8b5cf6" />
+          <text x="295" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 1 (3,0k)</text>
+          <text x="295" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">5.080</text>
+          <text x="295" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 2</text>
+          <text x="295" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~90</text>
+
+          <!-- Turn 3: 9,170 tokens = 138px -> Old 78px (248..326) + Tool2 60px (188..248) -->
+          <rect x="374" y="248" width="98" height="78" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="423" y="283" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Gửi lại (Cache)</text>
+          <text x="423" y="298" text-anchor="middle" font-size="10" fill="#1e3a8a">5,17k</text>
+          <rect x="374" y="188" width="98" height="60" rx="4" fill="#f59e0b" />
+          <text x="423" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 2 (4,0k)</text>
+          <text x="423" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">9.170</text>
+          <text x="423" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 3</text>
+          <text x="423" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~100</text>
+
+          <!-- Turn 4: 12,270 tokens = 184px -> Old 139px (187..326) + Tool3 45px (142..187) -->
+          <rect x="502" y="187" width="98" height="139" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="551" y="253" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Gửi lại (Cache)</text>
+          <text x="551" y="268" text-anchor="middle" font-size="10" fill="#1e3a8a">9,27k</text>
+          <rect x="502" y="142" width="98" height="45" rx="4" fill="#10b981" />
+          <text x="551" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 3 (3,0k)</text>
+          <text x="551" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">12.270</text>
+          <text x="551" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 4</text>
+          <text x="551" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~500</text>
+
+          <!-- Staircase trend line (generous vertical clearance above value labels) -->
+          <path d="M 167 260 L 295 214 L 423 152 L 551 104" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="6 4" />
+          <circle cx="167" cy="260" r="3.5" fill="#ef4444" />
+          <circle cx="295" cy="214" r="3.5" fill="#ef4444" />
+          <circle cx="423" cy="152" r="3.5" fill="#ef4444" />
+          <circle cx="551" cy="104" r="3.5" fill="#ef4444" />
+
+          <!-- Right Summary Panel -->
+          <rect x="652" y="86" width="210" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="757" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Tổng kết 4 lượt</text>
+
+          <rect x="668" y="128" width="178" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="757" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Tổng Input cộng dồn</text>
+          <text x="757" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">28.520 tokens</text>
+
+          <rect x="668" y="198" width="178" height="54" rx="10" fill="#f0fdf4" stroke="#bbf7d0" />
+          <text x="757" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Tổng Output sinh ra</text>
+          <text x="757" y="241" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d">770 tokens</text>
+
+          <rect x="668" y="264" width="178" height="76" rx="10" fill="#fffbeb" stroke="#fcd34d" />
+          <text x="757" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Phần lặp lại (Cache)</text>
+          <text x="757" y="305" text-anchor="middle" font-size="11" fill="#78350f">~16.520 / 28.520 tokens</text>
+          <text x="757" y="325" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">~58% ở 4 bước; &gt;85% nếu dài</text>
+
+          <!-- Bottom Legend -->
+          <rect x="92" y="384" width="14" height="14" rx="3" fill="#3b82f6" />
+          <text x="112" y="395" font-size="11" fill="#334155">Ngữ cảnh gốc</text>
+
+          <rect x="218" y="384" width="14" height="14" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-dasharray="3 2" />
+          <text x="238" y="395" font-size="11" fill="#334155">Lịch sử gửi lại (hưởng Prompt Caching)</text>
+
+          <rect x="478" y="384" width="14" height="14" rx="3" fill="#8b5cf6" />
+          <text x="498" y="395" font-size="11" fill="#334155">Kết quả công cụ mới mỗi lượt</text>
+        </svg>
+        <div class="visual-caption">Khi số vòng lặp tăng lên N bước, tổng Input Tokens cộng dồn tăng nhanh gần theo quy luật bậc hai — đó là lý do Agent chạy 30 bước tiêu tốn nhiều hơn rất nhiều so với một lượt trò chuyện thông thường.</div>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Quy luật tăng gần như bậc hai (Quadratic Growth)</div>
+        Giả sử mỗi bước lặp Agent đọc thêm trung bình 3.000 token dữ liệu: sau 4 bước, tổng lượng Input mới chỉ khoảng 28.500 token. Thế nhưng nếu Agent lặp tới <strong>20 bước</strong> mà không có biện pháp tối ưu nào, riêng Lượt 20 đã phải gửi gần 60.000 token và <strong>tổng Input cộng dồn cả phiên sẽ vượt mốc 600.000 token</strong>. Chính hiệu ứng cộng dồn này giải thích vì sao hạn mức sử dụng của một AI Agent tụt nhanh hơn rất nhiều so với khi bạn chỉ hỏi đáp qua lại bình thường.
+      </div>
+
+      <h3>Hai kỹ thuật "cứu nguy" bắt buộc của Harness hiện đại</h3>
+      <p>
+        Nếu để bậc thang token tăng không phanh như vậy, các AI Agent chạy dài hơi sẽ vừa quá đắt đỏ vừa nhanh chóng chạm trần bộ nhớ. Vì vậy, mọi Harness hiện đại đều kết hợp song song hai kỹ thuật giải quyết hai bài toán hoàn toàn khác nhau: một kỹ thuật cứu ví tiền, kỹ thuật còn lại cứu dung lượng khung ngữ cảnh.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4><span class="tag">Kỹ thuật 1</span> Prompt Caching (Bộ nhớ đệm phần đầu)</h4>
+          <p>
+            Quan sát lại biểu đồ bậc thang phía trên, bạn sẽ thấy phần xanh nhạt nét đứt ở Lượt 2, Lượt 3 và Lượt 4 <strong>trùng khớp từng ký tự</strong> với toàn bộ phần đầu của lượt ngay trước đó. Thay vì bắt máy chủ AI tính toán lại từ con số 0 cho đoạn văn bản giống hệt nhau này, kỹ thuật <strong>Prompt Caching</strong> cho phép lưu tạm trạng thái tính toán của phần tiền tố đó vào bộ nhớ đệm (gọi là <em>KV Cache</em>) để tái sử dụng ở các lượt sau.
+          </p>
+          <p>
+            Nhờ tái sử dụng phần tính toán sẵn có, lượng token khớp bộ nhớ đệm thường được <strong>giảm từ 75 đến 90 phần trăm chi phí</strong>, đồng thời rút ngắn rõ rệt thời gian chờ phản hồi.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4><span class="tag purple">Kỹ thuật 2</span> Context Compaction (Nén ngữ cảnh)</h4>
+          <p>
+            Mặc dù Prompt Caching giúp giảm mạnh tiền phí, nó không hề làm nhỏ đi dung lượng thực tế trong <strong>Context Window</strong> và cũng không ngăn được hiện tượng <em>Context Rot</em> (khi hàng nghìn dòng nhật ký cũ gây nhiễu khiến mô hình phân tâm).
+          </p>
+          <p>
+            Để khắc phục giới hạn đó, khi lượng chữ trong khung ngữ cảnh chạm ngưỡng cảnh báo (chẳng hạn 70 đến 80 phần trăm dung lượng tối đa), Harness sẽ chạy bước <strong>Context Compaction</strong> (còn gọi là <em>Summarization</em> — nén và tóm tắt lịch sử cũ). Các kết quả công cụ cồng kềnh đã đọc xong được cô đọng thành một bản tóm tắt ngắn giữ lại đúng các dữ kiện, quyết định và con số cốt lõi, giúp bậc thang token hạ xuống thấp để Agent chạy tiếp bền bỉ.
+          </p>
+        </div>
+      </div>
+
+      <div class="note-small">
+        <strong>Lưu ý thiết kế quan trọng cho Prompt Caching:</strong> Bộ nhớ đệm tiền tố chỉ có tác dụng khi phần đầu ngữ cảnh giống hệt nhau từ ký tự đầu tiên. Vì vậy, các Harness chuyên nghiệp luôn giữ cố định nội dung System Prompt và danh sách công cụ ở trên cùng, tránh chèn những thông tin hay đổi như đồng hồ thời gian từng giây lên đầu ngữ cảnh để không vô tình làm mất hiệu lực bộ nhớ đệm.
+      </div>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Harness quyết định Model có thể làm được gì (4 trụ cột biên độ năng lực)</h2>
+      <p>
+        Nếu AI Model quyết định <strong>độ sắc bén của tư duy suy luận</strong>, thì lớp <strong>Harness</strong> lại quyết định <strong>biên độ hành động, độ tin cậy và mức độ an toàn</strong> của toàn bộ hệ thống. Cùng một bộ não xuất sắc, nhưng năng lực thực tế khi bước vào công việc sẽ phụ thuộc vào bốn trụ cột thiết kế dưới đây của Harness.
+      </p>
+
+      <h3>1. Bộ công cụ được cấp (Tool Suite)</h3>
+      <p>
+        Bởi vì AI Model không thể tự chạm vào thế giới ngoài, mọi hành động của nó đều bị giới hạn đúng bằng danh sách công cụ mà Harness trao cho. Một bộ công cụ đầy đủ thường bao gồm quyền thao tác hệ thống tệp (<em>File System</em>) để đọc, tìm kiếm và chỉnh sửa trực tiếp tài liệu dự án; quyền chạy <strong>Terminal</strong> (cửa sổ dòng lệnh chạy chương trình trực tiếp trên máy tính) để thực thi mã Python giúp tính toán tài chính chính xác tuyệt đối trên hàng chục nghìn dòng dữ liệu thay vì để mô hình ước lượng bằng xác suất; cùng trình duyệt web và công cụ tìm kiếm để cập nhật tin tức hoặc kiểm tra giao diện thực tế. Bên cạnh đó, nhiều Harness hiện đại còn hỗ trợ chuẩn kết nối mở <strong>MCP</strong> (<em>Model Context Protocol</em> — giao thức chuẩn giúp gắn thêm các dịch vụ doanh nghiệp như Gmail, Lịch làm việc hay cơ sở dữ liệu nội bộ, mà bạn sẽ tìm hiểu kỹ ở Bài 08).
+      </p>
+
+      <h3>2. Hộp cát cách ly và phân quyền duyệt (Sandbox và Permissions)</h3>
+      <p>
+        Trao cho AI công cụ thật đồng nghĩa với việc hệ thống có thể tạo ra rủi ro thật, chẳng hạn vô tình xóa nhầm thư mục dữ liệu quan trọng hoặc gửi đi một bức thư điện tử sai số liệu cho khách hàng. Để hóa giải rủi ro này, một Harness bài bản luôn dựng hai lớp lá chắn. Lớp thứ nhất là <strong>Sandbox</strong> (môi trường hộp cát tách biệt an toàn), nơi mọi đoạn mã do AI tự viết đều bị cô lập trong không gian riêng để không bao giờ phá hỏng hệ điều hành hay truy cập vào những thư mục ngoài phạm vi cho phép. Lớp thứ hai là cơ chế <strong>Human-in-the-loop</strong> (xin người dùng phê duyệt trước hành động quan trọng): Harness tách bạch giữa nhóm công cụ chỉ đọc (như xem tệp, tìm kiếm — thường chạy tự động để mượt mà) với nhóm công cụ gây thay đổi thật (như xóa tệp, gửi email hay chuyển tiền — bắt buộc dừng lại chờ bạn bấm xác nhận).
+      </p>
+
+      <h3>3. Quản lý lỗi và tự phục hồi (Error Recovery)</h3>
+      <p>
+        Trong một tác vụ dài nhiều bước, chuyện AI Model đôi lúc đoán sai đường dẫn tệp, gõ thiếu một trường trong phiếu JSON hay viết đoạn mã Python gặp lỗi định dạng ngày tháng là điều rất tự nhiên. Điểm khác biệt giữa một công cụ nghiệp dư với một Harness chuyên nghiệp nằm ở cách phản ứng khi có sự cố. Thay vì lập tức báo lỗi rồi dừng ngang cuộc chơi, Harness sẽ <strong>bắt trọn thông báo lỗi kỹ thuật</strong> (ví dụ: <code>FileNotFoundError: doanh_thu_quy3.csv không tồn tại</code>) và đưa ngược dòng báo lỗi đó vào Context Window dưới dạng một khối <code>tool_result</code>. Ngay ở vòng lặp kế tiếp, AI Model tự đọc được lý do thất bại, chủ động gọi công cụ liệt kê thư mục để tìm lại đúng tên tệp thật rồi tiếp tục hoàn thành công việc mà không cần bạn phải can thiệp.
+      </p>
+
+      <h3>4. Bộ nhớ bền vững và Trợ lý phụ (Memory và Subagents)</h3>
+      <p>
+        Khi làm việc dài ngày trên một dự án phức tạp, Harness cần thêm hai năng lực tổ chức để không bị quá tải ngữ cảnh. Thứ nhất là <strong>Memory</strong> (bộ nhớ bền vững), cho phép lưu lại các quy ước làm việc, mẫu báo cáo ưa thích hay kiến thức dự án ra tệp bên ngoài để ngày hôm sau Harness tự nạp lại mà bạn không phải nhắc đi nhắc lại từ đầu. Thứ hai là cơ chế tạo <strong>Subagent</strong> (trợ lý phụ có khung ngữ cảnh tách riêng cho các việc con nặng nề). Hãy hình dung bạn cần lọc ngày hết hạn từ mười lăm bản hợp đồng dài; thay vì nhồi hàng trăm nghìn token văn bản thô vào khung trò chuyện chính gây phình bậc thang token và làm nhiễu trí nhớ, Harness sẽ giao việc cho các Subagent đọc cô lập rồi chỉ trả về đúng một bảng tóm tắt gọn gàng cho Agent chính.
+      </p>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> AI Model quyết định độ thông minh trong từng bước suy nghĩ, còn Harness mới là kiến trúc quyết định Agent có đủ tay chân để làm việc thật, có biết tự sửa sai khi vấp lỗi và có đủ hàng rào bảo vệ an toàn cho bạn hay không.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>So sánh thực tế: Cùng 1 AI Model nhưng đặt trong 2 Harness khác nhau</h2>
+      <p>
+        Để thấy rõ sức mạnh thực tế của Harness chứ không chỉ dừng ở khái niệm, hãy cùng xét một tình huống quen thuộc trong công việc hằng ngày: <strong>"Tổng hợp 5 báo cáo chi phí Quý 3 trong thư mục <code>ChiPhi_Quy3/</code> (tổng cộng 1.200 dòng giao dịch) và tìm ra các khoản chi bất thường vượt quá 3 lần mức trung bình theo từng danh mục."</strong> Trong thử nghiệm này, chúng ta giữ nguyên <strong>cùng một AI Model mạnh nhất</strong> ở cả hai bên, chỉ thay đổi duy nhất lớp Harness bọc bên ngoài.
+      </p>
+      <p>
+        Ở bên thứ nhất, ta đặt mô hình vào <strong>Harness A — một ô trò chuyện web trần</strong> chỉ nhận văn bản gõ tay và không có công cụ đọc thư mục hay chạy mã tính toán. Vì không chạm tới ổ cứng được, chính bạn phải mở từng tệp trong năm báo cáo rồi sao chép dán thủ công vào khung trò chuyện, rất dễ thiếu dòng hoặc chạm giới hạn dán. Quan trọng hơn, khi đối diện với 1.200 dòng giao dịch, mô hình buộc phải "tính nhẩm" tổng và trung bình dựa trên dự đoán xác suất văn bản, nên khả năng cộng sai con số hoặc bỏ sót những dòng ghi lẫn định dạng kiểu <code>"12,5tr"</code> với <code>"12500000"</code> là cực kỳ cao. Dù ít lượt gọi và tốn ít token hơn, bạn vẫn phải tự mở bảng tính Excel ra kiểm tra lại gần như toàn bộ.
+      </p>
+      <p>
+        Ngược lại, ở bên thứ hai là <strong>Harness B — một Agent Harness đầy đủ</strong> có quyền truy cập hệ thống tệp, chạy mã Python trong Sandbox và điều phối Agent Loop. Bạn chỉ cần giao mục tiêu đúng một lần. Harness cho mô hình tự quét thư mục và đọc trọn vẹn 100 phần trăm dữ liệu gốc của cả năm tệp, sau đó mô hình viết một kịch bản Python ngắn để Harness chạy thật trong hộp cát an toàn, cho ra tổng chi phí và danh sách khoản bất thường chính xác tuyệt đối. Thậm chí nếu dữ liệu bị bẩn làm kịch bản Python báo lỗi định dạng, Harness sẽ trả lỗi ngược vào ngữ cảnh để mô hình tự sửa mã chuẩn hóa đơn vị tiền tệ rồi chạy lại cho tới khi hoàn hảo. Đổi lại, quá trình lặp nhiều bước tiêu thụ nhiều Input Tokens hơn, nhưng nhờ Prompt Caching chi phí thực tế vẫn nằm trong mức rất hợp lý so với giá trị chính xác mang lại.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">Tiêu chí</th>
+              <th style="width: 39%;">Harness A: Ô trò chuyện web trần</th>
+              <th style="width: 41%;">Harness B: Agent Harness có Tệp tin, Python Sandbox và Agent Loop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cách tiếp cận dữ liệu</strong></td>
+              <td>Không nhìn thấy thư mục trên máy; bạn phải tự mở từng tệp và sao chép dán thủ công 5 lần nên dễ thiếu dòng.</td>
+              <td>Tự gọi <code>list_files</code> quét cả thư mục rồi đọc đủ 5 tệp gốc không sót một dòng nào.</td>
+            </tr>
+            <tr>
+              <td><strong>Cách tính toán 1.200 dòng</strong></td>
+              <td>Mô hình phải nhẩm bằng dự đoán xác suất trên văn bản nên <strong>rất dễ cộng sai tổng hoặc lệch mức trung bình</strong>.</td>
+              <td>Mô hình viết kịch bản Python để Harness chạy thật trong Sandbox, tính tổng và lọc ngoại lệ <strong>chính xác tuyệt đối 100%</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Khi gặp dữ liệu bẩn (Ví dụ ghi lẫn "12,5tr" và "12500000")</strong></td>
+              <td>Mô hình dễ lướt qua hoặc ước lượng sai mà người dùng không hề hay biết dòng nào bị lỗi.</td>
+              <td>Kịch bản Python báo lỗi định dạng, Harness trả lỗi về ngữ cảnh để mô hình tự sửa mã chuẩn hóa đơn vị tiền tệ rồi chạy lại.</td>
+            </tr>
+            <tr>
+              <td><strong>Công sức người dùng</strong></td>
+              <td>Bạn phải tự gom tệp, chia nhỏ nội dung và kiểm tra lại từng phép cộng bằng Excel.</td>
+              <td>Bạn giao mục tiêu một lần, duyệt quyền đọc thư mục nếu cần, rồi rà soát bảng tổng hợp có dẫn chiếu rõ từng dòng.</td>
+            </tr>
+            <tr>
+              <td><strong>Chi phí Token</strong></td>
+              <td>Ít lượt gọi hơn (chỉ 1 đến 2 lượt), nhưng độ tin cậy số liệu thấp đối với bảng dữ liệu lớn.</td>
+              <td>Tốn nhiều Input Tokens hơn do lặp nhiều bước (được Prompt Caching giảm giá mạnh), đổi lại độ chính xác vượt trội.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-title">Tư duy đánh giá công cụ AI sau bài học này</div>
+        Khi nghe ai đó khen một ứng dụng AI làm báo cáo, tìm tài liệu hay viết phần mềm vượt trội hơn hẳn ứng dụng khác, đừng vội kết luận ngay rằng AI Model bên trong thông minh hơn. Trong rất nhiều trường hợp, cả hai ứng dụng đang dùng chung đúng một mô hình; sự chênh lệch nằm ở lớp <strong>Harness</strong> phía sau — xem bộ công cụ có đủ sắc bén không, có chạy mã kiểm chứng thật trong Sandbox không, có nén ngữ cảnh khéo léo và biết tự phục hồi lỗi mượt mà hay không.
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Khép lại Phần II &amp; Cầu nối sang Bài 06</div>
+      <h2>Từ kiến trúc Harness đến sản phẩm thực tế đầu tiên: Dựng Website bằng AI</h2>
+      <p>
+        Đến đây, bạn đã hoàn thành trọn vẹn Phần II và nắm rõ cách cả ba lớp <strong>Model</strong>, <strong>Skill</strong> và <strong>Harness</strong> vận hành bên trong một hệ thống trí tuệ nhân tạo hiện đại. Bắt đầu từ Bài 06, chúng ta bước sang Phần III để quan sát cách bộ ba này tạo ra những sản phẩm thực tế dùng được ngay trong công việc — mở màn bằng lĩnh vực mà AI kết hợp Harness làm xuất sắc bậc nhất hiện nay: xây dựng <strong>Website tương tác</strong> từ ba lớp văn bản HTML, CSS và JavaScript.
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Hãy tự diễn đạt lại bằng lời của mình trước khi bấm mở từng mục để kiểm tra độ chắc chắn của bạn.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích bản chất gốc rễ của Tool Call (Function Calling)</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> AI Model không bao giờ tự bấm nút hay chạm trực tiếp vào ổ cứng. Mô hình vẫn chỉ xuất ra một đoạn <strong>văn bản JSON có cấu trúc</strong> để đề nghị gọi công cụ nằm trong danh sách <em>Tool Definitions</em>. Chính <strong>Harness</strong> chặn đoạn JSON đó lại, thực thi hành động ngoài đời thực, thu khối <code>tool_result</code> rồi nạp ngược vào Context Window để gọi mô hình tiếp.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Mô hình chỉ biết <em>viết phiếu đề nghị bằng JSON</em>, còn Harness mới là <em>đôi tay đi làm việc thật</em> rồi nộp kết quả lại cho mô hình đọc.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích cách Vòng lặp Agent (Agent Loop) vận hành nhiều bước</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Từ một câu yêu cầu duy nhất của người dùng, Harness có thể điều phối nhiều vòng lặp liên tiếp: gửi ngữ cảnh cho mô hình, nhận phiếu JSON gọi công cụ, thực thi công cụ ngoài thế giới thật, ghép <code>tool_result</code> vào cuối ngữ cảnh rồi gọi lại mô hình. Vòng lặp chỉ dừng khi mô hình xuất câu trả lời cuối không còn gọi công cụ (<code>end_turn</code>), chạm giới hạn an toàn <code>max_steps</code>, hoặc tạm dừng chờ người dùng phê duyệt theo cơ chế Human-in-the-loop.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Vòng tròn S-G-T-N):</strong> <strong>S</strong>uy luận ở mô hình, <strong>G</strong>ọi công cụ bằng JSON, <strong>T</strong>hực thi thật ở Harness, rồi <strong>N</strong>ạp kết quả vào ngữ cảnh để quay lại bước đầu.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích Kinh tế học Token (Bậc thang Input, Prompt Caching và Compaction)</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Bởi vì AI Model có tính <em>Stateless</em> (không tự lưu trí nhớ giữa các lần gọi), ở mỗi lượt lặp mới Harness đều phải gửi lại toàn bộ lịch sử cũ cộng thêm kết quả công cụ mới, tạo thành <strong>biểu đồ bậc thang Input Tokens</strong> tăng cộng dồn rất nhanh. Harness giải quyết bằng hai kỹ thuật song song: <strong>Prompt Caching</strong> tái sử dụng bộ nhớ đệm phần đầu giống nhau để giảm 75 đến 90 phần trăm chi phí, còn <strong>Context Compaction</strong> nén và tóm tắt lịch sử cũ khi khung ngữ cảnh gần đầy.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Input tăng theo kiểu <em>bậc thang cộng dồn</em> vì lượt sau luôn cõng trọn lượt trước. Muốn cứu tiền thì nhờ <strong>Prompt Caching</strong>, còn muốn cứu dung lượng ngữ cảnh thì nhờ <strong>Context Compaction</strong>.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích 4 trụ cột mà Harness dùng để quyết định năng lực và độ an toàn của Agent</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Harness định hình biên độ năng lực của Agent qua bốn trụ cột gồm: bộ công cụ được cấp (hệ thống tệp, Terminal chạy mã, trình duyệt web và chuẩn mở MCP); hộp cát Sandbox cách ly kết hợp cơ chế Human-in-the-loop xin duyệt hành động nhạy cảm; cơ chế tự phục hồi lỗi (<em>Error Recovery</em>) bằng cách gửi thông báo lỗi ngược vào ngữ cảnh để mô hình tự sửa; và bộ nhớ bền vững (<em>Memory</em>) cùng trợ lý phụ (<em>Subagent</em>) để giữ ngữ cảnh chính luôn sạch gọn.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 chữ T-S-E-M):</strong> <strong>T</strong>ools tạo tay chân hành động, <strong>S</strong>andbox và phân quyền làm phanh an toàn, <strong>E</strong>rror recovery giúp tự sửa sai, còn <strong>M</strong>emory và Subagent giúp nhớ lâu và chia việc gọn.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích vì sao cùng 1 Model đặt ở 2 Harness khác nhau lại tạo ra kết quả rất khác nhau</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Đặt cùng một AI Model vào ô trò chuyện web trần thì nó phải đoán hoặc tính nhẩm bằng xác suất trên dữ liệu bạn dán thủ công; đặt vào Agent Harness có hệ thống tệp và Sandbox Python thì nó đọc đủ 100 phần trăm tệp gốc, tính toán bằng mã thật chính xác tuyệt đối và tự sửa lỗi định dạng dữ liệu khi cần. Chất lượng trải nghiệm thực tế luôn là tích tổng hòa của <strong>Model, Skill và Harness</strong>.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Cùng một vị bác sĩ giỏi (Model), nhưng để tay không trong căn phòng trống (ô chat trần) sẽ khác hoàn toàn khi đặt vào phòng phẫu thuật đầy đủ thiết bị xét nghiệm (Agent Harness).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (16 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/16 • Đã trả lời: 0/16</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = [
+      {
+        question: "Khi một AI Agent đọc tệp <code>doanh_thu.csv</code> trên máy tính của bạn, điều gì THỰC SỰ diễn ra ở phía AI Model?",
+        correct: 1,
+        options: [
+          {
+            text: "AI Model tự kết nối trực tiếp vào ổ cứng máy tính và mở phần mềm Excel lên để xem.",
+            explanation: "AI Model bị cô lập hoàn toàn, không có quyền hay khả năng truy cập trực tiếp ổ cứng hay mở ứng dụng trên máy bạn."
+          },
+          {
+            text: "AI Model chỉ xuất ra một đoạn văn bản JSON có cấu trúc đề nghị gọi công cụ đọc tệp; chính Harness mới thực sự mở tệp đó.",
+            explanation: "Bản chất gốc rễ của Tool Call là Model vẫn chỉ sinh văn bản (phiếu đề nghị JSON), còn Harness dừng luồng chữ để thực thi hành động thật và trả kết quả về."
+          },
+          {
+            text: "AI Model tự tải toàn bộ ổ đĩa của bạn lên kho dữ liệu huấn luyện rồi đọc từ trí nhớ dài hạn.",
+            explanation: "Tool Call không huấn luyện lại Model và không tải toàn bộ ổ đĩa lên; Harness chỉ đọc đúng tệp được yêu cầu và đưa vào Context Window."
+          },
+          {
+            text: "AI Model biến đổi thành một chương trình hệ điều hành tạm thời để điều khiển chuột và bàn phím.",
+            explanation: "AI Model là tập trọng số tính xác suất token, không bao giờ tự biến đổi thành chương trình hệ điều hành."
+          }
+        ]
+      },
+      {
+        question: "Làm thế nào để AI Model biết hiện tại nó có những công cụ nào được phép gọi (ví dụ <code>read_file</code>, <code>web_search</code>) và cần truyền tham số gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Harness đính kèm bản mô tả danh sách công cụ (Tool Definitions: tên, công dụng, tham số) vào phần đầu của Context Window trước khi gửi cho Model.",
+            explanation: "Nhờ đọc Tool Definitions nằm ngay trong Context Window, Model biết chính xác tên công cụ và định dạng tham số JSON cần xuất ra."
+          },
+          {
+            text: "Model tự quét toàn bộ phần mềm đang cài trên máy tính của bạn ở mỗi lần mở ứng dụng.",
+            explanation: "Model không có khả năng tự quét máy tính; nó chỉ nhìn thấy những gì Harness đưa vào Context Window."
+          },
+          {
+            text: "Người dùng bắt buộc phải gõ mã nguồn của từng công cụ vào cuối mỗi câu chat.",
+            explanation: "Người dùng chỉ cần gõ yêu cầu bằng ngôn ngữ tự nhiên; việc khai báo Tool Definitions do Harness tự động chuẩn bị phía sau."
+          },
+          {
+            text: "Mọi công cụ của mọi ứng dụng trên thế giới đều đã được đóng cứng cố định lúc huấn luyện Model.",
+            explanation: "Model chỉ học cách sử dụng định dạng gọi công cụ tổng quát; còn bộ công cụ cụ thể ở mỗi phiên làm việc hoàn toàn do Harness cung cấp động."
+          }
+        ]
+      },
+      {
+        question: "Sau khi Harness thực thi công cụ thật và thu được kết quả (<code>tool_result</code>), Harness làm gì tiếp theo?",
+        correct: 2,
+        options: [
+          {
+            text: "In nguyên văn đoạn dữ liệu thô đó ra màn hình rồi kết thúc luôn cuộc trò chuyện.",
+            explanation: "Nếu kết thúc ngay thì Model chưa hề đọc kết quả để tổng hợp hay trả lời câu hỏi gốc của người dùng."
+          },
+          {
+            text: "Xóa sạch câu hỏi ban đầu của người dùng để tiết kiệm bộ nhớ rồi chỉ gửi riêng <code>tool_result</code> cho Model.",
+            explanation: "Nếu xóa câu hỏi ban đầu, Model sẽ không biết phải làm gì với đoạn dữ liệu vừa nhận được."
+          },
+          {
+            text: "Ghép <code>tool_result</code> vào cuối Context Window hiện tại rồi gửi toàn bộ lịch sử đó để gọi Model thêm một lượt nữa.",
+            explanation: "Đây là mắt xích cốt lõi của Agent Loop: nạp kết quả thế giới thật ngược lại vào ngữ cảnh để Model tiếp tục suy luận."
+          },
+          {
+            text: "Dùng <code>tool_result</code> để huấn luyện lại trọng số (weights) của Model ngay lập tức.",
+            explanation: "Không có quá trình huấn luyện lại trọng số nào xảy ra lúc sử dụng; dữ liệu chỉ được đưa vào Context Window tạm thời của phiên."
+          }
+        ]
+      },
+      {
+        question: "Trong phép ẩn dụ 'Chuyên gia trong phòng kín', vai trò của AI Model và Harness tương ứng với ai?",
+        correct: 3,
+        options: [
+          {
+            text: "Model là tủ hồ sơ lưu tài liệu, còn Harness là câu hỏi của khách hàng.",
+            explanation: "Model không phải tủ hồ sơ tĩnh, còn Harness là bộ điều phối thực thi công cụ chứ không phải câu hỏi."
+          },
+          {
+            text: "Model là người trợ lý chạy đi lấy tài liệu bên ngoài, còn Harness ngồi yên trong phòng kín.",
+            explanation: "Bị đảo ngược vai trò: Model mới là bên nằm trong phòng kín chỉ giao tiếp qua văn bản, còn Harness ở bên ngoài làm việc thật."
+          },
+          {
+            text: "Cả Model và Harness đều là hai tủ hồ sơ tách biệt không giao tiếp với nhau.",
+            explanation: "Model và Harness giao tiếp liên tục qua lại trong từng vòng lặp bằng các thông điệp có cấu trúc."
+          },
+          {
+            text: "Model là chuyên gia suy luận trong phòng kín chỉ viết giấy đề nghị, còn Harness là trợ lý ngoài đời thực đi mở tủ hồ sơ và dùng máy tính rồi đẩy kết quả qua khe cửa.",
+            explanation: "Phép ẩn dụ này phản ánh chính xác ranh giới giữa suy luận sinh chữ (Model) và tương tác thế giới thật (Harness)."
+          }
+        ]
+      },
+      {
+        question: "Điều kiện nào dưới đây khiến Vòng lặp Agent (Agent Loop) kết thúc một cách tự nhiên và trả kết quả cuối cùng cho người dùng?",
+        correct: 1,
+        options: [
+          {
+            text: "Ngay sau khi Model phát ra lệnh gọi công cụ đầu tiên.",
+            explanation: "Phát lệnh gọi công cụ đầu tiên mới chỉ là điểm khởi đầu của vòng lặp, chưa có dữ liệu để trả lời người dùng."
+          },
+          {
+            text: "Khi ở một lượt gọi, Model xuất ra câu trả lời văn bản hoàn chỉnh mà không kèm thêm yêu cầu gọi công cụ nào nữa (<code>end_turn</code>).",
+            explanation: "Khi không còn yêu cầu <code>tool_call</code>, Harness hiểu Model đã đủ thông tin để trả lời người dùng và thoát vòng lặp."
+          },
+          {
+            text: "Khi máy tính của người dùng bị ngắt kết nối internet.",
+            explanation: "Ngắt kết nối gây lỗi phiên làm việc chứ không phải điều kiện kết thúc tự nhiên của Agent Loop."
+          },
+          {
+            text: "Khi số lượng Output Tokens bằng đúng số lượng Input Tokens.",
+            explanation: "Không có quy tắc nào bắt Output phải bằng Input; trong thực tế Input của Agent Loop thường lớn hơn Output rất nhiều lần."
+          }
+        ]
+      },
+      {
+        question: "Vì sao mọi Agent Harness chuyên nghiệp đều đặt một giới hạn số bước tối đa (<code>max_steps</code>) cho vòng lặp Agent?",
+        correct: 2,
+        options: [
+          {
+            text: "Vì AI Model chỉ biết đếm tối đa đến 5 bước.",
+            explanation: "Model không bị giới hạn chỉ đếm đến 5; giới hạn bước là quy định an toàn do kỹ sư thiết kế Harness đặt ra."
+          },
+          {
+            text: "Để ép Model luôn trả lời thật ngắn dưới 2 câu.",
+            explanation: "<code>max_steps</code> kiểm soát số lượt lặp gọi công cụ, không ép độ dài câu trả lời dưới 2 câu."
+          },
+          {
+            text: "Để ngăn vòng lặp chạy vô tận nếu Agent bị kẹt thử đi thử lại một lỗi, tránh đốt cạn ngân sách token và thời gian.",
+            explanation: "Nếu gặp lỗi không tự giải quyết được, không có <code>max_steps</code> Agent có thể lặp hàng trăm lần gây tốn kém chi phí khổng lồ."
+          },
+          {
+            text: "Vì mỗi công cụ trên máy tính chỉ được phép mở 1 lần duy nhất mỗi ngày.",
+            explanation: "Công cụ đọc tệp hay chạy mã có thể gọi nhiều lần bình thường; <code>max_steps</code> chỉ để chặn vòng lặp mất kiểm soát."
+          }
+        ]
+      },
+      {
+        question: "Nguyên nhân gốc rễ khiến tổng Input Tokens tăng theo hình 'bậc thang cộng dồn' qua các lượt trong Agent Loop là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Vì AI Model có tính Stateless (không tự giữ trí nhớ giữa các lần gọi), nên ở mỗi lượt mới Harness phải gửi lại toàn bộ lịch sử trước đó cộng thêm kết quả công cụ vừa thu được.",
+            explanation: "Do phải gửi lại toàn bộ tiền tố cũ cộng dữ liệu công cụ mới ở từng lượt, tổng lượng Input gửi qua nhiều lượt cộng dồn tăng rất nhanh."
+          },
+          {
+            text: "Vì mỗi lần gọi công cụ, hệ thống tự động nhân đôi cỡ chữ của văn bản đầu vào.",
+            explanation: "Cỡ chữ giao diện hoàn toàn không ảnh hưởng đến số lượng tokens."
+          },
+          {
+            text: "Vì các nhà cung cấp AI cố tình tính sai gấp 10 lần khi thấy có chữ JSON.",
+            explanation: "Số lượng token được đếm minh bạch theo đúng số token thực tế gửi vào ở mỗi lượt gọi API."
+          },
+          {
+            text: "Vì người dùng gõ câu hỏi mới dài hơn sau mỗi lượt công cụ chạy.",
+            explanation: "Người dùng chỉ gõ đúng 1 câu ở Lượt 1; sự phình to đến từ các <code>tool_result</code> và việc lặp lại toàn bộ lịch sử."
+          }
+        ]
+      },
+      {
+        question: "Giả sử Lượt 1 gửi 2.000 input tokens (output 100), sau đó công cụ 1 trả về 3.000 tokens. Ở Lượt 2 (chưa nén ngữ cảnh), lượng Input Tokens Harness phải gửi lên Model xấp xỉ bao nhiêu?",
+        correct: 3,
+        options: [
+          {
+            text: "Chỉ 3.000 tokens (chỉ gửi riêng kết quả công cụ 1).",
+            explanation: "Nếu chỉ gửi kết quả công cụ 1 mà bỏ Lượt 1, Model sẽ quên mất System Prompt, Tool Definitions và câu hỏi của người dùng."
+          },
+          {
+            text: "2.000 tokens (giữ nguyên như Lượt 1).",
+            explanation: "Không thể giữ nguyên 2.000 vì phải cộng thêm output của Lượt 1 và 3.000 tokens kết quả công cụ 1."
+          },
+          {
+            text: "100 tokens (chỉ gửi phần Model vừa xuất ra).",
+            explanation: "Chỉ gửi 100 tokens output thì thiếu cả ngữ cảnh ban đầu lẫn kết quả công cụ."
+          },
+          {
+            text: "Khoảng 5.100 tokens (gồm 2.000 input Lượt 1 cộng 100 output Lượt 1 cộng 3.000 kết quả công cụ 1).",
+            explanation: "Chính xác! Mỗi lượt mới mang theo trọn vẹn những gì đã diễn ra ở các lượt trước cộng thêm kết quả công cụ vừa thu được."
+          }
+        ]
+      },
+      {
+        question: "Trong một phiên Agent chạy 4 lượt (như bảng ví dụ trong bài), tỷ lệ giữa tổng Input Tokens và tổng Output Tokens thường có đặc điểm gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Tổng Output Tokens luôn lớn hơn tổng Input Tokens hàng chục lần.",
+            explanation: "Ngược lại: mỗi lượt trung gian Model chỉ xuất một đoạn JSON gọi công cụ rất ngắn (khoảng 80 đến 150 tokens), trong khi Input gửi lại toàn bộ lịch sử và tài liệu."
+          },
+          {
+            text: "Tổng Input Tokens lớn hơn tổng Output Tokens rất nhiều lần (thường gấp 10 đến trên 40 lần).",
+            explanation: "Vì các bước trung gian xuất JSON ngắn nhưng nạp lại toàn bộ lịch sử cùng nội dung tệp và trang web dài, Input chiếm áp đảo trong tổng số token của Agent."
+          },
+          {
+            text: "Input Tokens chỉ tính ở Lượt 1, từ Lượt 2 trở đi chỉ tính Output Tokens.",
+            explanation: "Mọi lượt gọi Model đều tính cả Input Tokens lẫn Output Tokens (phần tiền tố lặp lại có thể được tính theo đơn giá rẻ hơn nếu khớp Prompt Caching)."
+          },
+          {
+            text: "Cả Input lẫn Output đều luôn bằng 0 cho tới khi hiển thị câu trả lời cuối.",
+            explanation: "Mỗi lần Harness gọi Model trong vòng lặp đều tiêu tốn tài nguyên tính toán và được ghi nhận token ngay lập tức."
+          }
+        ]
+      },
+      {
+        question: "Kỹ thuật Prompt Caching giúp giảm chi phí mạnh trong Agent Loop bằng cơ chế nào?",
+        correct: 2,
+        options: [
+          {
+            text: "Tự động xóa bớt 80% chữ trong tài liệu của người dùng trước khi gửi cho Model.",
+            explanation: "Prompt Caching không xóa chữ nào của bạn; Model vẫn nhận đủ 100% nội dung ngữ cảnh."
+          },
+          {
+            text: "Tự động chuyển sang một AI Model miễn phí ở Lượt 2 trở đi.",
+            explanation: "Prompt Caching hoạt động trên chính cùng một Model, không đổi sang Model khác."
+          },
+          {
+            text: "Lưu đệm trạng thái tính toán của phần tiền tố giống hệt nhau giữa các lượt (System Prompt, Tool Definitions, lịch sử cũ) để tái sử dụng với chi phí thấp hơn 75 đến 90 phần trăm.",
+            explanation: "Vì phần đầu Context Window lặp lại y nguyên qua các bước Agent Loop, tái sử dụng bộ nhớ đệm KV Cache tiết kiệm phần lớn chi phí và tăng tốc phản hồi."
+          },
+          {
+            text: "Tắt hết các công cụ để Agent chỉ trả lời trong 1 lượt duy nhất.",
+            explanation: "Prompt Caching giữ nguyên sức mạnh lặp nhiều bước của Agent chứ không tắt công cụ."
+          }
+        ]
+      },
+      {
+        question: "Vì sao ngoài Prompt Caching, một Harness chạy tác vụ dài vẫn cần thêm kỹ thuật Context Compaction (nén và tóm tắt ngữ cảnh)?",
+        correct: 0,
+        options: [
+          {
+            text: "Vì Prompt Caching chỉ giảm chi phí chứ không làm nhỏ dung lượng Context Window; khi lặp quá nhiều bước, cần nén bớt kết quả công cụ cũ để tránh đầy giới hạn ngữ cảnh và tránh nhiễu (Context Rot).",
+            explanation: "Nén ngữ cảnh giúp giữ lại dữ kiện cốt lõi, hạ độ cao của bậc thang token và giúp Model tập trung tốt hơn ở các bước dài hơi."
+          },
+          {
+            text: "Vì Prompt Caching làm chữ tiếng Việt bị mất dấu nên cần tóm tắt lại.",
+            explanation: "Prompt Caching giữ nguyên chính xác từng token, hoàn toàn không làm lỗi dấu tiếng Việt."
+          },
+          {
+            text: "Vì Context Compaction giúp AI tự đoán mật khẩu của các tệp bị khóa.",
+            explanation: "Context Compaction chỉ tóm gọn lịch sử hội thoại trong Context Window, không liên quan đến mở khóa mật khẩu."
+          },
+          {
+            text: "Vì hai kỹ thuật này là một, chỉ khác tên gọi ở các hãng khác nhau.",
+            explanation: "Đây là hai cơ chế khác nhau rõ rệt: Caching tái sử dụng phép tính nguyên bản của phần tiền tố; Compaction nén và tóm tắt nội dung cũ thành ít token hơn."
+          }
+        ]
+      },
+      {
+        question: "Cơ chế Human-in-the-loop (xin người dùng phê duyệt) trong Harness nên được áp dụng nghiêm ngặt nhất cho nhóm hành động nào dưới đây?",
+        correct: 3,
+        options: [
+          {
+            text: "Đếm số dòng trong một tệp CSV có sẵn.",
+            explanation: "Đây là hành động chỉ đọc (read-only), không làm thay đổi dữ liệu hay gây hậu quả bên ngoài."
+          },
+          {
+            text: "Tìm kiếm một khái niệm công khai trên tài liệu hướng dẫn.",
+            explanation: "Tra cứu thông tin công khai là hành động an toàn, không làm biến đổi trạng thái hệ thống."
+          },
+          {
+            text: "Liệt kê tên các tệp trong thư mục báo cáo được chỉ định.",
+            explanation: "Liệt kê tệp chỉ đọc thông tin danh mục, không xóa hay sửa nội dung nào."
+          },
+          {
+            text: "Xóa vĩnh viễn thư mục dữ liệu, gửi email ra ngoài cho khách hàng, hoặc thực hiện giao dịch thanh toán.",
+            explanation: "Các hành động có tác động thực tế, khó hoặc không thể hoàn tác bắt buộc phải có bước dừng xin người dùng xác nhận trước khi Harness thực thi."
+          }
+        ]
+      },
+      {
+        question: "Vai trò của Sandbox (hộp cát cách ly) trong một Agent Harness có công cụ chạy mã (Terminal hoặc Python) là gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Tăng độ sáng tạo (Temperature) của Model khi viết báo cáo.",
+            explanation: "Temperature là tham số lấy mẫu của Model, không liên quan đến Sandbox."
+          },
+          {
+            text: "Tạo môi trường thực thi cách ly an toàn để mã nguồn do AI viết chạy trong phạm vi kiểm soát, không thể vô tình phá hỏng hệ thống hay truy cập dữ liệu ngoài vùng cho phép.",
+            explanation: "Sandbox là lớp cách ly bảo vệ máy chủ và dữ liệu người dùng khi Agent thực thi lệnh hay mã tự sinh."
+          },
+          {
+            text: "Lưu trữ vĩnh viễn mọi đoạn chat của tất cả người dùng chung một chỗ.",
+            explanation: "Ngược lại, Sandbox cô lập từng môi trường thực thi riêng biệt và thường dọn sạch sau khi hoàn thành."
+          },
+          {
+            text: "Dịch mã Python sang văn bản tiếng Việt để người dùng dễ đọc hơn.",
+            explanation: "Sandbox là môi trường chạy mã an toàn, không phải công cụ dịch thuật."
+          }
+        ]
+      },
+      {
+        question: "Trong Agent Loop, điều gì xảy ra với cơ chế Tự phục hồi lỗi (Error Recovery) khi Model gọi <code>read_file('bao_cao_t9.csv')</code> nhưng tên tệp thật là <code>baocao_T9.csv</code>?",
+        correct: 2,
+        options: [
+          {
+            text: "Harness tự động bịa ra một bảng số liệu giả để Model có cái trả lời cho xong.",
+            explanation: "Bịa dữ liệu sẽ gây sai lệch nghiêm trọng; Harness luôn trả đúng trạng thái thật từ hệ thống."
+          },
+          {
+            text: "Ứng dụng lập tức sập nguồn và xóa sạch toàn bộ cuộc trò chuyện hiện tại.",
+            explanation: "Harness tốt bắt lỗi có kiểm soát để vòng lặp tiếp tục tự sửa, không làm sập phiên làm việc."
+          },
+          {
+            text: "Harness bắt thông báo lỗi 'không tìm thấy tệp' rồi gửi ngược vào Context Window; ở lượt tiếp theo Model đọc lỗi, tự liệt kê thư mục để tìm đúng tên tệp và đọc lại.",
+            explanation: "Nhờ truyền lỗi ngược thành <code>tool_result</code>, Model có thông tin phản hồi để tự điều chỉnh kế hoạch ở bước kế tiếp."
+          },
+          {
+            text: "AI Model tự động đổi tên mọi tệp trên ổ cứng của bạn cho khớp với tên nó vừa đoán.",
+            explanation: "Model không có quyền tự ý đổi tên tệp người dùng khi chỉ gọi công cụ đọc tệp."
+          }
+        ]
+      },
+      {
+        question: "Lợi ích lớn nhất của việc Harness dùng Subagent (trợ lý phụ có Context Window riêng) cho tác vụ đọc 15 tài liệu dài tìm vài con số cốt lõi là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Giữ Context Window của Agent chính sạch gọn (chỉ nhận bản tóm tắt ngắn từ Subagent), tránh phình bậc thang token và giảm nhiễu ngữ cảnh.",
+            explanation: "Thay vì nhồi hàng trăm nghìn token văn bản thô từ 15 tệp vào lịch sử chính, Subagent xử lý cô lập rồi chỉ trả về tinh hoa cần thiết."
+          },
+          {
+            text: "Để không cần dùng tới bất kỳ AI Model nào nữa.",
+            explanation: "Subagent bản chất vẫn gọi AI Model trong một phiên ngữ cảnh riêng biệt."
+          },
+          {
+            text: "Để bỏ qua mọi kiểm duyệt phân quyền và tự do xóa tệp.",
+            explanation: "Subagent vẫn chịu sự quản lý phân quyền và Sandbox của Harness như Agent chính."
+          },
+          {
+            text: "Để biến mọi tài liệu PDF thành tập tin âm thanh.",
+            explanation: "Subagent dùng để phân tách ngữ cảnh và khối lượng công việc, không phải bộ chuyển đổi âm thanh."
+          }
+        ]
+      },
+      {
+        question: "Đặt CÙNG MỘT AI Model vào 2 cấu hình để xử lý bài toán 'Tổng hợp 1.200 dòng chi phí trong 5 tệp CSV và tìm khoản vượt 3 lần trung bình': (A) Ô trò chuyện web trần so với (B) Agent Harness có Hệ thống tệp và Python Sandbox. Nhận định nào ĐÚNG NHẤT?",
+        correct: 1,
+        options: [
+          {
+            text: "Kết quả hai bên chắc chắn chính xác ngang nhau vì dùng chung một AI Model.",
+            explanation: "Dù cùng Model, bên A không có công cụ đọc thư mục và chạy mã tính toán nên rất dễ tính sai trên 1.200 dòng số liệu."
+          },
+          {
+            text: "Cấu hình B vượt trội về độ chính xác và tự động hóa vì Harness cho phép đọc đủ 5 tệp gốc và chạy mã Python tính toán chính xác thay vì để Model nhẩm bằng xác suất.",
+            explanation: "Đây là minh chứng rõ nhất cho việc Harness quyết định biên độ năng lực thực tế của cùng một AI Model."
+          },
+          {
+            text: "Cấu hình A luôn tốt hơn vì Model tự tính nhẩm bằng xác suất chính xác hơn mã Python.",
+            explanation: "Ngược lại hoàn toàn: với phép tính trên hàng nghìn con số, chạy mã thực thi chính xác 100%, còn nhẩm bằng xác suất rất dễ sai."
+          },
+          {
+            text: "Cấu hình B không thể hoạt động vì AI Model không được phép kết hợp với ngôn ngữ Python.",
+            explanation: "Viết và chạy mã Python trong Sandbox là một trong những công cụ mạnh mẽ và phổ biến nhất của các Agent Harness hiện đại."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

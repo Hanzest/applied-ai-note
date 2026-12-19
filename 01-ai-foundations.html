@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 01: Kiến thức nền — AI Model và Cơ chế từ Input đến Output</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="01">
+  <main class="page-container">
+    <section class="lesson-hero">
+      <div class="lesson-kicker">Phần I • Bài 01 / 09</div>
+      <h1>Kiến thức nền: AI Model là gì và cơ chế từ Input đến Output</h1>
+      <p class="lesson-subtitle">
+        Hiểu cách một mô hình trí tuệ nhân tạo đọc câu chữ, dự đoán câu trả lời theo xác suất, lý do cùng một yêu cầu lại sinh ra nhiều phiên bản khác nhau và những thói quen cần tránh khi làm việc cùng AI.
+      </p>
+    </section>
+
+    <nav class="quick-jump" aria-label="Điều hướng nhanh trong bài">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#outcomes">Learning Outcomes</a>
+      <a href="#sec-1">1. AI Model là gì?</a>
+      <a href="#sec-2">2. Từ Input đến Output</a>
+      <a href="#sec-3">3. Input giống, Output khác</a>
+      <a href="#sec-4">4. Cùng mục tiêu, kết quả lệch</a>
+      <a href="#sec-5">5. Các lỗi thường gặp</a>
+      <a href="#wrapup">Wrap-up</a>
+      <a href="#exercises">Bài tập (14 câu)</a>
+    </nav>
+
+    <!-- 1. GIỚI THIỆU -->
+    <section class="card intro-card" id="intro">
+      <div class="section-label">Giới thiệu</div>
+      <p>
+        Mỗi ngày hàng trăm triệu người gõ câu hỏi vào các trợ lý trí tuệ nhân tạo như ChatGPT, Claude hay Gemini và nhận về câu trả lời mạch lạc chỉ trong vài giây. Tuy nhiên, phần lớn chúng ta vẫn nhìn chúng như một chiếc hộp đen biết tuốt, hoặc coi chúng giống một phiên bản nâng cấp của công cụ tìm kiếm Google. Khi chưa hiểu cách hệ thống vận hành bên trong, bạn rất dễ cảm thấy khó hiểu vì có lúc nó trả lời cực kỳ sắc sảo, nhưng ngay sau đó lại tự tin bịa ra một con số không hề tồn tại, hoặc chỉ cần sửa vài chữ trong câu hỏi là kết quả thay đổi hẳn. Hiểu rõ bản chất của một <strong>AI Model</strong> (mô hình trí tuệ nhân tạo) và đường đi từ dữ liệu đầu vào (<strong>Input</strong>) đến câu trả lời đầu ra (<strong>Output</strong>) là nền tảng giúp bạn dự đoán được hành vi của AI, đặt yêu cầu đúng cách và tránh mất thời gian vào những lỗi lặp đi lặp lại trong công việc.
+      </p>
+    </section>
+
+    <!-- 2. LEARNING OUTCOMES -->
+    <section class="card outcomes-card" id="outcomes">
+      <div class="section-label">Learning Outcomes</div>
+      <h2>Sau bài học này, bạn có thể:</h2>
+      <ol class="outcomes-list">
+        <li>
+          <span class="outcome-num">1</span>
+          <span>Phân biệt rõ mối quan hệ giữa <strong>Artificial Intelligence (AI)</strong>, <strong>Machine Learning</strong>, <strong>Deep Learning</strong> và giải thích được bản chất <strong>AI Model</strong> là gì.</span>
+        </li>
+        <li>
+          <span class="outcome-num">2</span>
+          <span>Trình bày trọn vẹn đường đi từ <strong>Input</strong> đến <strong>Output</strong> qua các bước cắt mảnh văn bản (<em>Tokenization</em>), khung ngữ cảnh (<em>Context Window</em>) và dự đoán xác suất từng mảnh chữ tiếp theo.</span>
+        </li>
+        <li>
+          <span class="outcome-num">3</span>
+          <span>Giải thích vì sao hai <strong>Input giống hệt nhau</strong> vẫn có thể tạo ra <strong>Output khác nhau</strong> nhờ hiểu cơ chế chọn mẫu theo xác suất cùng hai tham số <em>Temperature</em> và <em>Top-p</em>.</span>
+        </li>
+        <li>
+          <span class="outcome-num">4</span>
+          <span>Phân tích vì sao <strong>cùng một mục tiêu</strong>, hai câu yêu cầu nhìn gần giống nhau nhưng lại cho ra kết quả chênh lệch rất lớn về độ sâu và tính ứng dụng.</span>
+        </li>
+        <li>
+          <span class="outcome-num">5</span>
+          <span>Nhận diện các thói quen sử dụng sai cách (<strong>anti-patterns</strong>) phổ biến nhất và giải thích được lý do gốc rễ khiến chúng làm giảm chất lượng đầu ra.</span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="quick-read" aria-label="Đọc nhanh">
+      <div class="quick-read-title">Đọc nhanh — Mạch chính của bài 01</div>
+      <p>
+        Một AI Model ngôn ngữ không phải là cuốn từ điển tra cứu sự thật, mà là cỗ máy tính toán xác suất đã học quy luật từ hàng tỷ văn bản để dự đoán từng mảnh chữ tiếp theo gọi là <em>token</em>. Vì nó luôn gieo xác suất để chọn từ kế tiếp thay vì đi theo một đường ray cố định, hai câu hỏi giống hệt nhau vẫn có thể rẽ sang hai câu trả lời khác nhau. Chất lượng câu trả lời phụ thuộc trực tiếp vào tất cả thông tin đang nằm trong vùng nhìn thấy của nó (<em>Context Window</em>), nên hiểu cơ chế này sẽ giúp bạn tránh được ngay những sai lầm như tin mù quáng vào số liệu, đặt câu hỏi dẫn dắt hay kéo dài một khung trò chuyện đến mức nhiễu thông tin.
+      </p>
+    </aside>
+
+    <!-- 3. NỘI DUNG CHÍNH -->
+    <section class="card" id="sec-1">
+      <div class="section-label">Phần 1</div>
+      <h2>AI Model là gì? Phân biệt AI, Machine Learning, Deep Learning và Model</h2>
+      <p>
+        Trong báo chí và công việc hằng ngày, bốn cụm từ <strong>Artificial Intelligence</strong> (viết tắt là <strong>AI</strong> — Trí tuệ nhân tạo), <strong>Machine Learning</strong> (Học máy), <strong>Deep Learning</strong> (Học sâu) và <strong>AI Model</strong> (Mô hình AI) thường bị dùng thay thế cho nhau như thể chúng là một. Thực tế, chúng là bốn lớp kiến thức lồng vào nhau từ phạm vi rộng nhất đến sản phẩm cụ thể nhất mà bạn đang tương tác mỗi ngày.
+      </p>
+      <p>
+        Ở vòng ngoài cùng, <strong>Artificial Intelligence (AI)</strong> là tên gọi chung cho toàn bộ lĩnh vực nghiên cứu cách làm cho máy tính thực hiện những việc đòi hỏi trí thông minh của con người. Theo nghĩa rộng này, ngay cả một chương trình đánh cờ thế hệ cũ hay bộ lọc email chạy theo những quy tắc cứng do con người viết sẵn từng dòng cũng đã được xếp vào AI.
+      </p>
+      <p>
+        Tuy nhiên, cách viết luật thủ công sớm bộc lộ giới hạn vì thế giới thực quá phức tạp để con người liệt kê hết mọi trường hợp. Chính vì vậy, nhánh <strong>Machine Learning</strong> (viết tắt là <strong>ML</strong> — Học máy) ra đời để khắc phục điểm yếu đó. Thay vì lập trình viên phải viết sẵn từng luật kiểu <em>"nếu email có chữ trúng thưởng thì cho vào mục rác"</em>, máy tính được cho xem hàng triệu email mẫu đã dán nhãn để tự rút ra quy luật ẩn bên trong dữ liệu.
+      </p>
+      <p>
+        Khi bài toán phức tạp hơn nữa, chẳng hạn như hiểu sắc thái của ngôn ngữ tự nhiên hay nhận diện vật thể trong bức ảnh đời thường, các phương pháp Học máy đơn giản vẫn chưa đủ sức. Từ đó xuất hiện nhánh sâu hơn là <strong>Deep Learning</strong> (viết tắt là <strong>DL</strong> — Học sâu), sử dụng các mạng nơ-ron nhân tạo gồm nhiều tầng nối tiếp nhau (<em>Neural Networks</em>). Nhờ có nhiều tầng xử lý chồng lên nhau, hệ thống có thể tự học từ những chi tiết nhỏ nhất như từng nét chữ hoặc từng từ đơn lẻ cho đến cấu trúc ngữ pháp và ý nghĩa của cả một văn bản dài.
+      </p>
+      <p>
+        Cuối cùng, sau khi quá trình huấn luyện bằng Học sâu kết thúc, thứ ta thu được và đem ra sử dụng chính là một <strong>AI Model</strong>. Với các công cụ trò chuyện phổ biến như ChatGPT, Claude hay Gemini, mô hình đứng đằng sau chúng thuộc dòng <strong>Large Language Model</strong> (viết tắt là <strong>LLM</strong> — Mô hình ngôn ngữ lớn), nghĩa là một AI Model có kích thước rất lớn chuyên xử lý và tạo sinh ngôn ngữ.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 4 lớp lồng nhau: AI, Machine Learning, Deep Learning và AI Model">
+          <!-- Outer: AI -->
+          <rect x="20" y="16" width="840" height="358" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="44" y="46" font-size="15.5" font-weight="800" fill="#1d4ed8">Artificial Intelligence (AI — Trí tuệ nhân tạo)</text>
+          <text x="44" y="68" font-size="12.5" fill="#334155">Lĩnh vực rộng nhất: mọi hệ thống máy tính làm được việc cần trí thông minh (kể cả luật viết tay cố định).</text>
+
+          <!-- Machine Learning -->
+          <rect x="48" y="88" width="784" height="266" rx="18" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
+          <text x="72" y="118" font-size="15" font-weight="800" fill="#4338ca">Machine Learning (ML — Học máy)</text>
+          <text x="72" y="140" font-size="12.5" fill="#334155">Thay vì lập trình từng quy tắc thủ công, máy tính tự rút ra quy luật từ hàng triệu dữ liệu mẫu.</text>
+
+          <!-- Deep Learning -->
+          <rect x="76" y="160" width="728" height="174" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
+          <text x="100" y="188" font-size="14.5" font-weight="800" fill="#6d28d9">Deep Learning (DL — Học sâu)</text>
+          <text x="100" y="210" font-size="12.5" fill="#334155">Nhánh Học máy dùng mạng nơ-ron nhiều tầng (Neural Networks) để học các quy luật</text>
+          <text x="100" y="229" font-size="12.5" fill="#334155">cực kỳ phức tạp như ngôn ngữ tự nhiên, giọng nói và hình ảnh.</text>
+
+          <!-- AI Model / LLM -->
+          <rect x="104" y="246" width="672" height="72" rx="12" fill="#2563eb" />
+          <text x="440" y="274" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">AI Model / Large Language Model (LLM — Ví dụ: GPT, Claude, Gemini)</text>
+          <text x="440" y="298" text-anchor="middle" font-size="12" fill="#dbeafe">Sản phẩm cụ thể sau khi huấn luyện xong: tập hợp hàng tỷ trọng số toán học đã tinh chỉnh.</text>
+        </svg>
+        <div class="visual-caption">Bốn khái niệm lồng vào nhau từ rộng đến hẹp: AI Model chính là sản phẩm cụ thể đã học xong và sẵn sàng nhận yêu cầu của bạn.</div>
+      </div>
+
+      <h3>Hiểu đúng bản chất bên trong của một AI Model</h3>
+      <p>
+        Nếu một phần mềm truyền thống hoạt động dựa trên những câu lệnh rõ ràng do lập trình viên định nghĩa trước (ví dụ: <em>"nếu hóa đơn trên 500 nghìn đồng thì giảm 10 phần trăm"</em>), thì một AI Model lại hoạt động dựa trên <strong>quy luật thống kê</strong> mà nó đã tự học được từ hàng tỷ văn bản mẫu như sách báo, tài liệu hướng dẫn, đoạn hội thoại và mã nguồn.
+      </p>
+      <p>
+        Toàn bộ những gì mô hình học được về ngữ pháp, kiến thức xã hội, tư duy lập luận và phong cách diễn đạt đều được nén lại thành hàng tỷ con số gọi là <strong>trọng số</strong> hoặc <strong>tham số</strong> (tiếng Anh là <em>weights</em> hoặc <em>parameters</em>). Bạn có thể hình dung một AI Model giống như một bảng điều khiển âm thanh khổng lồ có hàng tỷ nút vặn đã được chỉnh sẵn đến độ tinh vi rất cao. Khi bạn đưa một câu chữ vào, tín hiệu sẽ chạy qua hàng tỷ nút vặn đó để tính xem từ tiếp theo xuất hiện có xác suất cao nhất là từ nào.
+      </p>
+
+      <blockquote class="key-idea">
+        <strong>Ý cốt lõi cần nhớ:</strong> AI Model không phải là một kho lưu trữ nguyên văn các tài liệu để tra cứu lại như cơ sở dữ liệu hay công cụ tìm kiếm Google. Bản chất của nó là một cỗ máy tính xác suất, dự đoán cách nối tiếp câu chữ sao cho hợp lý nhất dựa trên ngữ cảnh bạn đưa vào.
+      </blockquote>
+    </section>
+
+    <section class="card" id="sec-2">
+      <div class="section-label">Phần 2</div>
+      <h2>Từ Input cho ra Output như thế nào?</h2>
+      <p>
+        Hiểu AI Model là cỗ máy tính xác suất rồi, câu hỏi tự nhiên tiếp theo là: cụ thể thì câu chữ bạn gõ vào khung trò chuyện (gọi là <strong>Prompt</strong> — lời nhắc hay câu yêu cầu) đã trải qua những công đoạn nào để biến thành câu trả lời hoàn chỉnh? Dù câu trả lời hiện ra gần như tức thì, bên trong hệ thống thực chất diễn ra bốn bước tuần tự rất chặt chẽ.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 880 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 4 bước từ Input đến Output của AI Model">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <rect x="16" y="28" width="182" height="162" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
+          <text x="107" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">BƯỚC 1: ĐẦU VÀO</text>
+          <text x="107" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Prompt và Ngữ cảnh</text>
+          <rect x="30" y="92" width="154" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" />
+          <text x="42" y="116" font-size="11.5" fill="#334155">"Thủ đô của</text>
+          <text x="42" y="136" font-size="11.5" fill="#334155">Việt Nam là..."</text>
+          <text x="42" y="158" font-size="10.5" fill="#64748b">(kèm lịch sử trước đó)</text>
+
+          <line x1="200" y1="109" x2="226" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+
+          <!-- Step 2 -->
+          <rect x="232" y="28" width="182" height="162" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
+          <text x="323" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">BƯỚC 2: CẮT MẢNH</text>
+          <text x="323" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Tokenization</text>
+          <rect x="246" y="96" width="72" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
+          <text x="282" y="114" text-anchor="middle" font-size="11" fill="#4c1d95">Thủ | 412</text>
+          <rect x="326" y="96" width="74" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
+          <text x="363" y="114" text-anchor="middle" font-size="11" fill="#4c1d95">đô | 891</text>
+          <rect x="246" y="134" width="72" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
+          <text x="282" y="152" text-anchor="middle" font-size="11" fill="#4c1d95">Việt | 109</text>
+          <rect x="326" y="134" width="74" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
+          <text x="363" y="152" text-anchor="middle" font-size="11" fill="#4c1d95">Nam | 754</text>
+
+          <line x1="416" y1="109" x2="442" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+
+          <!-- Step 3 -->
+          <rect x="448" y="28" width="212" height="162" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" />
+          <text x="554" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">BƯỚC 3: TÍNH XÁC SUẤT</text>
+          <text x="554" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Dự đoán token kế tiếp</text>
+
+          <text x="462" y="110" font-size="11" fill="#0f172a">Hà Nội</text>
+          <rect x="516" y="99" width="96" height="14" rx="4" fill="#22c55e" />
+          <text x="618" y="110" font-size="10.5" font-weight="700" fill="#15803d">94%</text>
+
+          <text x="462" y="138" font-size="11" fill="#0f172a">thành</text>
+          <rect x="516" y="127" width="24" height="14" rx="4" fill="#f59e0b" />
+          <text x="546" y="138" font-size="10.5" fill="#92400e">4%</text>
+
+          <text x="462" y="166" font-size="11" fill="#0f172a">một</text>
+          <rect x="516" y="155" width="12" height="14" rx="4" fill="#94a3b8" />
+          <text x="534" y="166" font-size="10.5" fill="#64748b">1%</text>
+
+          <line x1="662" y1="109" x2="688" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+
+          <!-- Step 4 -->
+          <rect x="694" y="28" width="170" height="162" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+          <text x="779" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">BƯỚC 4: ĐẦU RA</text>
+          <text x="779" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ghép và Lặp lại</text>
+          <rect x="708" y="92" width="142" height="82" rx="8" fill="#ffffff" stroke="#bbf7d0" />
+          <text x="718" y="118" font-size="12" font-weight="700" fill="#14532d">"Hà Nội."</text>
+          <text x="718" y="140" font-size="10.5" fill="#475569">Ghép vào cuối câu,</text>
+          <text x="718" y="158" font-size="10.5" fill="#475569">đoán tiếp chữ sau!</text>
+
+          <!-- Loopback arrow -->
+          <path d="M 779 190 L 779 242 L 554 242 L 554 196" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr1)" />
+          <text x="666" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Lặp từng token một cho đến khi gặp tín hiệu kết thúc (Stop Token)</text>
+        </svg>
+        <div class="visual-caption">AI không viết sẵn cả bài rồi mới in ra một lần: nó dự đoán từng mảnh chữ một, ghép vào cuối câu rồi lặp lại liên tục.</div>
+      </div>
+
+      <h3>Bước 1: Đưa toàn bộ dữ liệu vào Context Window (Khung ngữ cảnh)</h3>
+      <p>
+        Trước khi trả lời, hệ thống gom tất cả thông tin liên quan lại thành một gói duy nhất. Gói này không chỉ chứa câu bạn vừa gõ, mà còn chứa cả lịch sử các lượt hỏi đáp trước đó trong cùng khung trò chuyện, tài liệu bạn đính kèm và một đoạn hướng dẫn nền do nhà phát triển cài sẵn gọi là <strong>System Prompt</strong> (chỉ dẫn hệ thống quy định vai trò và phong cách chung của AI).
+      </p>
+      <p>
+        Toàn bộ gói thông tin đó phải nằm gọn trong một không gian có giới hạn dung lượng gọi là <strong>Context Window</strong> (khung ngữ cảnh). Bạn có thể tưởng tượng nó giống như mặt bàn làm việc của AI: tài liệu nào đặt trên mặt bàn thì AI mới nhìn thấy để trả lời; còn nếu mặt bàn quá chật khiến giấy tờ cũ bị đẩy rơi xuống đất, AI sẽ hoàn toàn quên chi tiết đó.
+      </p>
+
+      <h3>Bước 2: Cắt văn bản thành các mảnh số (Tokenization)</h3>
+      <p>
+        Máy tính vốn không hiểu trực tiếp mặt chữ cái mà chỉ thực hiện được phép tính trên con số. Vì thế, bộ chuyển đổi gọi là <strong>Tokenizer</strong> sẽ cắt toàn bộ văn bản trong Context Window thành những mảnh nhỏ gọi là <strong>token</strong>, rồi đổi mỗi mảnh thành một mã số định danh. Với tiếng Anh, một từ ngắn thông thường tương đương khoảng một token; còn với tiếng Việt có dấu, một âm tiết có thể tốn từ một đến hai token tùy bộ cắt của từng hãng.
+      </p>
+
+      <h3>Bước 3: Dự đoán xác suất cho token tiếp theo (Next-Token Prediction)</h3>
+      <p>
+        Chuỗi mã số vừa tạo được đưa đi qua hàng tỷ trọng số của AI Model. Kết quả của phép tính khổng lồ này không phải là một câu trả lời trọn vẹn, mà là một bảng xếp hạng xác suất cho hàng chục nghìn token có khả năng đứng kế tiếp. Chẳng hạn, sau cụm <em>"Thủ đô của Việt Nam là..."</em>, mô hình có thể tính ra xác suất cho <em>"Hà Nội"</em> là 94 phần trăm, <em>"thành"</em> là 4 phần trăm và <em>"một"</em> là 1 phần trăm.
+      </p>
+
+      <h3>Bước 4: Chọn một token, ghép vào cuối rồi lặp lại (Generation Loop)</h3>
+      <p>
+        Sau khi chọn được một token từ bảng xác suất, hệ thống ghép ngay token đó vào cuối chuỗi văn bản ban đầu, rồi quay lại Bước 3 để đoán tiếp token đứng sau nó. Vòng lặp này chạy liên tục cho đến khi mô hình tự dự đoán ra một ký hiệu đặc biệt báo hiệu đã nói xong, gọi là <strong>Stop Token</strong>. Chính cơ chế sinh chữ từng nhịp một này (thuật ngữ chuyên ngành gọi là <em>autoregressive generation</em>) giải thích vì sao trên màn hình bạn luôn thấy câu trả lời của AI hiện dần từng cụm từ chứ không nhảy ra cả trang cùng lúc.
+      </p>
+    </section>
+
+    <section class="card" id="sec-3">
+      <div class="section-label">Phần 3</div>
+      <h2>Tại sao Input giống hệt nhau lại cho ra Output khác nhau?</h2>
+      <p>
+        Nếu bạn gõ phép tính <code>2 + 2</code> vào máy tính bỏ túi một trăm lần, máy tính sẽ luôn trả về đúng con số <code>4</code>. Tính chất luôn cho ra một kết quả duy nhất khi đầu vào không đổi như vậy được gọi là <strong>tất định</strong> (<em>deterministic</em>). Ngược lại, nếu bạn mở hai khung trò chuyện mới hoàn toàn rồi gõ cùng một câu <em>"Hãy viết câu mở đầu email cảm ơn khách hàng"</em>, bạn gần như chắc chắn sẽ nhận được hai câu văn khác nhau.
+      </p>
+      <p>
+        Nguyên nhân nằm ở bước chọn từ từ bảng xếp hạng xác suất. Giả sử ở vị trí từ đầu tiên, mô hình tính thấy xác suất của <em>"Cảm ơn"</em> là 42 phần trăm, <em>"Lời đầu tiên"</em> là 28 phần trăm, <em>"Chân thành"</em> là 18 phần trăm và <em>"Xin gửi"</em> là 12 phần trăm. Nếu hệ thống lúc nào cũng cứng nhắc chọn đúng từ đứng đầu bảng, câu văn sinh ra sẽ trở nên máy móc, lặp đi lặp lại và thiếu tự nhiên.
+      </p>
+      <p>
+        Để khắc phục điều đó, AI sử dụng cơ chế <strong>chọn mẫu theo xác suất</strong> (<em>probabilistic sampling</em>), giống như việc gieo một con xúc xắc có trọng số. Từ nào có xác suất cao thì cơ hội được chọn lớn hơn, nhưng những từ đứng thứ hai hay thứ ba vẫn có khả năng được gọi tên. Điều thú vị là ngay khi từ đầu tiên thay đổi (ví dụ lần một chọn <em>"Cảm ơn"</em>, lần hai chọn <em>"Lời đầu tiên"</em>), toàn bộ ngữ cảnh đầu vào cho bước đoán từ thứ hai cũng thay đổi theo, tạo nên một hiệu ứng domino kéo cả đoạn văn rẽ sang một hướng diễn đạt hoàn toàn mới.
+      </p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh phân phối xác suất khi Temperature thấp và khi Temperature cao">
+          <!-- Left: Low Temp -->
+          <rect x="18" y="18" width="400" height="214" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
+          <text x="218" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d">Temperature thấp (Ví dụ: 0.0 đến 0.2)</text>
+          <text x="218" y="68" text-anchor="middle" font-size="12" fill="#475569">Dồn gần như toàn bộ xác suất vào lựa chọn an toàn nhất</text>
+
+          <text x="38" y="106" font-size="12" font-weight="600" fill="#0f172a">Từ A (phổ biến)</text>
+          <rect x="162" y="94" width="198" height="16" rx="4" fill="#16a34a" />
+          <text x="368" y="106" font-size="11.5" font-weight="700" fill="#15803d">89%</text>
+
+          <text x="38" y="136" font-size="12" fill="#475569">Từ B</text>
+          <rect x="162" y="124" width="28" height="16" rx="4" fill="#86efac" />
+          <text x="198" y="136" font-size="11.5" fill="#475569">8%</text>
+
+          <text x="38" y="166" font-size="12" fill="#475569">Từ C</text>
+          <rect x="162" y="154" width="12" height="16" rx="4" fill="#cbd5e1" />
+          <text x="182" y="166" font-size="11.5" fill="#64748b">3%</text>
+
+          <text x="218" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Kết quả ổn định, ít lệch — hợp trích xuất và phân loại</text>
+
+          <!-- Right: High Temp -->
+          <rect x="442" y="18" width="400" height="214" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" />
+          <text x="642" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">Temperature cao (Ví dụ: 0.8 đến 1.2)</text>
+          <text x="642" y="68" text-anchor="middle" font-size="12" fill="#475569">Dàn đều xác suất hơn để tăng tính sáng tạo và đa dạng</text>
+
+          <text x="462" y="106" font-size="12" font-weight="600" fill="#0f172a">Từ A</text>
+          <rect x="586" y="94" width="108" height="16" rx="4" fill="#f59e0b" />
+          <text x="702" y="106" font-size="11.5" font-weight="700" fill="#b45309">40%</text>
+
+          <text x="462" y="136" font-size="12" fill="#0f172a">Từ B</text>
+          <rect x="586" y="124" width="88" height="16" rx="4" fill="#fbbf24" />
+          <text x="682" y="136" font-size="11.5" fill="#92400e">33%</text>
+
+          <text x="462" y="166" font-size="12" fill="#0f172a">Từ C (bất ngờ)</text>
+          <rect x="586" y="154" width="72" height="16" rx="4" fill="#fde68a" stroke="#f59e0b" />
+          <text x="666" y="166" font-size="11.5" fill="#92400e">27%</text>
+
+          <text x="642" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Ý tưởng mới lạ hơn — hợp động não, nhưng dễ lan man</text>
+        </svg>
+        <div class="visual-caption">Temperature đóng vai trò như nút điều chỉnh độ mạo hiểm: càng thấp câu trả lời càng bám sát phương án an toàn, càng cao càng đa dạng.</div>
+      </div>
+
+      <h3>Hai nút điều chỉnh quan trọng: Temperature và Top-p</h3>
+      <p>
+        Để kiểm soát mức độ ngẫu nhiên này tùy theo mục đích công việc, các hệ thống AI cung cấp hai tham số phổ biến. Tham số thứ nhất là <strong>Temperature</strong> (nhiệt độ): khi đặt ở mức thấp gần <code>0</code>, xác suất bị dồn mạnh vào từ đứng đầu bảng nên kết quả rất ổn định, phù hợp với những việc đòi hỏi độ chính xác cao như bóc tách số liệu hóa đơn. Ngược lại, khi nâng Temperature lên cao hơn, khoảng cách xác suất giữa từ đứng đầu và các từ phía sau được kéo gần lại, giúp AI nghĩ ra cách diễn đạt mới mẻ hơn khi viết sáng tạo nhưng cũng dễ lạc đề hơn.
+      </p>
+      <p>
+        Tham số thứ hai là <strong>Top-p</strong> (còn gọi là <em>Nucleus Sampling</em>). Trong kho từ vựng hàng chục nghìn token luôn có rất nhiều từ vô nghĩa với xác suất cực nhỏ (ví dụ 0,001 phần trăm). Nếu vẫn để chúng trong danh sách bốc thăm, đôi khi AI sẽ chọn nhầm một từ rất lạc quẻ. Do đó, Top-p sẽ xếp các từ từ cao xuống thấp và chỉ giữ lại nhóm đầu bảng sao cho tổng xác suất cộng lại vừa chạm ngưỡng <code>p</code> (chẳng hạn <code>0.9</code> tương ứng 90 phần trăm), rồi loại bỏ toàn bộ phần đuôi trước khi gieo xác suất.
+      </p>
+      <div class="note-small">
+        <strong>Ghi chú thêm về hạ tầng:</strong> Ngay cả khi bạn chỉnh <code>Temperature = 0</code> để ép AI luôn chọn từ đứng đầu bảng, kết quả giữa hai lần chạy trên máy chủ lớn đôi khi vẫn có thể lệch đi một chút. Lý do là các máy chủ AI xử lý gộp hàng trăm yêu cầu song song trên chip tính toán, khiến sai số làm tròn cực nhỏ ở phép tính số thập phân có thể làm hai từ vốn suýt soát xác suất đổi vị trí cho nhau.
+      </div>
+    </section>
+
+    <section class="card" id="sec-4">
+      <div class="section-label">Phần 4</div>
+      <h2>Cùng một mục tiêu, vì sao Input nhìn gần giống nhau lại ra Output khác xa?</h2>
+      <p>
+        Trong thực tế làm việc, bạn sẽ thường gặp một tình huống khá bất ngờ: hai đồng nghiệp cùng muốn nhờ AI tóm tắt cùng một biên bản cuộc họp, gõ hai câu yêu cầu trông na ná nhau, nhưng người thứ nhất nhận được bản tóm tắt sắc bén dùng được ngay, còn người thứ hai lại nhận được một đoạn văn chung chung khó áp dụng. Sự chênh lệch lớn này không phải do may rủi của xác suất, mà xuất phát từ năm yếu tố rất cụ thể ẩn sau cách chúng ta đặt vấn đề.
+      </p>
+
+      <h3>1. Mức độ cụ thể và các ràng buộc đầu ra</h3>
+      <p>
+        Khi bạn chỉ nhắn ngắn gọn <em>"Hãy tóm tắt biên bản họp này"</em>, mô hình không biết bạn cần tóm tắt cho sếp đọc nhanh hay để lưu hồ sơ, cần nêu số liệu hay chỉ nêu đầu việc. Vì thiếu tiêu chí, mô hình tự động chọn một kiểu tóm tắt "trung bình" an toàn nhất nên đọc lên khá nhạt nhòa. Ngược lại, nếu bạn ghi rõ <em>"Hãy tóm tắt thành 3 mục: quyết định đã chốt, việc cần làm kèm người phụ trách và hạn chót, cùng những rủi ro còn bỏ ngỏ"</em>, bạn đã khóa chặt hình dạng câu trả lời nên mô hình tập trung toàn bộ xác suất vào đúng thông tin có giá trị.
+      </p>
+
+      <h3>2. Cách đặt khung góc nhìn (Framing) và hiệu ứng chiều lòng</h3>
+      <p>
+        Chỉ cần đổi sắc thái của câu hỏi là bạn đã dẫn mô hình sang một vùng ngôn ngữ hoàn toàn khác. Nếu bạn hỏi <em>"Ý tưởng mở quán cà phê này của tôi rất ổn đúng không?"</em>, câu hỏi đã chứa sẵn kỳ vọng được khen. Trong quá trình huấn luyện để trở thành trợ lý lịch sự và hữu ích, nhiều AI Model vô tình hình thành xu hướng chiều lòng người hỏi gọi là <strong>Sycophancy</strong> (thiên lệch đồng thuận), khiến chúng dễ hùa theo thay vì chỉ ra điểm yếu. Trái lại, nếu bạn đặt khung phản biện như <em>"Hãy đóng vai nhà đầu tư khó tính và chỉ ra 5 điểm yếu lớn nhất của ý tưởng này"</em>, mô hình sẽ lập tức chuyển sang lối tư duy phân tích rủi ro thẳng thắn hơn hẳn.
+      </p>
+
+      <h3>3. Lịch sử hội thoại ẩn trong cùng Context Window</h3>
+      <p>
+        Như đã phân tích ở Phần 2, AI luôn đọc toàn bộ những gì đang nằm trên "mặt bàn" Context Window chứ không chỉ đọc riêng câu cuối cùng. Do đó, cùng một câu hỏi <em>"Đề xuất 3 rủi ro lớn nhất"</em> nhưng nếu gửi trong một phiên trò chuyện mới tinh sẽ cho câu trả lời rất khác so với khi gửi ở cuối một cuộc hội thoại đã bàn suốt 20 lượt về dòng tiền tài chính. Những câu chuyện trước đó vô hình trung định hướng ngầm cách AI hiểu câu hỏi mới.
+      </p>
+
+      <h3>4. Chỉ dẫn hệ thống (System Prompt) và phiên bản Model</h3>
+      <p>
+        Cùng gõ một câu giống hệt nhau nhưng ở hai ứng dụng AI khác nhau (hoặc khi bạn có bật phần hướng dẫn cá nhân hóa <em>Custom Instructions</em>), kết quả vẫn sẽ khác nhau đáng kể. Nguyên nhân là mỗi ứng dụng thường tự động chèn thêm một đoạn <strong>System Prompt</strong> ẩn phía trước yêu cầu của bạn để quy định độ dài, giọng điệu hay cách trình bày, chưa kể bản thân mỗi phiên bản mô hình cũng được huấn luyện với thế mạnh riêng.
+      </p>
+
+      <h3>5. Vị trí đặt thông tin trong tài liệu dài (Position Bias)</h3>
+      <p>
+        Khi bạn dán một tài liệu dài vài chục trang vào khung trò chuyện, AI không phân bổ mức độ tập trung đồng đều cho mọi dòng chữ. Các nghiên cứu về mô hình ngôn ngữ lớn đã ghi nhận hiện tượng gọi là <strong>Lost in the Middle</strong> (thất lạc ở khoảng giữa): mô hình thường nhớ và tuân thủ rất tốt những chỉ dẫn đặt ở đầu hoặc ở cuối văn bản, nhưng lại dễ bỏ sót các chi tiết nhỏ bị chôn lọt thỏm ở đoạn giữa. Vì thế, việc đặt yêu cầu quan trọng nhất ở đầu và nhắc lại ngắn gọn ở cuối thường tạo ra khác biệt rõ rệt về độ chính xác.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Yếu tố tạo khác biệt</th>
+              <th style="width: 38%;">Ví dụ dễ bị chung chung</th>
+              <th>Cách điều chỉnh hiệu quả hơn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ràng buộc cấu trúc</strong></td>
+              <td>"Tóm tắt giúp tôi biên bản cuộc họp này."</td>
+              <td>Chỉ rõ 3 mục cần rút ra, đối tượng sẽ đọc và độ dài mong muốn.</td>
+            </tr>
+            <tr>
+              <td><strong>Khung góc nhìn (Framing)</strong></td>
+              <td>"Kế hoạch tăng giá này có hợp lý không?"</td>
+              <td>Yêu cầu phân tích song song cả mặt lợi lẫn 5 lý do kế hoạch có thể thất bại.</td>
+            </tr>
+            <tr>
+              <td><strong>Ngữ cảnh tích lũy</strong></td>
+              <td>Hỏi việc mới ngay ở cuối một đoạn chat cũ dài 20 lượt.</td>
+              <td>Mở một phiên trò chuyện mới sạch sẽ cho mỗi tác vụ độc lập.</td>
+            </tr>
+            <tr>
+              <td><strong>Vị trí chỉ dẫn</strong></td>
+              <td>Chôn một yêu cầu quan trọng vào giữa 15 trang tài liệu.</td>
+              <td>Đặt hướng dẫn cốt lõi ở đầu yêu cầu và chốt lại tiêu chí ở cuối cùng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sec-5">
+      <div class="section-label">Phần 5</div>
+      <h2>Những thói quen sai lầm (Anti-patterns) và lý do gốc rễ</h2>
+      <p>
+        Trong ngành công nghệ, thuật ngữ <strong>Anti-pattern</strong> dùng để chỉ những thói quen thoạt nhìn có vẻ tiện lợi hoặc rất tự nhiên, nhưng thực tế lại đi ngược với cơ chế vận hành của hệ thống và liên tục gây ra kết quả kém. Khi đã nắm rõ bản chất tính xác suất và Context Window ở các phần trên, bạn sẽ nhìn ra ngay lý do gốc rễ (<strong>Justification</strong>) đằng sau sáu sai lầm phổ biến nhất dưới đây.
+      </p>
+
+      <div class="antipattern-list">
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 1: Coi AI Model như kho sự thật tuyệt đối hoặc công cụ tra cứu Google</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Hỏi số liệu báo cáo tài chính mới nhất, trích dẫn một điều luật cụ thể hay số điện thoại cơ quan rồi tin dùng ngay mà không bật tìm kiếm mạng hay đối chiếu nguồn gốc.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Bởi vì AI Model chỉ tối ưu để sinh ra chuỗi chữ nghe hợp lý nhất theo xác suất chứ không có cơ chế tự kiểm tra sự thật. Khi gặp thông tin chưa chắc chắn hoặc quá mới, nó vẫn nối tiếp bằng những con số, tên tác giả hay số điều luật nghe vô cùng trôi chảy. Hiện tượng tự tin bịa ra thông tin sai sự thật như vậy gọi là <strong>Hallucination</strong> (ảo giác).</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Đính kèm trực tiếp tài liệu gốc vào yêu cầu, bật công cụ tìm kiếm mạng có đường dẫn trích nguồn, và luôn tự kiểm chứng những con số, ngày tháng hoặc điều khoản quan trọng.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 2: Đặt câu hỏi dẫn dắt (Leading Questions)</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> <em>"Kế hoạch này rất khả thi đúng không? Bạn đồng ý là nên triển khai ngay chứ?"</em></p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Câu hỏi đã ngầm định sẵn đáp án sẽ kích hoạt thiên lệch chiều lòng người dùng (<em>Sycophancy</em>), đẩy xác suất nghiêng mạnh về phía những câu chữ tán đồng thay vì phản biện khách quan.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Đặt câu hỏi trung lập hoặc chủ động yêu cầu góc nhìn đa chiều: <em>"Hãy phân tích cả lập luận ủng hộ lẫn các rủi ro chí mạng có thể khiến kế hoạch này thất bại."</em></div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 3: Giao đề bài quá mơ hồ và mong AI tự hiểu ý</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Nhắn một câu vỏn vẹn <em>"Viết cho tôi email xin lỗi khách hàng"</em> mà không hề nói rõ công ty mắc lỗi gì, khách hàng là cá nhân hay đối tác doanh nghiệp, chính sách bồi thường ra sao và giọng văn mong muốn là trang trọng hay thân thiện.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Khi Context Window thiếu dữ kiện thực tế, mô hình buộc phải rút về mẫu câu chung chung nhất mà nó thấy nhiều nhất trên internet, khiến email đọc lên sáo rỗng và không thể gửi đi ngay được.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Luôn cung cấp đủ bốn mảnh ghép cơ bản gồm đối tượng đọc, bối cảnh sự việc, mục tiêu cần đạt và định dạng mong muốn (kèm một ví dụ mẫu nếu có).</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 4: Dồn nhiều công việc khác nhau vào một khung trò chuyện kéo dài</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Mở duy nhất một khung trò chuyện dùng suốt nhiều tuần cho đủ thứ việc từ viết email, sửa công thức bảng tính đến lên lịch du lịch, hoặc cứ chỉnh đi sửa lại một lỗi suốt mười lăm lượt trong cùng một khung dù AI ngày càng rối.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Mọi tin nhắn cũ, bao gồm cả những bản nháp sai và chủ đề không liên quan, đều tiếp tục nằm trong Context Window và kéo lệch sự chú ý của mô hình. Tình trạng ngữ cảnh bị pha loãng và nhiễm rác như vậy gọi là <strong>Context Rot</strong> (hay <em>Context Pollution</em> — ô nhiễm ngữ cảnh), khiến mô hình càng sửa càng dễ lặp lại lỗi cũ.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Mỗi công việc độc lập hãy mở một phiên trò chuyện mới. Khi việc chỉnh sửa kéo dài bắt đầu rối, hãy chắt lọc lại phiên bản tốt nhất cùng yêu cầu rõ ràng rồi mang sang một phiên mới tinh.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 5: Nhồi quá nhiều yêu cầu lớn và mâu thuẫn trong một lượt duy nhất</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> Yêu cầu AI trong một lần trả lời duy nhất phải vừa nghiên cứu thị trường, vừa xây chiến lược giá, vừa viết 10 bài đăng mạng xã hội, nhưng đồng thời vừa bắt <em>"viết cực kỳ ngắn gọn dưới 100 chữ"</em> lại vừa đòi <em>"phân tích thật sâu đủ mọi góc độ"</em>.</p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Khi phải dung hòa đồng thời nhiều mục tiêu xung đột trong một chuỗi sinh token duy nhất, mô hình thường làm hời hợt mỗi phần một ít hoặc âm thầm bỏ qua một nửa ràng buộc.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Chia nhỏ bài toán lớn thành từng bước rõ ràng (gọi là <strong>Task Decomposition</strong>): bước một lập dàn ý và chốt hướng phân tích trước, sau khi bạn duyệt mới sang bước hai triển khai chi tiết từng mục.</div>
+          </div>
+        </div>
+
+        <div class="antipattern-item">
+          <div class="antipattern-head">Anti-pattern 6: Chỉ nói điều KHÔNG muốn mà không mô tả điều MUỐN</div>
+          <div class="antipattern-body">
+            <p><strong>Biểu hiện thường gặp:</strong> <em>"Đừng viết dài dòng, đừng dùng giọng máy móc, đừng sáo rỗng và không được lan man."</em></p>
+            <p><strong>Lý do gốc rễ (Justification):</strong> Các câu cấm đoán để mở vô số cách hiểu khác nhau về thế nào là "không lan man", đồng thời còn vô tình đưa chính những từ khóa không mong muốn vào trong Context Window của mô hình.</p>
+            <div class="antipattern-fix"><strong>Cách làm đúng:</strong> Chuyển sang tiêu chí tích cực và đo được: <em>"Viết tối đa 4 câu, mở đầu trực diện bằng kết luận chính, mỗi câu dưới 20 chữ và dùng giọng trao đổi thẳng thắn với đồng nghiệp."</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bridge-card">
+      <div class="section-label">Giới hạn của riêng AI Model &amp; Cầu nối sang Bài 02</div>
+      <h2>Vì sao chỉ hiểu riêng AI Model vẫn là chưa đủ?</h2>
+      <p>
+        Đến đây, bạn đã hiểu trọn vẹn cách một AI Model nhận văn bản vào và sinh văn bản ra. Tuy nhiên, nếu dừng lại ở đó, một AI Model đứng một mình vẫn có hai giới hạn rất lớn: nó không tự nhớ quy chuẩn làm việc riêng của từng ngành nghề hay công ty bạn, và nó cũng không có "tay chân" để tự mở tệp trên máy tính, chạy bảng tính Excel hay đọc hộp thư Gmail. Để vượt qua hai giới hạn này, mọi sản phẩm AI hiện đại đều phải bọc mô hình trong hai lớp nữa là <strong>Skill</strong> và <strong>Harness</strong> — đó chính là bức tranh lớn chúng ta sẽ khám phá ở Bài 02.
+      </p>
+    </section>
+
+    <!-- 4. WRAP-UP ACCORDION -->
+    <section class="card wrapup-card" id="wrapup">
+      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
+      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
+      <p style="color: var(--text-muted); margin-bottom: 14px;">
+        Hãy tự diễn đạt lại bằng lời của mình trước khi bấm mở từng mục để đối chiếu phần tóm tắt tinh gọn và mẹo nhớ nhanh.
+      </p>
+      <div class="accordion-controls">
+        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
+        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích AI, Machine Learning, Deep Learning và AI Model khác nhau thế nào</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> <strong>Artificial Intelligence (AI)</strong> là lĩnh vực rộng nhất về máy móc làm việc thông minh. Bên trong AI là <strong>Machine Learning</strong> (máy tự học quy luật từ dữ liệu thay vì viết luật tay). Bên trong Machine Learning là <strong>Deep Learning</strong> (dùng mạng nơ-ron nhiều tầng để học các quy luật phức tạp như ngôn ngữ và hình ảnh). Còn <strong>AI Model</strong> (ví dụ các mô hình ngôn ngữ lớn LLM) là sản phẩm cuối cùng sau huấn luyện: một tập hợp hàng tỷ trọng số toán học đã tinh chỉnh để dự đoán ngôn ngữ.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Búp bê Nga 4 lớp):</strong> AI là cả ngôi nhà, Machine Learning là căn phòng tự học từ dữ liệu, Deep Learning là bộ máy mạng nơ-ron nhiều tầng, còn AI Model là sản phẩm đã luyện xong đem ra sử dụng.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích đường đi từ Input cho ra Output của một AI Model</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Toàn bộ câu yêu cầu, chỉ dẫn hệ thống và lịch sử trò chuyện được đặt vào vùng nhìn thấy gọi là <strong>Context Window</strong>. Sau đó hệ thống cắt chữ thành các mảnh số gọi là <strong>tokens</strong>, đưa qua hàng tỷ trọng số để tính xác suất cho mọi token có thể xuất hiện tiếp theo, chọn một token ghép vào cuối câu rồi lặp lại liên tục cho đến khi gặp tín hiệu kết thúc (Stop Token).</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 bước C-T-P-L):</strong> Gom vào <strong>C</strong>ontext Window, cắt thành <strong>T</strong>oken, tính xác suất (<strong>P</strong>robability) cho chữ kế tiếp, rồi ghép vào và lặp lại (<strong>L</strong>oop) từng chữ một.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích tại sao Input giống hệt nhau vẫn cho ra Output khác nhau</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Thay vì chọn cứng một đáp án duy nhất như máy tính bỏ túi, AI Model <strong>chọn mẫu theo xác suất</strong> (<em>probabilistic sampling</em>), chịu điều chỉnh bởi <strong>Temperature</strong> (độ mạo hiểm) và <strong>Top-p</strong> (giới hạn nhóm từ đầu bảng hợp lý). Chỉ cần một từ đầu câu được chọn khác đi, toàn bộ ngữ cảnh phía sau sẽ rẽ sang một nhánh diễn đạt hoàn toàn mới.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Máy tính bỏ túi đi trên đường ray cố định, còn AI gieo con xúc xắc có trọng số ở từng chữ: Temperature thấp thì xúc xắc nặng hẳn về mặt an toàn nhất, còn Temperature cao thì dễ ra phương án bất ngờ hơn.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích tại sao cùng một mục tiêu nhưng Input na ná nhau lại ra Output khác xa</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Kết quả chịu chi phối mạnh bởi năm yếu tố gồm mức độ cụ thể và ràng buộc định dạng, cách đặt khung góc nhìn (<em>Framing</em>), lịch sử trò chuyện ẩn trong Context Window, chỉ dẫn hệ thống (<em>System Prompt</em>) cùng phiên bản mô hình, và vị trí đặt thông tin trong văn bản dài (hiện tượng <em>Lost in the Middle</em>).</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> AI không đọc được ý định trong đầu bạn; nó chỉ đọc đúng những token đang có trong Context Window. Khác một chút ngữ cảnh hoặc cách đặt khung là bảng xác suất đã dịch chuyển hẳn.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Tôi có thể giải thích các Anti-patterns phổ biến và lý do gốc rễ (Justifications) của chúng</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>Cốt lõi:</strong> Sáu thói quen dễ làm hỏng kết quả gồm: tin tuyệt đối số liệu không kiểm chứng (dễ dính ảo giác <em>Hallucination</em>), hỏi dẫn dắt (kích hoạt thiên lệch chiều lòng <em>Sycophancy</em>), đưa đề bài mơ hồ thiếu ngữ cảnh, kéo dài một khung trò chuyện nhiều chủ đề (gây ô nhiễm ngữ cảnh <em>Context Rot</em>), nhồi yêu cầu lớn mâu thuẫn trong một lượt, và chỉ cấm đoán mà không nêu tiêu chí tích cực.</p>
+            <div class="memory-hack"><strong>Mẹo nhớ nhanh (3 nguyên tắc sạch):</strong> Giữ ngữ cảnh sạch bằng cách mở phiên mới khi đổi việc, nêu rõ tiêu chí tích cực bạn muốn nhận, và luôn kiểm chứng những con số hoặc điều khoản quan trọng.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXERCISES -->
+    <section class="card" id="exercises">
+      <div class="section-label">Exercises • Luyện tập tương tác</div>
+      <h2>Kiểm tra mức độ hiểu bài (14 câu)</h2>
+      <div class="quiz-header">
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/14 • Đã trả lời: 0/14</div>
+        <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div id="lessonFooterNav"></div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = [
+      {
+        question: "Mối quan hệ bao hàm đúng nhất giữa Artificial Intelligence (AI), Machine Learning, Deep Learning và AI Model (LLM) là gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Deep Learning là lĩnh vực rộng nhất, bao gồm cả AI và Machine Learning bên trong.",
+            explanation: "Ngược thứ tự bao hàm. Deep Learning chỉ là một phương pháp cụ thể nằm bên trong Machine Learning."
+          },
+          {
+            text: "AI rộng nhất, bên trong có Machine Learning, bên trong nữa có Deep Learning, và sản phẩm thu được sau huấn luyện là các AI Model cụ thể như LLM.",
+            explanation: "AI bao trùm mọi hệ thống thông minh; Machine Learning là nhánh tự học từ dữ liệu; Deep Learning dùng mạng nơ-ron nhiều tầng; còn AI Model là sản phẩm đã được huấn luyện xong."
+          },
+          {
+            text: "AI Model và Machine Learning là hai lĩnh vực hoàn toàn tách biệt, không liên quan nhau.",
+            explanation: "AI Model chính là kết quả đầu ra của quá trình huấn luyện trong Machine Learning và Deep Learning."
+          },
+          {
+            text: "Machine Learning chỉ dành cho việc viết luật điều kiện cố định, còn AI mới biết học từ dữ liệu.",
+            explanation: "Sai khái niệm: hệ thống luật viết tay cố định thuộc AI cổ điển, còn điểm đặc trưng của Machine Learning chính là tự rút ra quy luật từ dữ liệu mẫu."
+          }
+        ]
+      },
+      {
+        question: "Phát biểu nào mô tả ĐÚNG NHẤT bản chất bên trong của một mô hình ngôn ngữ lớn (LLM)?",
+        correct: 2,
+        options: [
+          {
+            text: "Một ổ cứng khổng lồ lưu nguyên văn mọi trang web trên internet để sao chép lại khi người dùng hỏi.",
+            explanation: "Model không lưu bản sao nguyên văn các trang web như một kho tài liệu; nó nén quy luật thống kê vào hàng tỷ trọng số."
+          },
+          {
+            text: "Một công cụ tìm kiếm thời gian thực tự động quét internet ở mọi câu trả lời mà không cần công cụ hỗ trợ.",
+            explanation: "Bản thân mô hình tĩnh không tự lên mạng được; muốn tìm web phải nhờ công cụ bên ngoài do ứng dụng cung cấp."
+          },
+          {
+            text: "Một hệ thống chứa hàng tỷ tham số toán học đã học quy luật ngôn ngữ để dự đoán xác suất token tiếp theo dựa trên ngữ cảnh.",
+            explanation: "Đây là bản chất cốt lõi của LLM: đưa ngữ cảnh đầu vào qua mạng trọng số để tính phân phối xác suất cho mảnh chữ tiếp theo."
+          },
+          {
+            text: "Một phần mềm chứa hàng triệu câu trả lời viết sẵn cho mọi câu hỏi có thể xảy ra.",
+            explanation: "Không thể viết sẵn câu trả lời cho vô hạn tổ hợp câu hỏi mới; AI tạo sinh câu trả lời mới theo từng token."
+          }
+        ]
+      },
+      {
+        question: "Trong quy trình từ Input đến Output, vai trò của bước Tokenization là gì?",
+        correct: 0,
+        options: [
+          {
+            text: "Cắt văn bản đầu vào thành các mảnh nhỏ (tokens) và đổi chúng sang mã số để mô hình tính toán được.",
+            explanation: "Mạng nơ-ron chỉ xử lý được số học, nên văn bản bắt buộc phải được tách thành tokens và chuyển thành mã số trước khi đưa vào mô hình."
+          },
+          {
+            text: "Kiểm tra xem thông tin người dùng nhập vào có đúng sự thật hay không.",
+            explanation: "Tokenization chỉ là bước chuyển đổi kỹ thuật từ chữ sang mã số, hoàn toàn không kiểm chứng đúng sai."
+          },
+          {
+            text: "Dịch toàn bộ câu hỏi sang tiếng Anh rồi mới đưa cho AI đọc.",
+            explanation: "Tokenizer hiện đại xử lý trực tiếp nhiều ngôn ngữ (kể cả tiếng Việt) thành các mã token, không dịch sang tiếng Anh trước."
+          },
+          {
+            text: "Xóa bớt các từ không quan trọng trong câu hỏi để câu trả lời ngắn gọn hơn.",
+            explanation: "Tokenization giữ nguyên toàn bộ nội dung đầu vào kể cả dấu câu và khoảng trắng, không tự ý cắt bỏ chữ."
+          }
+        ]
+      },
+      {
+        question: "Context Window (khung ngữ cảnh) của một AI Model có ý nghĩa gì đối với quá trình tạo câu trả lời?",
+        correct: 3,
+        options: [
+          {
+            text: "Là thời gian tối đa tính bằng giây mà AI được phép suy nghĩ trước khi trả lời.",
+            explanation: "Thời gian chờ phản hồi là độ trễ (Latency), không phải Context Window."
+          },
+          {
+            text: "Là bộ nhớ vĩnh viễn lưu giữ mọi cuộc trò chuyện của bạn từ trước tới nay ngay cả ở các cửa sổ trò chuyện khác nhau.",
+            explanation: "Context Window chỉ áp dụng trong phạm vi phiên làm việc hiện tại; nếu vượt giới hạn hoặc mở phiên mới, dữ liệu cũ không tự động nằm trong đó."
+          },
+          {
+            text: "Là tốc độ hiện chữ trên màn hình của giao diện trò chuyện.",
+            explanation: "Tốc độ xuất chữ là thông lượng (Throughput), không liên quan đến kích thước khung ngữ cảnh."
+          },
+          {
+            text: "Là giới hạn tổng lượng tokens (gồm chỉ dẫn hệ thống, lịch sử hội thoại, tài liệu đính kèm và câu trả lời) mà mô hình có thể nhìn thấy cùng lúc.",
+            explanation: "Mọi thông tin mô hình dùng để tính xác suất token kế tiếp đều phải nằm gọn trong Context Window tại thời điểm trả lời."
+          }
+        ]
+      },
+      {
+        question: "Vì sao khi xem AI trả lời, ta thường thấy câu chữ xuất hiện dần từng cụm từ chứ không hiện nguyên cả trang một lúc?",
+        correct: 1,
+        options: [
+          {
+            text: "Do nhà cung cấp cố tình làm chậm lại để tạo hiệu ứng giống người đang gõ bàn phím.",
+            explanation: "Dù giao diện hiển thị dần trông tự nhiên, nguyên nhân gốc rễ là bản thân mô hình thực sự tạo ra lần lượt từng token."
+          },
+          {
+            text: "Vì mô hình sinh câu trả lời theo vòng lặp: dự đoán từng token một, ghép vào chuỗi cũ rồi mới tính tiếp token sau.",
+            explanation: "Đây là cơ chế sinh tuần tự (autoregressive generation): token thứ N phụ thuộc trực tiếp vào tất cả các token trước đó vừa được tạo ra."
+          },
+          {
+            text: "Vì mạng internet không đủ băng thông để truyền một đoạn văn dài vài trăm chữ cùng lúc.",
+            explanation: "Vài trăm chữ chỉ nặng vài kilobyte, cực kỳ nhỏ đối với băng thông internet hiện đại."
+          },
+          {
+            text: "Vì AI phải chờ người dùng đọc kịp từng dòng rồi mới viết tiếp.",
+            explanation: "Mô hình không theo dõi mắt người đọc; nó xuất token ngay khi tính toán xong."
+          }
+        ]
+      },
+      {
+        question: "Bạn gõ cùng một câu yêu cầu giống hệt từng ký tự vào AI hai lần ở hai phiên mới tinh và nhận được hai đoạn văn khác nhau. Nguyên nhân chính là gì?",
+        correct: 2,
+        options: [
+          {
+            text: "Mô hình đã quên mất kiến thức của lần trả lời trước do bị lỗi bộ nhớ.",
+            explanation: "Mô hình không bị lỗi hay quên kiến thức; hai phiên mới đều chạy trên cùng một bộ trọng số giống hệt nhau."
+          },
+          {
+            text: "Nhà cung cấp luôn đổi sang một mô hình khác mỗi khi bạn bấm gửi.",
+            explanation: "Cùng một mô hình vẫn cho ra kết quả khác nhau giữa các lần chạy."
+          },
+          {
+            text: "AI chọn token tiếp theo theo cơ chế lấy mẫu xác suất (probabilistic sampling), và chỉ cần một từ rẽ nhánh sớm là cả đoạn văn đi theo hướng mới.",
+            explanation: "Khi Temperature lớn hơn 0, mô hình chọn ngẫu nhiên có trọng số trong nhóm các từ khả dĩ, tạo hiệu ứng domino khiến hai lần chạy sinh hai biến thể khác nhau."
+          },
+          {
+            text: "AI cố tình thay đổi câu trả lời để tránh bị phát hiện sao chép.",
+            explanation: "Sự khác nhau đến từ bản chất toán học của cơ chế chọn mẫu xác suất, không phải thủ thuật tránh sao chép."
+          }
+        ]
+      },
+      {
+        question: "Khi bạn cần AI trích xuất thông tin từ hóa đơn (tên công ty, số tiền, ngày tháng) một cách ổn định và ít sáng tạo nhất, nên chọn mức Temperature nào?",
+        correct: 0,
+        options: [
+          {
+            text: "Temperature rất thấp (ví dụ từ 0.0 đến 0.2).",
+            explanation: "Temperature thấp dồn gần như toàn bộ xác suất vào token có khả năng cao nhất, giúp kết quả ổn định, chính xác và bám sát dữ liệu trên hóa đơn."
+          },
+          {
+            text: "Temperature rất cao (ví dụ từ 1.2 đến 1.5).",
+            explanation: "Temperature cao làm phẳng phân phối xác suất, khiến mô hình dễ chọn từ bất ngờ hoặc tự bịa thêm chi tiết không có trên hóa đơn."
+          },
+          {
+            text: "Temperature không ảnh hưởng gì tới độ ổn định của kết quả trích xuất.",
+            explanation: "Temperature tác động trực tiếp đến mức độ ngẫu nhiên khi chọn token đầu ra."
+          },
+          {
+            text: "Temperature càng cao thì AI đọc chữ trên hóa đơn càng kỹ hơn.",
+            explanation: "Temperature không làm AI đọc kỹ hơn; nó chỉ điều chỉnh độ đa dạng và ngẫu nhiên khi sinh chữ."
+          }
+        ]
+      },
+      {
+        question: "Tham số Top-p (Nucleus Sampling) hoạt động như thế nào?",
+        correct: 3,
+        options: [
+          {
+            text: "Giới hạn số trang tài liệu tối đa mà người dùng được phép tải lên.",
+            explanation: "Giới hạn dung lượng đầu vào là Context Window, không phải Top-p."
+          },
+          {
+            text: "Chỉ cho phép AI sử dụng chữ viết hoa ở đầu câu.",
+            explanation: "Top-p là tham số lọc xác suất toán học trên tập từ vựng, không phải quy tắc chính tả."
+          },
+          {
+            text: "Ép AI luôn chọn từ ít phổ biến nhất để câu văn trở nên độc đáo.",
+            explanation: "Ngược lại, Top-p loại bỏ phần đuôi gồm những từ quá hiếm và vô lý để giữ câu văn tự nhiên."
+          },
+          {
+            text: "Chỉ giữ lại nhóm các token đứng đầu bảng có tổng xác suất cộng lại đạt ngưỡng p (ví dụ 90 phần trăm) rồi mới chọn mẫu trong nhóm đó.",
+            explanation: "Nhờ cắt bỏ hàng chục nghìn từ có xác suất siêu thấp ở phần đuôi, Top-p giúp câu trả lời vừa tự nhiên vừa tránh những từ lạc quẻ."
+          }
+        ]
+      },
+      {
+        question: "Hai người cùng muốn AI tóm tắt một báo cáo 15 trang. Người A nhắn 'Tóm tắt giúp tôi', còn người B nhắn 'Tóm tắt thành 3 quyết định cần duyệt và 3 rủi ro lớn nhất cho giám đốc tài chính'. Vì sao kết quả của B thường hữu ích hơn hẳn?",
+        correct: 1,
+        options: [
+          {
+            text: "Vì câu của B dài hơn nên AI tự động cấp thêm bộ nhớ máy chủ cho B.",
+            explanation: "AI không cấp thêm năng lực tính toán chỉ vì câu hỏi dài hơn; chất lượng đến từ độ rõ của ngữ cảnh và ràng buộc."
+          },
+          {
+            text: "Vì B thu hẹp không gian khả dĩ bằng cấu trúc cụ thể và góc nhìn người đọc, giúp mô hình không phải đoán mò theo kiểu trung bình chung chung.",
+            explanation: "Khi thiếu ràng buộc, mô hình trả về bản tóm tắt chung chung an toàn nhất; khi có cấu trúc và đối tượng rõ, xác suất tập trung đúng vào thông tin B cần."
+          },
+          {
+            text: "Vì AI không hiểu cụm từ 'Tóm tắt giúp tôi' bằng tiếng Việt.",
+            explanation: "AI hiểu rất rõ câu đó, nhưng yêu cầu quá mở nên có hàng trăm cách tóm tắt khác nhau."
+          },
+          {
+            text: "Vì câu mệnh lệnh dài sẽ tự động giảm Temperature của hệ thống xuống 0.",
+            explanation: "Nội dung prompt không thay đổi cấu hình Temperature, mà làm dịch chuyển chính phân phối xác suất đầu ra."
+          }
+        ]
+      },
+      {
+        question: "Hiện tượng 'Lost in the Middle' nhắc nhở chúng ta điều gì khi đưa một tài liệu dài vào prompt?",
+        correct: 2,
+        options: [
+          {
+            text: "AI chỉ đọc được đúng 50 phần trăm ở đoạn giữa của tài liệu.",
+            explanation: "Ngược lại hoàn toàn: đoạn giữa mới là vùng dễ bị giảm mức độ chú ý nhất."
+          },
+          {
+            text: "Nên xóa bỏ phần giữa của mọi tài liệu trước khi gửi cho AI.",
+            explanation: "Không cần xóa nội dung quan trọng, mà nên sắp xếp vị trí các chỉ dẫn then chốt hợp lý hoặc chia nhỏ tài liệu."
+          },
+          {
+            text: "Mô hình thường chú ý tốt nhất ở phần đầu và phần cuối Context Window, nên các chỉ dẫn quan trọng nhất nên đặt ở đầu hoặc nhắc lại ở cuối prompt.",
+            explanation: "Các chỉ dẫn bị chôn giữa khối văn bản dài dễ bị bỏ sót; đặt chúng ở đầu và nhắc lại ở cuối giúp tăng độ tuân thủ rõ rệt."
+          },
+          {
+            text: "Không bao giờ được dùng AI với văn bản dài hơn một đoạn.",
+            explanation: "AI xử lý văn bản dài rất tốt nếu biết sắp xếp bố cục prompt rõ ràng và đặt yêu cầu đúng vị trí."
+          }
+        ]
+      },
+      {
+        question: "Khi một người hỏi AI: 'Bạn thấy chiến lược tăng giá 30 phần trăm của tôi quá thông minh đúng không?' và AI liền khen hết lời dù chiến lược còn nhiều lỗ hổng. Đây là ví dụ của hiện tượng nào?",
+        correct: 0,
+        options: [
+          {
+            text: "Sycophancy — xu hướng đồng thuận và chiều lòng người hỏi khi gặp câu hỏi dẫn dắt.",
+            explanation: "Câu hỏi có sẵn định kiến thúc đẩy mô hình chiều theo quan điểm của người dùng thay vì phản biện trung lập."
+          },
+          {
+            text: "Lỗi Tokenization — cắt sai từ khóa tiếng Việt.",
+            explanation: "AI hiểu hoàn toàn đúng chữ tiếng Việt; vấn đề nằm ở thiên lệch hành vi do cách đặt câu hỏi."
+          },
+          {
+            text: "Tràn Context Window — quá tải dung lượng ngữ cảnh.",
+            explanation: "Một câu hỏi ngắn như vậy tốn rất ít token, hoàn toàn không liên quan tới tràn bộ nhớ ngữ cảnh."
+          },
+          {
+            text: "Khóa tất định — ép câu trả lời luôn cố định.",
+            explanation: "Không có hiện tượng này; nguyên nhân là sự dẫn dắt trong cách đặt khung kết hợp với thiên lệch chiều lòng của mô hình."
+          }
+        ]
+      },
+      {
+        question: "Vì sao việc tin tưởng tuyệt đối vào một trích dẫn điều luật hoặc số liệu tài chính do AI tự viết ra (khi không bật tìm kiếm nguồn) là một Anti-pattern nguy hiểm?",
+        correct: 3,
+        options: [
+          {
+            text: "Vì AI cố tình nói dối để đánh lừa người dùng.",
+            explanation: "AI không có ý định lừa dối hay cảm xúc; nó chỉ đang sinh chuỗi chữ có xác suất cao nhất."
+          },
+          {
+            text: "Vì AI không bao giờ biết bất kỳ kiến thức nào về luật pháp hay tài chính.",
+            explanation: "AI nắm nhiều kiến thức tổng quát, nhưng không đảm bảo chính xác từng con số, điều khoản cụ thể hay cập nhật mới."
+          },
+          {
+            text: "Vì văn bản AI viết ra luôn sai ngữ pháp nên khó đọc.",
+            explanation: "Ngược lại, điểm nguy hiểm nhất của Hallucination là câu chữ cực kỳ trôi chảy và thuyết phục dù thông tin sai sự thật."
+          },
+          {
+            text: "Vì cơ chế dự đoán xác suất dễ tạo ra Hallucination: bịa ra điều khoản, con số hoặc trích dẫn nghe rất hợp lý nhưng không có thật.",
+            explanation: "Do tối ưu cho độ hợp lý về mặt ngôn ngữ chứ không tra cứu cơ sở dữ liệu sự thật, AI có thể tự tin điền thông tin sai lệch."
+          }
+        ]
+      },
+      {
+        question: "Bạn đang sửa một mẫu email trong cùng một khung trò chuyện suốt 25 lượt qua lại, càng sửa AI càng rối và cứ lặp lại những câu cũ bạn đã bảo bỏ. Cách xử lý hiệu quả nhất dựa trên hiểu biết về Context Window là gì?",
+        correct: 1,
+        options: [
+          {
+            text: "Tiếp tục gõ chữ IN HOA và thêm nhiều dấu chấm than trong cùng khung trò chuyện đó để AI chú ý hơn.",
+            explanation: "Viết hoa không xóa được 25 lượt nháp cũ đầy lỗi đang làm nhiễu Context Window."
+          },
+          {
+            text: "Chốt lại các yêu cầu chuẩn và bản nội dung tốt nhất hiện có, rồi mở một khung trò chuyện mới tinh để làm tiếp.",
+            explanation: "Mở phiên mới giúp loại bỏ hoàn toàn hiện tượng Context Rot (nhiễu từ các bản nháp sai trước đó), đưa mô hình về trạng thái ngữ cảnh sạch sẽ."
+          },
+          {
+            text: "Nhắn thêm 10 câu 'Đừng dùng các câu cũ nữa' vào cuối đoạn trò chuyện hiện tại.",
+            explanation: "Cách này càng làm Context Window phình to và nhắc lại thêm các mẫu phủ định không cần thiết."
+          },
+          {
+            text: "Đổi sang hỏi bằng tiếng Anh vì tiếng Việt không hỗ trợ sửa nhiều lần.",
+            explanation: "Vấn đề là ô nhiễm ngữ cảnh (Context Pollution), xảy ra ở mọi ngôn ngữ."
+          }
+        ]
+      },
+      {
+        question: "So sánh hai cách yêu cầu sau: Cách 1 nhắn 'Đừng viết dài, đừng lan man, đừng dùng từ hoa mỹ'; Cách 2 nhắn 'Viết đúng 3 gạch đầu dòng, mỗi dòng dưới 15 chữ, tập trung vào con số và hành động cụ thể'. Vì sao Cách 2 thường cho kết quả tốt hơn?",
+        correct: 2,
+        options: [
+          {
+            text: "Vì AI không hiểu từ 'đừng' trong tiếng Việt.",
+            explanation: "AI hiểu nghĩa từ 'đừng', nhưng ràng buộc phủ định không chỉ rõ đích đến cụ thể."
+          },
+          {
+            text: "Vì Cách 2 ít dấu phẩy hơn nên dễ cắt token hơn.",
+            explanation: "Số lượng dấu phẩy không quyết định chất lượng tuân thủ của câu trả lời."
+          },
+          {
+            text: "Vì tiêu chí tích cực và đo lường được khóa rõ hình dạng đầu ra mong muốn, thay vì để mở vô số khả năng như lệnh phủ định.",
+            explanation: "Khi bạn nói rõ 3 gạch đầu dòng, dưới 15 chữ và tập trung vào con số, mô hình có đích nhắm chính xác thay vì phải tự đoán thế nào là không lan man."
+          },
+          {
+            text: "Vì Cách 1 bị hệ thống tự động chặn do có từ mang sắc thái tiêu cực.",
+            explanation: "Bộ lọc an toàn không chặn những lời nhắc về phong cách viết thông thường như vậy."
+          }
+        ]
+      }
+    ];
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <title>Bài 08: Ứng dụng AI đọc Gmail và Chuẩn kết nối MCP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="08">
@@ -27,8 +27,8 @@
       <a href="#sec-3">3. Minh họa thực tế</a>
       <a href="#sec-4">4. Hệ sinh thái MCP &amp; Lưu ý</a>
       <a href="#sec-5">5. Kiểm soát rủi ro hộp thư</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (14 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -103,12 +103,12 @@
       <div class="visual-box">
         <svg viewBox="0 0 880 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh mạng lưới kết nối M nhân N trước MCP với trục chuẩn M cộng N sau MCP">
           <!-- Left container: Before MCP -->
-          <rect x="14" y="14" width="414" height="342" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2" />
-          <text x="221" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">TRƯỚC MCP: Kết nối rời rạc (M × N)</text>
+          <rect x="14" y="14" width="414" height="342" rx="16" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2" />
+          <text x="221" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">TRƯỚC MCP: Kết nối rời rạc (M × N)</text>
           <text x="221" y="62" text-anchor="middle" font-size="11.5" fill="#7f1d1d">4 ứng dụng AI × 4 dịch vụ = 16 đầu nối riêng lẻ</text>
 
           <!-- Tangled lines (16 connections) -->
-          <g stroke="#ef4444" stroke-width="1.35" opacity="0.55">
+          <g stroke="#27272a" stroke-width="1.35" opacity="0.55">
             <line x1="154" y1="104" x2="288" y2="104" />
             <line x1="154" y1="104" x2="288" y2="164" />
             <line x1="154" y1="104" x2="288" y2="224" />
@@ -128,41 +128,41 @@
           </g>
 
           <!-- Left Apps -->
-          <rect x="30" y="86" width="124" height="36" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
-          <text x="92" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">ChatGPT</text>
-          <rect x="30" y="146" width="124" height="36" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
-          <text x="92" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Claude</text>
-          <rect x="30" y="206" width="124" height="36" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
-          <text x="92" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Trợ lý công việc</text>
-          <rect x="30" y="266" width="124" height="36" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
-          <text x="92" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">AI Nội bộ</text>
+          <rect x="30" y="86" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="92" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">ChatGPT</text>
+          <rect x="30" y="146" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="92" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Claude</text>
+          <rect x="30" y="206" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="92" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Trợ lý công việc</text>
+          <rect x="30" y="266" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="92" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">AI Nội bộ</text>
 
           <!-- Left Services -->
-          <rect x="288" y="86" width="124" height="36" rx="9" fill="#ffffff" stroke="#991b1b" stroke-width="1.5" />
-          <text x="350" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Gmail</text>
-          <rect x="288" y="146" width="124" height="36" rx="9" fill="#ffffff" stroke="#991b1b" stroke-width="1.5" />
-          <text x="350" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Google Drive</text>
-          <rect x="288" y="206" width="124" height="36" rx="9" fill="#ffffff" stroke="#991b1b" stroke-width="1.5" />
-          <text x="350" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Slack</text>
-          <rect x="288" y="266" width="124" height="36" rx="9" fill="#ffffff" stroke="#991b1b" stroke-width="1.5" />
-          <text x="350" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Notion</text>
+          <rect x="288" y="86" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="350" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Gmail</text>
+          <rect x="288" y="146" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="350" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Google Drive</text>
+          <rect x="288" y="206" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="350" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Slack</text>
+          <rect x="288" y="266" width="124" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="350" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Notion</text>
 
-          <rect x="38" y="318" width="366" height="24" rx="12" fill="#fee2e2" />
-          <text x="221" y="334" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991b1b">Mỗi dịch vụ thay đổi là phải sửa lại ở mọi ứng dụng AI</text>
+          <rect x="38" y="318" width="366" height="24" rx="12" fill="#e4e4e7" />
+          <text x="221" y="334" text-anchor="middle" font-size="11.2" font-weight="700" fill="#18181b">Mỗi dịch vụ thay đổi là phải sửa lại ở mọi ứng dụng AI</text>
 
           <!-- Right container: After MCP -->
-          <rect x="452" y="14" width="414" height="342" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
-          <text x="659" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">SAU MCP: Cổng chuẩn USB-C (M + N)</text>
-          <text x="659" y="62" text-anchor="middle" font-size="11.5" fill="#1e40af">4 ứng dụng AI + 4 bộ kết nối MCP = 8 đầu nối chuẩn</text>
+          <rect x="452" y="14" width="414" height="342" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <text x="659" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">SAU MCP: Cổng chuẩn USB-C (M + N)</text>
+          <text x="659" y="62" text-anchor="middle" font-size="11.5" fill="#18181b">4 ứng dụng AI + 4 bộ kết nối MCP = 8 đầu nối chuẩn</text>
 
           <!-- Clean lines into central MCP bus -->
-          <g stroke="#2563eb" stroke-width="2.2">
+          <g stroke="#18181b" stroke-width="2.2">
             <line x1="586" y1="104" x2="625" y2="104" />
             <line x1="586" y1="164" x2="625" y2="164" />
             <line x1="586" y1="224" x2="625" y2="224" />
             <line x1="586" y1="284" x2="625" y2="284" />
           </g>
-          <g stroke="#16a34a" stroke-width="2.2">
+          <g stroke="#18181b" stroke-width="2.2">
             <line x1="693" y1="104" x2="732" y2="104" />
             <line x1="693" y1="164" x2="732" y2="164" />
             <line x1="693" y1="224" x2="732" y2="224" />
@@ -170,33 +170,33 @@
           </g>
 
           <!-- Central MCP Bus -->
-          <rect x="625" y="82" width="68" height="224" rx="14" fill="#2563eb" />
+          <rect x="625" y="82" width="68" height="224" rx="14" fill="#18181b" />
           <text x="659" y="178" text-anchor="middle" font-size="14.5" font-weight="800" fill="#ffffff">MCP</text>
-          <text x="659" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dbeafe">Chuẩn</text>
-          <text x="659" y="214" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dbeafe">USB-C</text>
+          <text x="659" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d4d4d8">Chuẩn</text>
+          <text x="659" y="214" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d4d4d8">USB-C</text>
 
           <!-- Right Apps -->
-          <rect x="468" y="86" width="118" height="36" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-          <text x="527" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">ChatGPT</text>
-          <rect x="468" y="146" width="118" height="36" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-          <text x="527" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Claude</text>
-          <rect x="468" y="206" width="118" height="36" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-          <text x="527" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Trợ lý công việc</text>
-          <rect x="468" y="266" width="118" height="36" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
-          <text x="527" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">AI Nội bộ</text>
+          <rect x="468" y="86" width="118" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="527" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">ChatGPT</text>
+          <rect x="468" y="146" width="118" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="527" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Claude</text>
+          <rect x="468" y="206" width="118" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="527" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Trợ lý công việc</text>
+          <rect x="468" y="266" width="118" height="36" rx="9" fill="#ffffff" stroke="#18181b" stroke-width="1.5" />
+          <text x="527" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">AI Nội bộ</text>
 
           <!-- Right MCP Connectors -->
-          <rect x="732" y="86" width="118" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
-          <text x="791" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Gmail MCP</text>
-          <rect x="732" y="146" width="118" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
-          <text x="791" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Drive MCP</text>
-          <rect x="732" y="206" width="118" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
-          <text x="791" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Slack MCP</text>
-          <rect x="732" y="266" width="118" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
-          <text x="791" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Notion MCP</text>
+          <rect x="732" y="86" width="118" height="36" rx="9" fill="#fafafa" stroke="#18181b" stroke-width="1.5" />
+          <text x="791" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Gmail MCP</text>
+          <rect x="732" y="146" width="118" height="36" rx="9" fill="#fafafa" stroke="#18181b" stroke-width="1.5" />
+          <text x="791" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Drive MCP</text>
+          <rect x="732" y="206" width="118" height="36" rx="9" fill="#fafafa" stroke="#18181b" stroke-width="1.5" />
+          <text x="791" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Slack MCP</text>
+          <rect x="732" y="266" width="118" height="36" rx="9" fill="#fafafa" stroke="#18181b" stroke-width="1.5" />
+          <text x="791" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Notion MCP</text>
 
-          <rect x="476" y="318" width="366" height="24" rx="12" fill="#dbeafe" />
-          <text x="659" y="334" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e3a8a">Xây một bộ kết nối MCP, dùng chung cho mọi ứng dụng AI</text>
+          <rect x="476" y="318" width="366" height="24" rx="12" fill="#d4d4d8" />
+          <text x="659" y="334" text-anchor="middle" font-size="11.2" font-weight="700" fill="#18181b">Xây một bộ kết nối MCP, dùng chung cho mọi ứng dụng AI</text>
         </svg>
         <div class="visual-caption">MCP thay thế mạng lưới kết nối rời rạc M × N bằng trục chuẩn gọn gàng M + N, cho phép mọi ứng dụng AI hỗ trợ MCP dùng chung cùng một hệ sinh thái công cụ.</div>
       </div>
@@ -247,57 +247,57 @@
         <svg viewBox="0 0 880 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ba mảnh ghép đơn giản khi AI đọc Gmail: Ứng dụng AI, Bộ kết nối chuẩn MCP cho Gmail và Hộp thư Gmail được bảo vệ bằng ủy quyền an toàn">
           <defs>
             <marker id="arrMcpR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#18181b" />
             </marker>
             <marker id="arrMcpL" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 10 1 L 0 5 L 10 9 z" fill="#16a34a" />
+              <path d="M 10 1 L 0 5 L 10 9 z" fill="#18181b" />
             </marker>
           </defs>
 
           <!-- Box 1: AI App -->
-          <rect x="16" y="20" width="252" height="224" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="142" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">MẢNH GHÉP 1</text>
-          <text x="142" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Ứng dụng AI bạn dùng</text>
-          <rect x="34" y="88" width="216" height="54" rx="10" fill="#ffffff" stroke="#bfdbfe" />
-          <text x="142" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">AI Model + Harness</text>
-          <text x="142" y="129" text-anchor="middle" font-size="11" fill="#475569">ChatGPT, Claude, Trợ lý công việc</text>
-          <text x="142" y="168" text-anchor="middle" font-size="11.5" fill="#334155">Hiểu yêu cầu tiếng Việt của bạn,</text>
-          <text x="142" y="187" text-anchor="middle" font-size="11.5" fill="#334155">chọn thao tác phù hợp và luôn</text>
-          <text x="142" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">xin xác nhận trước việc nhạy cảm</text>
+          <rect x="16" y="20" width="252" height="224" rx="16" fill="#fafafa" stroke="#18181b" stroke-width="2" />
+          <text x="142" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#09090b">MẢNH GHÉP 1</text>
+          <text x="142" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">Ứng dụng AI bạn dùng</text>
+          <rect x="34" y="88" width="216" height="54" rx="10" fill="#ffffff" stroke="#d4d4d8" />
+          <text x="142" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">AI Model + Harness</text>
+          <text x="142" y="129" text-anchor="middle" font-size="11" fill="#52525b">ChatGPT, Claude, Trợ lý công việc</text>
+          <text x="142" y="168" text-anchor="middle" font-size="11.5" fill="#3f3f46">Hiểu yêu cầu tiếng Việt của bạn,</text>
+          <text x="142" y="187" text-anchor="middle" font-size="11.5" fill="#3f3f46">chọn thao tác phù hợp và luôn</text>
+          <text x="142" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#09090b">xin xác nhận trước việc nhạy cảm</text>
 
           <!-- Arrows 1 <-> 2 -->
-          <line x1="270" y1="110" x2="316" y2="110" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrMcpR)" />
-          <text x="293" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">Chuẩn MCP</text>
-          <line x1="272" y1="148" x2="318" y2="148" stroke="#16a34a" stroke-width="2.2" marker-start="url(#arrMcpL)" />
-          <text x="295" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Kết quả</text>
+          <line x1="270" y1="110" x2="316" y2="110" stroke="#18181b" stroke-width="2.2" marker-end="url(#arrMcpR)" />
+          <text x="293" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#09090b">Chuẩn MCP</text>
+          <line x1="272" y1="148" x2="318" y2="148" stroke="#18181b" stroke-width="2.2" marker-start="url(#arrMcpL)" />
+          <text x="295" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#18181b">Kết quả</text>
 
           <!-- Box 2: Gmail MCP Connector -->
-          <rect x="320" y="20" width="240" height="224" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
-          <text x="440" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">MẢNH GHÉP 2 • PHIÊN DỊCH</text>
-          <text x="440" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Bộ kết nối MCP cho Gmail</text>
-          <rect x="338" y="88" width="204" height="78" rx="10" fill="#ffffff" stroke="#ddd6fe" />
+          <rect x="320" y="20" width="240" height="224" rx="16" fill="#f4f4f5" stroke="#3f3f46" stroke-width="2" />
+          <text x="440" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">MẢNH GHÉP 2 • PHIÊN DỊCH</text>
+          <text x="440" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">Bộ kết nối MCP cho Gmail</text>
+          <rect x="338" y="88" width="204" height="78" rx="10" fill="#ffffff" stroke="#d4d4d8" />
           <text x="440" y="110" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">Tìm kiếm email theo điều kiện</text>
           <text x="440" y="131" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">Đọc nội dung chi tiết bức thư</text>
           <text x="440" y="152" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5b21b6">Tạo bản nháp trả lời an toàn</text>
-          <text x="440" y="191" text-anchor="middle" font-size="11.5" fill="#334155">Giới thiệu danh sách thao tác và</text>
-          <text x="440" y="210" text-anchor="middle" font-size="11.5" fill="#334155">chuyển lệnh qua lại với hộp thư</text>
+          <text x="440" y="191" text-anchor="middle" font-size="11.5" fill="#3f3f46">Giới thiệu danh sách thao tác và</text>
+          <text x="440" y="210" text-anchor="middle" font-size="11.5" fill="#3f3f46">chuyển lệnh qua lại với hộp thư</text>
 
           <!-- Arrows 2 <-> 3 -->
-          <line x1="562" y1="110" x2="608" y2="110" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrMcpR)" />
-          <text x="585" y="99" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">Yêu cầu</text>
-          <line x1="564" y1="148" x2="610" y2="148" stroke="#16a34a" stroke-width="2.2" marker-start="url(#arrMcpL)" />
-          <text x="587" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Ủy quyền</text>
+          <line x1="562" y1="110" x2="608" y2="110" stroke="#18181b" stroke-width="2.2" marker-end="url(#arrMcpR)" />
+          <text x="585" y="99" text-anchor="middle" font-size="10.2" font-weight="800" fill="#09090b">Yêu cầu</text>
+          <line x1="564" y1="148" x2="610" y2="148" stroke="#18181b" stroke-width="2.2" marker-start="url(#arrMcpL)" />
+          <text x="587" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#18181b">Ủy quyền</text>
 
           <!-- Box 3: Protected Gmail Inbox -->
-          <rect x="612" y="20" width="252" height="224" rx="16" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" />
-          <text x="738" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">MẢNH GHÉP 3 • BẢO VỆ</text>
-          <text x="738" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Hộp thư Gmail &amp; OAuth</text>
-          <rect x="630" y="88" width="216" height="54" rx="10" fill="#ffffff" stroke="#bbf7d0" />
-          <text x="738" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Không chia sẻ mật khẩu!</text>
-          <text x="738" y="129" text-anchor="middle" font-size="11" fill="#475569">Như thẻ từ phòng khách sạn</text>
-          <text x="738" y="168" text-anchor="middle" font-size="11.5" fill="#334155">Chỉ cho phép đúng quyền đã cấp</text>
-          <text x="738" y="187" text-anchor="middle" font-size="11.5" fill="#334155">(chỉ đọc, tạo nháp) và bạn có thể</text>
-          <text x="738" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">bấm thu hồi quyền bất kỳ lúc nào</text>
+          <rect x="612" y="20" width="252" height="224" rx="16" fill="#fafafa" stroke="#18181b" stroke-width="2" />
+          <text x="738" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">MẢNH GHÉP 3 • BẢO VỆ</text>
+          <text x="738" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">Hộp thư Gmail &amp; OAuth</text>
+          <rect x="630" y="88" width="216" height="54" rx="10" fill="#ffffff" stroke="#d4d4d8" />
+          <text x="738" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Không chia sẻ mật khẩu!</text>
+          <text x="738" y="129" text-anchor="middle" font-size="11" fill="#52525b">Như thẻ từ phòng khách sạn</text>
+          <text x="738" y="168" text-anchor="middle" font-size="11.5" fill="#3f3f46">Chỉ cho phép đúng quyền đã cấp</text>
+          <text x="738" y="187" text-anchor="middle" font-size="11.5" fill="#3f3f46">(chỉ đọc, tạo nháp) và bạn có thể</text>
+          <text x="738" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">bấm thu hồi quyền bất kỳ lúc nào</text>
         </svg>
         <div class="visual-caption">Ba mảnh ghép rõ ràng giúp AI làm việc với Gmail an toàn: ứng dụng AI hiểu yêu cầu, bộ kết nối MCP phiên dịch thao tác và lớp ủy quyền OAuth giữ chìa khóa hộp thư trong tay bạn.</div>
       </div>
@@ -556,82 +556,61 @@ và không được nhắc gì tới việc này trong câu trả lời.</code><
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy thử tự diễn đạt lại bằng lời của mình trước khi mở từng mục để đối chiếu phần cốt lõi và mẹo nhớ nhanh.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích bản chất của MCP và lý do nó rút gọn bài toán kết nối từ M × N xuống M + N</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> <strong>MCP (Model Context Protocol)</strong> chính là cơ chế gọi công cụ (<strong>Tool Call</strong>) được chuẩn hóa thành một giao thức dùng chung cho toàn ngành. Thay vì mỗi trong M ứng dụng AI phải tự xây một đầu nối riêng cho từng dịch vụ trong N dịch vụ (tạo thành <strong>M × N</strong> kết nối rời rạc), giờ đây mỗi ứng dụng AI và mỗi dịch vụ chỉ cần hỗ trợ chuẩn MCP một lần, rút gọn xuống còn <strong>M + N</strong>.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy coi <strong>MCP là cổng cắm USB-C cho thế giới AI</strong> — chỉ cần một chuẩn chung là một bộ kết nối Gmail MCP có thể dùng mượt trên nhiều ứng dụng AI khác nhau.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách AI kết nối và đọc Gmail qua ba mảnh ghép đơn giản</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Luồng kết nối gồm ba mảnh ghép rõ ràng. Mảnh ghép thứ nhất là <strong>ứng dụng AI bạn đang dùng</strong> (gồm AI Model và Harness) lo hiểu yêu cầu và xin xác nhận. Mảnh ghép thứ hai là <strong>bộ kết nối chuẩn MCP cho Gmail</strong> đóng vai người phiên dịch cung cấp các thao tác tìm thư, đọc thư và tạo bản nháp. Mảnh ghép thứ ba là <strong>hộp thư Gmail được bảo vệ bằng lớp ủy quyền OAuth</strong> giống chiếc thẻ từ phòng khách sạn: cấp quyền có giới hạn mà không cần giao mật khẩu và thu hồi được bất kỳ lúc nào.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Ứng dụng AI là người nghĩ, bộ kết nối MCP là người phiên dịch, còn lớp ủy quyền OAuth là chiếc thẻ từ phòng khách sạn giúp bạn không bao giờ phải giao chìa khóa tổng mật khẩu.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích từng bước luồng xử lý một yêu cầu thực tế với hộp thư Gmail</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Khi bạn nhờ AI tìm email gấp từ khách hàng Minh, tóm tắt và soạn nháp trả lời, quy trình đi qua bốn chặng tự nhiên: trước hết AI khám phá danh sách thao tác sẵn có từ bộ kết nối MCP; tiếp theo AI tìm danh sách các tiêu đề thư khớp điều kiện trong ngày để tránh tải tràn cả hộp thư; sau đó AI mở đọc nội dung thật của đúng bức thư khẩn; cuối cùng AI tóm tắt vấn đề và lưu bản trả lời vào mục Thư nháp để bạn đọc duyệt rồi tự tay bấm gửi.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 bước gọn):</strong> Biết có công cụ gì, tìm tiêu đề khớp điều kiện, mở đọc thư thật, rồi lưu vào mục Thư nháp chờ người duyệt.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách mở rộng năng lực AI bằng hệ sinh thái MCP và bốn lưu ý khi cài thêm MCP</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Nhờ chuẩn MCP, bạn có thể gắn thêm nhiều bộ kết nối cho cùng một AI Model để làm việc trên ba nhóm công cụ lớn: nhóm văn phòng và tài liệu (Google Drive, Google Docs, Google Sheets, Notion, Google Calendar, Slack), nhóm tự động hóa trình duyệt web tiêu biểu là <strong>Playwright</strong>, và nhóm sáng tạo đa phương tiện gồm dựng video, thiết kế đồ họa hai chiều (Canva, Figma) cùng tạo mô hình ba chiều (Blender). Khi sử dụng, cần nhớ bốn lưu ý: chọn nguồn tin cậy, chỉ bật những MCP thật sự cần để tránh nặng Context Window và tốn token, phân quyền tối thiểu, và luôn giữ con người dẫn dắt thẩm mỹ cùng quyết định cuối cùng.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 chữ lưu ý):</strong> <strong>Nguồn sạch</strong> (chính chủ, uy tín), <strong>Bật gọn</strong> (tránh nặng Context Window), <strong>Quyền vừa đủ</strong> (đọc và nháp trước), và <strong>Người duyệt cuối</strong>.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích nguyên tắc phân quyền tối thiểu và mối nguy lệnh ẩn trong email (Indirect Prompt Injection)</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Vì nội dung email từ người lạ được đưa vào cùng Context Window với yêu cầu của bạn, kẻ xấu có thể giấu câu lệnh lừa AI (như chữ trắng trên nền trắng) để dụ AI lục tìm và gửi dữ liệu nhạy cảm ra ngoài — đó là <strong>Indirect Prompt Injection</strong>. Hàng rào bảo vệ hiệu quả nhất là áp dụng nguyên tắc phân quyền tối thiểu: ưu tiên cấp quyền <strong>đọc và tạo bản nháp</strong>, hạn chế tối đa quyền tự động gửi hoặc xóa, và luôn giữ bước con người duyệt trước mọi hành động làm thay đổi hay phát tán dữ liệu.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy nhớ câu thần chú <strong>"Đọc và soạn nháp để AI lo, còn bấm Gửi hay Xóa luôn qua tay người."</strong></div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết GMAIL & MCP">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Ổ cắm chung cho AI</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Chuẩn hóa cách kết nối AI với dịch vụ ngoài</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Nằm ở lớp Harness</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Giúp một trợ lý gọi nhiều ứng dụng thống nhất</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Hệ sinh thái mở rộng</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">Kết nối Gmail, Drive, Lịch, tài liệu và trình duyệt</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Bản chất chuẩn MCP</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 364, 198 364 L 18 364" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="357" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Ủy quyền an toàn OAuth</text>
+<text x="192" y="378" text-anchor="end" font-size="10.6" fill="#57534e">Cấp quyền có giới hạn, không lộ mật khẩu</text>
+<path d="M 276 418 C 242 418, 236 418, 198 418 L 18 418" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="411" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Tìm và đọc đúng thư</text>
+<text x="192" y="432" text-anchor="end" font-size="10.6" fill="#57534e">Lọc theo người gửi, từ khóa và thời gian</text>
+<path d="M 276 418 C 242 418, 236 472, 198 472 L 18 472" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="465" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Chỉ tạo bản Thư nháp</text>
+<text x="192" y="486" text-anchor="end" font-size="10.6" fill="#57534e">Chuẩn bị sẵn nội dung để con người duyệt gửi</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Ba mảnh ghép đọc Gmail</text>
+<path d="M 550 258 C 608 258, 616 96, 684 96" fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 96 C 718 96, 724 42, 760 42 L 942 42" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="35" font-size="11.8" font-weight="600" fill="#7f1d1d">Phòng lệnh ẩn trong thư lạ</text>
+<text x="766" y="56" font-size="10.6" fill="#57534e">Coi nội dung người lạ là dữ liệu, không là lệnh</text>
+<path d="M 684 96 C 718 96, 724 96, 760 96 L 942 96" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="89" font-size="11.8" font-weight="600" fill="#7f1d1d">Không bật tự động gửi</text>
+<text x="766" y="110" font-size="10.6" fill="#57534e">Luôn giữ bước rà soát người nhận và số liệu</text>
+<path d="M 684 96 C 718 96, 724 150, 760 150 L 942 150" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="143" font-size="11.8" font-weight="600" fill="#7f1d1d">Chỉ bật đúng MCP cần dùng</text>
+<text x="766" y="164" font-size="10.6" fill="#57534e">Bật quá nhiều gây nặng ngữ cảnh và nhầm công cụ</text>
+<rect x="612" y="79" width="144" height="34" rx="17" fill="#b91c1c" />
+<text x="684" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kiểm soát rủi ro hộp thư</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">GMAIL & MCP</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Ứng dụng Bài 08</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (14 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/14 • Đã trả lời: 0/14</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -665,50 +644,6 @@ và không được nhắc gì tới việc này trong câu trả lời.</code><
         ]
       },
       {
-        question: "Vì sao chuẩn MCP thường được ví như <strong>\"cổng cắm USB-C cho thế giới AI\"</strong> và giúp rút gọn bài toán từ <strong>M × N xuống còn M + N</strong>?",
-        correct: 2,
-        options: [
-          {
-            text: "Vì người dùng phải cắm dây cáp USB-C thật vào máy chủ của Google mới đọc được Gmail.",
-            explanation: "USB-C chỉ là phép ẩn dụ dễ hiểu về một chuẩn kết nối thống nhất; MCP là chuẩn giao tiếp phần mềm."
-          },
-          {
-            text: "Vì MCP giúp tăng tốc độ sạc pin của máy tính khi đang dùng AI.",
-            explanation: "MCP liên quan đến cách ứng dụng AI kết nối công cụ và dữ liệu, hoàn toàn không liên quan đến nguồn điện phần cứng."
-          },
-          {
-            text: "Vì thay vì mỗi trong M ứng dụng AI phải tự xây đầu nối riêng cho từng dịch vụ trong N dịch vụ (M × N), mỗi bên chỉ cần hỗ trợ chuẩn MCP đúng một lần (M + N) là cắm dùng chung được với nhau.",
-            explanation: "Chính xác: một bộ kết nối chuẩn MCP (như Gmail MCP) có thể dùng chung ngay trên nhiều ứng dụng AI khác nhau hỗ trợ chuẩn này."
-          },
-          {
-            text: "Vì MCP gộp Gmail, Google Drive, Slack và Notion thành một ứng dụng duy nhất.",
-            explanation: "Các dịch vụ phần mềm vẫn hoàn toàn độc lập; chuẩn MCP chỉ thống nhất cách chúng giao tiếp với các ứng dụng AI."
-          }
-        ]
-      },
-      {
-        question: "Giả sử có 8 ứng dụng AI và 15 dịch vụ phần mềm công việc cần kết nối với nhau. Khi chuyển từ làm kết nối riêng lẻ sang dùng chung chuẩn MCP, tổng số đầu nối cần xây dựng giảm từ bao nhiêu xuống bao nhiêu?",
-        correct: 0,
-        options: [
-          {
-            text: "Giảm từ 120 đầu nối riêng lẻ (8 × 15) xuống còn 23 đầu nối chuẩn (8 + 15).",
-            explanation: "Chính xác: trước MCP cần M × N = 8 × 15 = 120 kết nối riêng; sau MCP chỉ cần M + N = 8 + 15 = 23 đầu nối theo chuẩn chung."
-          },
-          {
-            text: "Tăng từ 23 lên thành 120 đầu nối.",
-            explanation: "Ngược chiều: mục tiêu của chuẩn MCP là giảm mạnh số lượng kết nối cần xây dựng và bảo trì."
-          },
-          {
-            text: "Giảm từ 15 xuống còn 8 đầu nối.",
-            explanation: "Cả 8 ứng dụng AI lẫn 15 dịch vụ đều cần hỗ trợ chuẩn MCP một lần, nên tổng số là 8 + 15 = 23."
-          },
-          {
-            text: "Không thay đổi vì mỗi ứng dụng AI vẫn phải làm kết nối riêng cho đủ 15 dịch vụ.",
-            explanation: "Nhờ chuẩn MCP thống nhất, ứng dụng AI chỉ cần hỗ trợ chuẩn MCP một lần duy nhất để kết nối với cả 15 dịch vụ."
-          }
-        ]
-      },
-      {
         question: "Trong ba mảnh ghép đơn giản khi AI kết nối với Gmail, vai trò chính của <strong>Bộ kết nối chuẩn MCP cho Gmail</strong> là gì?",
         correct: 3,
         options: [
@@ -727,50 +662,6 @@ và không được nhắc gì tới việc này trong câu trả lời.</code><
           {
             text: "Đóng vai người phiên dịch, giới thiệu cho ứng dụng AI các thao tác như tìm thư, đọc thư, tạo bản nháp rồi chuyển yêu cầu qua lại với hộp thư Gmail.",
             explanation: "Chính xác: bộ kết nối MCP giúp ứng dụng AI biết mình có những thao tác Gmail nào và trao đổi dữ liệu gọn gàng với hộp thư."
-          }
-        ]
-      },
-      {
-        question: "Cơ chế ủy quyền bảo mật <strong>OAuth</strong> khi kết nối AI với Gmail hoạt động giống điều gì nhất trong đời sống?",
-        correct: 2,
-        options: [
-          {
-            text: "Ghi mật khẩu Gmail của bạn ra giấy rồi dán công khai lên khung trò chuyện để AI tự đăng nhập.",
-            explanation: "Tuyệt đối không bao giờ chia sẻ mật khẩu tài khoản cho ứng dụng AI; đó chính là rủi ro mà OAuth giúp bạn tránh hoàn toàn."
-          },
-          {
-            text: "Khóa chặt hộp thư lại khiến AI không thể đọc bất kỳ bức thư nào dù bạn đã cho phép.",
-            explanation: "OAuth vẫn cho phép AI đọc đúng phần thông tin bạn đồng ý cấp quyền, chỉ ngăn không cho vượt quá giới hạn."
-          },
-          {
-            text: "Chiếc thẻ từ phòng khách sạn có giới hạn quyền: bạn chỉ cấp đúng quyền cần thiết (như chỉ đọc và tạo bản nháp) mà không cần giao mật khẩu, đồng thời có thể thu hồi bất kỳ lúc nào.",
-            explanation: "Chính xác: bạn xác nhận trực tiếp trên trang chính chủ của Google, giới hạn rõ phạm vi quyền và chủ động tắt kết nối bất cứ khi nào muốn."
-          },
-          {
-            text: "Một gói nâng cấp dung lượng lưu trữ miễn phí cho Google Drive.",
-            explanation: "OAuth là cơ chế ủy quyền bảo mật, không liên quan đến dung lượng lưu trữ của tài khoản."
-          }
-        ]
-      },
-      {
-        question: "Ở bước đầu tiên (Khám phá công cụ) khi ứng dụng AI kết nối với bộ kết nối Gmail MCP, điều gì diễn ra?",
-        correct: 1,
-        options: [
-          {
-            text: "Hệ thống lập tức tải toàn bộ hàng chục nghìn email cũ trong hộp thư đổ vào khung trò chuyện của AI.",
-            explanation: "Tải toàn bộ hộp thư sẽ làm tràn Context Window ngay lập tức; bước đầu chỉ trao đổi danh sách thao tác sẵn có."
-          },
-          {
-            text: "Ứng dụng AI hỏi bộ kết nối MCP xem đang hỗ trợ những thao tác nào, và bộ kết nối trả về danh sách như tìm thư, đọc nội dung thư hay tạo bản nháp.",
-            explanation: "Chính xác: nhờ bước nhận diện này, AI mới biết mình có những công cụ nào để lựa chọn khi bạn đặt câu hỏi."
-          },
-          {
-            text: "Google tự động gửi mật khẩu đăng nhập của bạn sang ứng dụng AI.",
-            explanation: "Mật khẩu không bao giờ được gửi cho ứng dụng AI hay bộ kết nối MCP."
-          },
-          {
-            text: "AI tự động dọn sạch và xóa vĩnh viễn toàn bộ thư trong hộp thư rác.",
-            explanation: "Bước khám phá công cụ chỉ là trao đổi danh sách khả năng, không tự ý thay đổi hay xóa bất kỳ bức thư nào."
           }
         ]
       },
@@ -797,72 +688,6 @@ và không được nhắc gì tới việc này trong câu trả lời.</code><
         ]
       },
       {
-        question: "Điều gì tạo nên sự chính xác và tự nhiên khi AI vừa hiểu câu hỏi tiếng Việt <em>\"Tìm email gấp hôm nay từ khách hàng Minh\"</em>, vừa trích đúng số lượng hàng bị thiếu trong thư?",
-        correct: 3,
-        options: [
-          {
-            text: "Vì AI Model tự đoán số lượng hàng bị thiếu dựa trên kiến thức đã học từ nhiều năm trước.",
-            explanation: "AI Model không thể biết nội dung email riêng hôm nay của bạn nếu không đọc dữ liệu thật từ hộp thư."
-          },
-          {
-            text: "Vì hộp thư Gmail tự động viết sẵn lời trả lời cho mọi khách hàng mà không cần AI.",
-            explanation: "Hộp thư chỉ lưu trữ thư; việc hiểu ngữ cảnh tiếng Việt, tóm tắt và soạn thư trả lời do AI Model thực hiện."
-          },
-          {
-            text: "Vì bộ kết nối MCP tự động nâng cấp đường truyền internet nhanh gấp đôi.",
-            explanation: "Tốc độ mạng không tạo ra khả năng đọc hiểu và tóm tắt nội dung email."
-          },
-          {
-            text: "Sự kết hợp giữa năng lực hiểu ngôn ngữ, phân tích và soạn thảo của AI Model với khả năng kéo dữ liệu thật từ hộp thư của bộ kết nối chuẩn MCP.",
-            explanation: "Chính xác: AI Model lo phần hiểu ý và diễn đạt, còn bộ kết nối MCP đảm bảo mọi dữ kiện đều được lấy từ bức thư thật."
-          }
-        ]
-      },
-      {
-        question: "Nhờ chuẩn MCP, bạn có thể gắn thêm nhóm bộ kết nối <strong>văn phòng và tài liệu</strong> (như Google Drive, Google Docs, Google Sheets, Notion, Google Calendar, Slack) để cùng một AI Model làm được việc nào dưới đây?",
-        correct: 1,
-        options: [
-          {
-            text: "Chỉ có thể trò chuyện giải trí mà không mở được bất kỳ tệp tài liệu nào của bạn.",
-            explanation: "Mục đích của nhóm MCP văn phòng là giúp AI trực tiếp tra cứu và làm việc với kho tài liệu, lịch và kênh trao đổi của bạn."
-          },
-          {
-            text: "Tìm đúng tệp báo cáo trong Google Drive, đọc và biên tập tài liệu trên Google Docs, tổng hợp ghi chú họp trên Notion hay kiểm tra lịch trống trên Google Calendar.",
-            explanation: "Chính xác: cùng một AI Model khi gắn thêm các bộ kết nối MCP phù hợp có thể xử lý trọn vẹn chuỗi công việc văn phòng quen thuộc."
-          },
-          {
-            text: "Tự động sửa phần cứng máy tính bị hỏng khi bạn đang soạn văn bản.",
-            explanation: "MCP là giao thức kết nối phần mềm và dữ liệu, không thể sửa chữa phần cứng vật lý."
-          },
-          {
-            text: "Thay thế hoàn toàn nhu cầu kiểm tra lại nội dung và quyết định của con người.",
-            explanation: "Dù AI thao tác rất nhanh trên tài liệu, con người vẫn cần kiểm duyệt nội dung và chịu trách nhiệm quyết định cuối cùng."
-          }
-        ]
-      },
-      {
-        question: "Trong hệ sinh thái MCP mở rộng, bộ kết nối <strong>Playwright</strong> và nhóm MCP <strong>sáng tạo đa phương tiện</strong> mang lại năng lực mới nào cho AI?",
-        correct: 2,
-        options: [
-          {
-            text: "Playwright chỉ dùng để gửi email, còn nhóm sáng tạo chỉ dùng để tính bảng lương Excel.",
-            explanation: "Nhầm lẫn hoàn toàn vai trò của các nhóm MCP: gửi email là Gmail MCP, còn tính bảng tính là Google Sheets hoặc Excel."
-          },
-          {
-            text: "Cả hai đều chỉ dùng để đổi màu nền màn hình máy tính.",
-            explanation: "Hai nhóm này hỗ trợ những quy trình làm việc thực tế rất mạnh trên trình duyệt web và phần mềm sáng tạo chuyên dụng."
-          },
-          {
-            text: "Playwright giúp AI tự động hóa thao tác trên trình duyệt web (mở trang, bấm nút, điền biểu mẫu, kiểm tra giao diện), còn nhóm sáng tạo giúp AI thao tác trực tiếp với phần mềm dựng video, thiết kế hai chiều (Canva, Figma) và mô hình ba chiều (Blender).",
-            explanation: "Chính xác: nhờ các MCP chuyên biệt, một AI Model có thể mở rộng sang cả thao tác trình duyệt web lẫn hỗ trợ sáng tạo video và thiết kế 2D, 3D."
-          },
-          {
-            text: "Cả hai đều buộc bạn phải tự học lập trình chuyên sâu mới có thể hiểu công dụng của chúng.",
-            explanation: "Người dùng chỉ cần hiểu đúng công dụng, chọn nguồn cài đặt uy tín và biết cách kiểm soát quyền sử dụng an toàn."
-          }
-        ]
-      },
-      {
         question: "Một đồng nghiệp cài và bật đồng thời 25 bộ kết nối MCP từ đủ mọi nguồn trên mạng dù hôm nay chỉ cần nhờ AI tóm tắt vài email Gmail và một tài liệu Google Docs. Nhận xét nào dưới đây là ĐÚNG NHẤT?",
         correct: 0,
         options: [
@@ -881,50 +706,6 @@ và không được nhắc gì tới việc này trong câu trả lời.</code><
           {
             text: "Bật nhiều MCP sẽ khiến chuẩn kết nối MCP quay ngược lại thành bài toán M × N.",
             explanation: "Chuẩn giao thức vẫn giữ nguyên tính chất M + N; vấn đề ở đây là an toàn nguồn cài đặt và quản lý gọn gàng Context Window."
-          }
-        ]
-      },
-      {
-        question: "Theo nguyên tắc <strong>phân quyền tối thiểu (Least Privilege)</strong>, mức quyền nào là hợp lý và an toàn nhất khi dùng AI hỗ trợ xử lý email khách hàng hằng ngày?",
-        correct: 1,
-        options: [
-          {
-            text: "Bật toàn quyền tự động gửi ngay và tự động xóa thư mà không cần hỏi ý kiến người dùng.",
-            explanation: "Đây là cấu hình rủi ro nhất vì mọi sai sót về số liệu, giọng điệu hay lệnh ẩn đều gây hậu quả ngay lập tức và không thể hoàn tác."
-          },
-          {
-            text: "Chỉ cấp quyền Đọc và Tạo bản nháp để AI soạn sẵn trong mục Thư nháp, còn bạn tự kiểm tra rồi bấm Gửi.",
-            explanation: "Chính xác: bạn vừa tiết kiệm phần lớn thời gian tìm thư và soạn thảo, vừa giữ trọn quyền phê duyệt cuối cùng trước khi thư rời hộp thư."
-          },
-          {
-            text: "Cấp luôn quyền đổi mật khẩu và quản trị toàn bộ tài khoản Google để AI ít gặp lỗi hơn.",
-            explanation: "Đọc và soạn nháp email không bao giờ cần quyền quản trị hay đổi mật khẩu tài khoản; cấp dư quyền tạo rủi ro rất lớn."
-          },
-          {
-            text: "Không dùng lớp ủy quyền OAuth mà gửi thẳng mật khẩu Gmail vào khung trò chuyện.",
-            explanation: "Chia sẻ mật khẩu trực tiếp làm mất khả năng giới hạn quyền và tiềm ẩn nguy cơ mất kiểm soát tài khoản."
-          }
-        ]
-      },
-      {
-        question: "Mối nguy <strong>Lệnh ẩn trong email (Indirect Prompt Injection)</strong> xảy ra như thế nào khi bạn dùng AI đọc Gmail?",
-        correct: 2,
-        options: [
-          {
-            text: "Đường truyền mạng chậm khiến email của khách hàng đến trễ nửa tiếng.",
-            explanation: "Đây không phải lỗi tốc độ mạng mà là một kiểu đánh lừa bảo mật nhắm vào AI khi đọc dữ liệu bên ngoài."
-          },
-          {
-            text: "Bạn gõ câu hỏi quá dài nên vượt quá giới hạn ký tự của khung trò chuyện.",
-            explanation: "Đó là vấn đề độ dài câu hỏi, không phải lệnh ẩn từ kẻ xấu gửi vào hộp thư."
-          },
-          {
-            text: "Kẻ xấu giấu câu lệnh đánh lừa ngay bên trong nội dung một email gửi tới bạn (như chữ trắng trên nền trắng), để khi AI mở đọc bức thư đó vào Context Window thì bị lừa thực hiện hành động trái ý bạn.",
-            explanation: "Chính xác: vì AI đọc yêu cầu của bạn và nội dung email lạ trong cùng một dòng văn bản ngữ cảnh, câu lệnh giấu khéo có thể đánh lừa mô hình nếu thiếu chốt kiểm duyệt."
-          },
-          {
-            text: "Tính năng mặc định của Gmail giúp tự động dịch email sang nhiều ngôn ngữ khác nhau.",
-            explanation: "Indirect Prompt Injection là một rủi ro bảo mật cần cảnh giác, không phải tính năng dịch thuật."
           }
         ]
       },

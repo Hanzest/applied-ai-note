@@ -6,7 +6,7 @@
   <title>Bài 03: Đi sâu vào Model — Huấn luyện, Cuộc đua AI, Thông số &amp; Chi phí</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="03">
@@ -28,8 +28,8 @@
       <a href="#sec-4">4. Thông số &amp; Chi phí</a>
       <a href="#sec-5">5. Dense và MoE</a>
       <a href="#sec-6">6. Các dòng Model</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (16 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -120,65 +120,65 @@
         <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 4 trụ cột huấn luyện và 2 giai đoạn Pre-training, Post-training của AI Model">
           <defs>
             <marker id="arr-m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
           </defs>
 
           <!-- Top label -->
-          <text x="450" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">4 TRỤ CỘT NỀN TẢNG ĐỂ HUẤN LUYỆN AI MODEL</text>
+          <text x="450" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#09090b">4 TRỤ CỘT NỀN TẢNG ĐỂ HUẤN LUYỆN AI MODEL</text>
 
           <!-- 4 Pillars -->
-          <rect x="24" y="38" width="204" height="88" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8" />
-          <text x="126" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">1. Dữ liệu (Data)</text>
-          <text x="126" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng nghìn tỷ token sạch,</text>
-          <text x="126" y="103" text-anchor="middle" font-size="11.5" fill="#334155">đa dạng và được kiểm lọc</text>
+          <rect x="24" y="38" width="204" height="88" rx="12" fill="#fafafa" stroke="#71717a" stroke-width="1.8" />
+          <text x="126" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#18181b">1. Dữ liệu (Data)</text>
+          <text x="126" y="85" text-anchor="middle" font-size="11.5" fill="#3f3f46">Hàng nghìn tỷ token sạch,</text>
+          <text x="126" y="103" text-anchor="middle" font-size="11.5" fill="#3f3f46">đa dạng và được kiểm lọc</text>
 
-          <rect x="240" y="38" width="204" height="88" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8" />
+          <rect x="240" y="38" width="204" height="88" rx="12" fill="#f4f4f5" stroke="#71717a" stroke-width="1.8" />
           <text x="342" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">2. Tính toán (GPU, TPU)</text>
-          <text x="342" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng chục nghìn chip</text>
-          <text x="342" y="103" text-anchor="middle" font-size="11.5" fill="#334155">chạy song song nhiều tháng</text>
+          <text x="342" y="85" text-anchor="middle" font-size="11.5" fill="#3f3f46">Hàng chục nghìn chip</text>
+          <text x="342" y="103" text-anchor="middle" font-size="11.5" fill="#3f3f46">chạy song song nhiều tháng</text>
 
-          <rect x="456" y="38" width="204" height="88" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.8" />
-          <text x="558" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">3. Thuật toán &amp; Nhân tài</text>
-          <text x="558" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Kiến trúc Transformer, MoE</text>
-          <text x="558" y="103" text-anchor="middle" font-size="11.5" fill="#334155">và kỹ thuật giữ ổn định</text>
+          <rect x="456" y="38" width="204" height="88" rx="12" fill="#f4f4f5" stroke="#71717a" stroke-width="1.8" />
+          <text x="558" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#27272a">3. Thuật toán &amp; Nhân tài</text>
+          <text x="558" y="85" text-anchor="middle" font-size="11.5" fill="#3f3f46">Kiến trúc Transformer, MoE</text>
+          <text x="558" y="103" text-anchor="middle" font-size="11.5" fill="#3f3f46">và kỹ thuật giữ ổn định</text>
 
-          <rect x="672" y="38" width="204" height="88" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8" />
-          <text x="774" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">4. Điện năng &amp; Hạ tầng</text>
-          <text x="774" y="85" text-anchor="middle" font-size="11.5" fill="#334155">Hàng trăm megawatt điện,</text>
-          <text x="774" y="103" text-anchor="middle" font-size="11.5" fill="#334155">làm mát lỏng, mạng quang</text>
+          <rect x="672" y="38" width="204" height="88" rx="12" fill="#fafafa" stroke="#4ade80" stroke-width="1.8" />
+          <text x="774" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#18181b">4. Điện năng &amp; Hạ tầng</text>
+          <text x="774" y="85" text-anchor="middle" font-size="11.5" fill="#3f3f46">Hàng trăm megawatt điện,</text>
+          <text x="774" y="103" text-anchor="middle" font-size="11.5" fill="#3f3f46">làm mát lỏng, mạng quang</text>
 
           <!-- Converging lines to Stage 1 -->
-          <path d="M 126 126 L 126 150 L 774 150 L 774 126" fill="none" stroke="#94a3b8" stroke-width="1.8" />
-          <line x1="342" y1="126" x2="342" y2="150" stroke="#94a3b8" stroke-width="1.8" />
-          <line x1="558" y1="126" x2="558" y2="150" stroke="#94a3b8" stroke-width="1.8" />
-          <line x1="227" y1="150" x2="227" y2="176" stroke="#475569" stroke-width="2" marker-end="url(#arr-m3)" />
+          <path d="M 126 126 L 126 150 L 774 150 L 774 126" fill="none" stroke="#71717a" stroke-width="1.8" />
+          <line x1="342" y1="126" x2="342" y2="150" stroke="#71717a" stroke-width="1.8" />
+          <line x1="558" y1="126" x2="558" y2="150" stroke="#71717a" stroke-width="1.8" />
+          <line x1="227" y1="150" x2="227" y2="176" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m3)" />
 
           <!-- Stage 1: Pre-training -->
-          <rect x="24" y="184" width="406" height="214" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-          <rect x="42" y="198" width="230" height="26" rx="13" fill="#2563eb" />
+          <rect x="24" y="184" width="406" height="214" rx="16" fill="#fafafa" stroke="#18181b" stroke-width="2" />
+          <rect x="42" y="198" width="230" height="26" rx="13" fill="#18181b" />
           <text x="157" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GIAI ĐOẠN 1: PRE-TRAINING</text>
-          <text x="42" y="248" font-size="14" font-weight="800" fill="#0f172a">Học tri thức nền và quy luật ngôn ngữ</text>
-          <text x="42" y="272" font-size="12" fill="#334155">- Đọc hàng nghìn tỷ token từ web, sách và mã nguồn.</text>
-          <text x="42" y="294" font-size="12" fill="#334155">- Luyện đoán token kế tiếp lặp lại hàng tỷ tỷ lần.</text>
-          <text x="42" y="316" font-size="12" fill="#334155">- Chiếm phần lớn chi phí phần cứng và thời gian.</text>
-          <rect x="42" y="334" width="370" height="48" rx="10" fill="#dbeafe" />
-          <text x="227" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Kết quả: Base Model (Mô hình nền)</text>
-          <text x="227" y="372" text-anchor="middle" font-size="11.5" fill="#1e40af">Giàu kiến thức, nhưng chưa biết giao tiếp trợ lý</text>
+          <text x="42" y="248" font-size="14" font-weight="800" fill="#09090b">Học tri thức nền và quy luật ngôn ngữ</text>
+          <text x="42" y="272" font-size="12" fill="#3f3f46">- Đọc hàng nghìn tỷ token từ web, sách và mã nguồn.</text>
+          <text x="42" y="294" font-size="12" fill="#3f3f46">- Luyện đoán token kế tiếp lặp lại hàng tỷ tỷ lần.</text>
+          <text x="42" y="316" font-size="12" fill="#3f3f46">- Chiếm phần lớn chi phí phần cứng và thời gian.</text>
+          <rect x="42" y="334" width="370" height="48" rx="10" fill="#d4d4d8" />
+          <text x="227" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#18181b">Kết quả: Base Model (Mô hình nền)</text>
+          <text x="227" y="372" text-anchor="middle" font-size="11.5" fill="#18181b">Giàu kiến thức, nhưng chưa biết giao tiếp trợ lý</text>
 
           <!-- Arrow Stage 1 -> Stage 2 -->
-          <line x1="432" y1="291" x2="464" y2="291" stroke="#475569" stroke-width="2.4" marker-end="url(#arr-m3)" />
+          <line x1="432" y1="291" x2="464" y2="291" stroke="#52525b" stroke-width="2.4" marker-end="url(#arr-m3)" />
 
           <!-- Stage 2: Post-training -->
-          <rect x="472" y="184" width="404" height="214" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
-          <rect x="490" y="198" width="238" height="26" rx="13" fill="#7c3aed" />
+          <rect x="472" y="184" width="404" height="214" rx="16" fill="#f4f4f5" stroke="#27272a" stroke-width="2" />
+          <rect x="490" y="198" width="238" height="26" rx="13" fill="#27272a" />
           <text x="609" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">GIAI ĐOẠN 2: POST-TRAINING</text>
-          <text x="490" y="248" font-size="14" font-weight="800" fill="#0f172a">Rèn kỹ năng trợ lý, an toàn và suy luận</text>
-          <text x="490" y="272" font-size="12" fill="#334155">- SFT: Học từ cặp hỏi đáp mẫu do chuyên gia viết.</text>
-          <text x="490" y="294" font-size="12" fill="#334155">- RLHF: Căn chỉnh theo phản hồi của con người.</text>
-          <text x="490" y="316" font-size="12" fill="#334155">- Reasoning RL: Tự lập luận nhiều bước và kiểm lỗi.</text>
-          <rect x="490" y="334" width="368" height="48" rx="10" fill="#ede9fe" />
-          <text x="674" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">Kết quả: Trợ lý trò chuyện &amp; suy luận</text>
+          <text x="490" y="248" font-size="14" font-weight="800" fill="#09090b">Rèn kỹ năng trợ lý, an toàn và suy luận</text>
+          <text x="490" y="272" font-size="12" fill="#3f3f46">- SFT: Học từ cặp hỏi đáp mẫu do chuyên gia viết.</text>
+          <text x="490" y="294" font-size="12" fill="#3f3f46">- RLHF: Căn chỉnh theo phản hồi của con người.</text>
+          <text x="490" y="316" font-size="12" fill="#3f3f46">- Reasoning RL: Tự lập luận nhiều bước và kiểm lỗi.</text>
+          <rect x="490" y="334" width="368" height="48" rx="10" fill="#f4f4f5" />
+          <text x="674" y="354" text-anchor="middle" font-size="12" font-weight="800" fill="#18181b">Kết quả: Trợ lý trò chuyện &amp; suy luận</text>
           <text x="674" y="372" text-anchor="middle" font-size="11.5" fill="#5b21b6">Biết nghe chỉ dẫn, an toàn và sẵn sàng phục vụ</text>
         </svg>
         <div class="visual-caption">Pre-training giống như quãng thời gian đọc hết thư viện để nạp tri thức nền thành Base Model; còn Post-training giống như quá trình đào tạo nghề thực chiến, quy tắc ứng xử và tư duy giải quyết vấn đề.</div>
@@ -446,110 +446,110 @@
         <svg viewBox="0 0 880 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh kiến trúc Dense Model bật 100 phần trăm tham số và Mixture of Experts chỉ bật 2 trong 8 chuyên gia mỗi token">
           <defs>
             <marker id="arr-moe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
             <marker id="arr-moe-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#18181b" />
             </marker>
           </defs>
 
           <!-- LEFT: DENSE MODEL -->
-          <rect x="16" y="16" width="414" height="332" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
-          <text x="223" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">DENSE MODEL (Mô hình đặc)</text>
-          <text x="223" y="65" text-anchor="middle" font-size="12" fill="#475569">Mỗi token đi qua đều kích hoạt 100% mạng nơ-ron</text>
+          <rect x="16" y="16" width="414" height="332" rx="16" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.8" />
+          <text x="223" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#18181b">DENSE MODEL (Mô hình đặc)</text>
+          <text x="223" y="65" text-anchor="middle" font-size="12" fill="#52525b">Mỗi token đi qua đều kích hoạt 100% mạng nơ-ron</text>
 
           <!-- Input token Dense -->
-          <rect x="150" y="82" width="146" height="32" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
-          <text x="223" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Token đầu vào</text>
-          <line x1="223" y1="114" x2="223" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#arr-moe)" />
+          <rect x="150" y="82" width="146" height="32" rx="8" fill="#fafafa" stroke="#18181b" stroke-width="1.5" />
+          <text x="223" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Token đầu vào</text>
+          <line x1="223" y1="114" x2="223" y2="138" stroke="#52525b" stroke-width="2" marker-end="url(#arr-moe)" />
 
           <!-- Dense Block 8 active cells -->
-          <rect x="40" y="144" width="366" height="118" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-          <text x="223" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">TOÀN BỘ MẠNG ĐỀU SÁNG (8 trên 8 khối bật)</text>
+          <rect x="40" y="144" width="366" height="118" rx="12" fill="#d4d4d8" stroke="#18181b" stroke-width="2" />
+          <text x="223" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">TOÀN BỘ MẠNG ĐỀU SÁNG (8 trên 8 khối bật)</text>
 
           <!-- Row 1 -->
-          <rect x="55" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="55" y="178" width="76" height="28" rx="6" fill="#18181b" />
           <text x="93" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="141" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="141" y="178" width="76" height="28" rx="6" fill="#18181b" />
           <text x="179" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="227" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="227" y="178" width="76" height="28" rx="6" fill="#18181b" />
           <text x="265" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="313" y="178" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="313" y="178" width="76" height="28" rx="6" fill="#18181b" />
           <text x="351" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
 
           <!-- Row 2 -->
-          <rect x="55" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="55" y="216" width="76" height="28" rx="6" fill="#18181b" />
           <text x="93" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="141" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="141" y="216" width="76" height="28" rx="6" fill="#18181b" />
           <text x="179" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="227" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="227" y="216" width="76" height="28" rx="6" fill="#18181b" />
           <text x="265" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
-          <rect x="313" y="216" width="76" height="28" rx="6" fill="#2563eb" />
+          <rect x="313" y="216" width="76" height="28" rx="6" fill="#18181b" />
           <text x="351" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Đang bật</text>
 
           <!-- Summary box Dense -->
-          <rect x="40" y="278" width="366" height="54" rx="10" fill="#ffffff" stroke="#93c5fd" />
-          <text x="223" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Total = 100 tỷ  |  Active = 100 tỷ (100%)</text>
-          <text x="223" y="319" text-anchor="middle" font-size="11.5" fill="#64748b">Kiến thức rộng, nhưng mỗi token tính nặng và đắt</text>
+          <rect x="40" y="278" width="366" height="54" rx="10" fill="#ffffff" stroke="#a1a1aa" />
+          <text x="223" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Total = 100 tỷ  |  Active = 100 tỷ (100%)</text>
+          <text x="223" y="319" text-anchor="middle" font-size="11.5" fill="#52525b">Kiến thức rộng, nhưng mỗi token tính nặng và đắt</text>
 
           <!-- RIGHT: MOE MODEL -->
-          <rect x="450" y="16" width="414" height="332" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8" />
-          <text x="657" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">MIXTURE OF EXPERTS (MoE)</text>
-          <text x="657" y="65" text-anchor="middle" font-size="12" fill="#334155">Router chỉ bật 2 trên 8 chuyên gia phù hợp nhất</text>
+          <rect x="450" y="16" width="414" height="332" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="1.8" />
+          <text x="657" y="44" text-anchor="middle" font-size="14.5" font-weight="800" fill="#18181b">MIXTURE OF EXPERTS (MoE)</text>
+          <text x="657" y="65" text-anchor="middle" font-size="12" fill="#3f3f46">Router chỉ bật 2 trên 8 chuyên gia phù hợp nhất</text>
 
           <!-- Input + Router -->
           <rect x="470" y="82" width="128" height="32" rx="8" fill="#ffffff" stroke="#4ade80" stroke-width="1.5" />
-          <text x="534" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Token đầu vào</text>
-          <line x1="598" y1="98" x2="626" y2="98" stroke="#15803d" stroke-width="2" marker-end="url(#arr-moe-green)" />
+          <text x="534" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Token đầu vào</text>
+          <line x1="598" y1="98" x2="626" y2="98" stroke="#18181b" stroke-width="2" marker-end="url(#arr-moe-green)" />
 
-          <rect x="632" y="79" width="212" height="38" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8" />
-          <text x="738" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ROUTER (Bộ điều phối)</text>
+          <rect x="632" y="79" width="212" height="38" rx="10" fill="#f4f4f5" stroke="#52525b" stroke-width="1.8" />
+          <text x="738" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#27272a">ROUTER (Bộ điều phối)</text>
           <text x="738" y="111" text-anchor="middle" font-size="10.5" fill="#78350f">Chọn Chuyên gia #2 và #7</text>
 
           <!-- Arrows from Router to active experts -->
-          <path d="M 702 117 L 614 162" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
-          <path d="M 744 117 L 702 212" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
+          <path d="M 702 117 L 614 162" fill="none" stroke="#18181b" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
+          <path d="M 744 117 L 702 212" fill="none" stroke="#18181b" stroke-width="2.2" marker-end="url(#arr-moe-green)" />
 
           <!-- MoE Block 8 experts (2 active, 6 sleeping) -->
-          <rect x="470" y="144" width="374" height="118" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.8" />
+          <rect x="470" y="144" width="374" height="118" rx="12" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.8" />
           <!-- Row 1 -->
-          <rect x="482" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="522" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 1</text>
-          <text x="522" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="482" y="162" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="522" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 1</text>
+          <text x="522" y="191" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
-          <rect x="572" y="162" width="80" height="36" rx="6" fill="#16a34a" />
+          <rect x="572" y="162" width="80" height="36" rx="6" fill="#18181b" />
           <text x="612" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Expert 2</text>
-          <text x="612" y="191" text-anchor="middle" font-size="9.5" fill="#dcfce7">ĐANG BẬT</text>
+          <text x="612" y="191" text-anchor="middle" font-size="9.5" fill="#d4d4d8">ĐANG BẬT</text>
 
-          <rect x="662" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="702" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 3</text>
-          <text x="702" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="662" y="162" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="702" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 3</text>
+          <text x="702" y="191" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
-          <rect x="752" y="162" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="792" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 4</text>
-          <text x="792" y="191" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="752" y="162" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="792" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 4</text>
+          <text x="792" y="191" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
           <!-- Row 2 -->
-          <rect x="482" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="522" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 5</text>
-          <text x="522" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="482" y="210" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="522" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 5</text>
+          <text x="522" y="239" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
-          <rect x="572" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="612" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 6</text>
-          <text x="612" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="572" y="210" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="612" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 6</text>
+          <text x="612" y="239" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
-          <rect x="662" y="210" width="80" height="36" rx="6" fill="#16a34a" />
+          <rect x="662" y="210" width="80" height="36" rx="6" fill="#18181b" />
           <text x="702" y="226" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Expert 7</text>
-          <text x="702" y="239" text-anchor="middle" font-size="9.5" fill="#dcfce7">ĐANG BẬT</text>
+          <text x="702" y="239" text-anchor="middle" font-size="9.5" fill="#d4d4d8">ĐANG BẬT</text>
 
-          <rect x="752" y="210" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2" />
-          <text x="792" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#94a3b8">Expert 8</text>
-          <text x="792" y="239" text-anchor="middle" font-size="9.5" fill="#94a3b8">(Đang ngủ)</text>
+          <rect x="752" y="210" width="80" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="3 2" />
+          <text x="792" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">Expert 8</text>
+          <text x="792" y="239" text-anchor="middle" font-size="9.5" fill="#71717a">(Đang ngủ)</text>
 
           <!-- Summary box MoE -->
-          <rect x="470" y="278" width="374" height="54" rx="10" fill="#ffffff" stroke="#86efac" />
-          <text x="657" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Total = 100 tỷ  |  Active = 25 tỷ (25%)</text>
-          <text x="657" y="319" text-anchor="middle" font-size="11.5" fill="#334155">Kiến thức như 100 tỷ, tốc độ gần bằng 25 tỷ</text>
+          <rect x="470" y="278" width="374" height="54" rx="10" fill="#ffffff" stroke="#a1a1aa" />
+          <text x="657" y="299" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">Total = 100 tỷ  |  Active = 25 tỷ (25%)</text>
+          <text x="657" y="319" text-anchor="middle" font-size="11.5" fill="#3f3f46">Kiến thức như 100 tỷ, tốc độ gần bằng 25 tỷ</text>
         </svg>
         <div class="visual-caption">Hãy hình dung MoE như một bệnh viện đa khoa có 100 bác sĩ (Total Parameters): khi bạn đi khám răng, quầy điều phối (Router) chỉ mời đúng 2 bác sĩ nha khoa (Active Parameters) nên nhanh và tiết kiệm hơn rất nhiều so với bắt cả 100 bác sĩ cùng ngồi khám một ca.</div>
       </div>
@@ -579,83 +579,83 @@
         <svg viewBox="0 0 920 442" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ phân loại 5 dòng AI Model: LLM, Vision, Audio, Native Multimodal và Embedding Model">
           <defs>
             <marker id="arr-m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
           </defs>
 
-          <text x="460" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">BẢN ĐỒ 5 DÒNG AI MODEL PHỔ BIẾN (ĐẦU VÀO, DÒNG MÔ HÌNH VÀ ĐẦU RA)</text>
+          <text x="460" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#09090b">BẢN ĐỒ 5 DÒNG AI MODEL PHỔ BIẾN (ĐẦU VÀO, DÒNG MÔ HÌNH VÀ ĐẦU RA)</text>
 
           <!-- Row 1: LLM -->
-          <rect x="18" y="42" width="180" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
-          <text x="108" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Đầu vào: Văn bản, mã</text>
-          <text x="108" y="88" text-anchor="middle" font-size="10.5" fill="#475569">Prompt, tài liệu, email</text>
-          <line x1="198" y1="75" x2="220" y2="75" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="226" y="42" width="256" height="66" rx="10" fill="#2563eb" />
+          <rect x="18" y="42" width="180" height="66" rx="10" fill="#fafafa" stroke="#a1a1aa" stroke-width="1.6" />
+          <text x="108" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Đầu vào: Văn bản, mã</text>
+          <text x="108" y="88" text-anchor="middle" font-size="10.5" fill="#52525b">Prompt, tài liệu, email</text>
+          <line x1="198" y1="75" x2="220" y2="75" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="42" width="256" height="66" rx="10" fill="#18181b" />
           <text x="354" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">1. Mô hình ngôn ngữ (LLM)</text>
-          <text x="354" y="88" text-anchor="middle" font-size="10.8" fill="#dbeafe">Hiểu ngôn ngữ, suy luận và sinh chữ</text>
-          <line x1="482" y1="75" x2="504" y2="75" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="510" y="42" width="392" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="526" y="65" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Văn bản, phân tích, mã nguồn</text>
-          <text x="526" y="83" font-size="10.8" fill="#475569">Ví dụ: Tóm tắt báo cáo, dịch thuật, viết mã nguồn,</text>
-          <text x="526" y="98" font-size="10.8" fill="#475569">soạn email và lập kế hoạch công việc.</text>
+          <text x="354" y="88" text-anchor="middle" font-size="10.8" fill="#d4d4d8">Hiểu ngôn ngữ, suy luận và sinh chữ</text>
+          <line x1="482" y1="75" x2="504" y2="75" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="42" width="392" height="66" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="526" y="65" font-size="11.5" font-weight="700" fill="#09090b">Đầu ra: Văn bản, phân tích, mã nguồn</text>
+          <text x="526" y="83" font-size="10.8" fill="#52525b">Ví dụ: Tóm tắt báo cáo, dịch thuật, viết mã nguồn,</text>
+          <text x="526" y="98" font-size="10.8" fill="#52525b">soạn email và lập kế hoạch công việc.</text>
 
           <!-- Row 2: Vision (2 branches) -->
-          <rect x="18" y="120" width="180" height="70" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.6" />
+          <rect x="18" y="120" width="180" height="70" rx="10" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1.6" />
           <text x="108" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Đầu vào: Ảnh kèm chữ</text>
-          <text x="108" y="167" text-anchor="middle" font-size="10.5" fill="#475569">hoặc câu mô tả (tạo ảnh)</text>
-          <line x1="198" y1="155" x2="220" y2="155" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="226" y="120" width="256" height="70" rx="10" fill="#7c3aed" />
+          <text x="108" y="167" text-anchor="middle" font-size="10.5" fill="#52525b">hoặc câu mô tả (tạo ảnh)</text>
+          <line x1="198" y1="155" x2="220" y2="155" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="120" width="256" height="70" rx="10" fill="#27272a" />
           <text x="354" y="143" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">2. Mô hình thị giác (2 nhánh)</text>
-          <text x="354" y="161" text-anchor="middle" font-size="10.6" fill="#ede9fe">VLM (nhìn ảnh, hiểu ra chữ) khác hẳn</text>
-          <text x="354" y="177" text-anchor="middle" font-size="10.6" fill="#ede9fe">Image Generation (vẽ ảnh mới từ chữ)</text>
-          <line x1="482" y1="155" x2="504" y2="155" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="510" y="120" width="392" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="526" y="143" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Phân tích chữ (VLM) hoặc Ảnh mới</text>
-          <text x="526" y="161" font-size="10.8" fill="#475569">VLM đọc hóa đơn, biểu đồ; còn Image Generation</text>
-          <text x="526" y="177" font-size="10.8" fill="#475569">tạo banner, minh họa và chỉnh sửa ảnh sản phẩm.</text>
+          <text x="354" y="161" text-anchor="middle" font-size="10.6" fill="#f4f4f5">VLM (nhìn ảnh, hiểu ra chữ) khác hẳn</text>
+          <text x="354" y="177" text-anchor="middle" font-size="10.6" fill="#f4f4f5">Image Generation (vẽ ảnh mới từ chữ)</text>
+          <line x1="482" y1="155" x2="504" y2="155" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="120" width="392" height="70" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="526" y="143" font-size="11.5" font-weight="700" fill="#09090b">Đầu ra: Phân tích chữ (VLM) hoặc Ảnh mới</text>
+          <text x="526" y="161" font-size="10.8" fill="#52525b">VLM đọc hóa đơn, biểu đồ; còn Image Generation</text>
+          <text x="526" y="177" font-size="10.8" fill="#52525b">tạo banner, minh họa và chỉnh sửa ảnh sản phẩm.</text>
 
           <!-- Row 3: Audio / Speech -->
-          <rect x="18" y="202" width="180" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6" />
-          <text x="108" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Đầu vào: Giọng nói, chữ</text>
-          <text x="108" y="249" text-anchor="middle" font-size="10.5" fill="#475569">Tệp ghi âm, micro, kịch bản</text>
-          <line x1="198" y1="236" x2="220" y2="236" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="226" y="202" width="256" height="68" rx="10" fill="#d97706" />
+          <rect x="18" y="202" width="180" height="68" rx="10" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1.6" />
+          <text x="108" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#27272a">Đầu vào: Giọng nói, chữ</text>
+          <text x="108" y="249" text-anchor="middle" font-size="10.5" fill="#52525b">Tệp ghi âm, micro, kịch bản</text>
+          <line x1="198" y1="236" x2="220" y2="236" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="202" width="256" height="68" rx="10" fill="#27272a" />
           <text x="354" y="225" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">3. Âm thanh &amp; Giọng nói</text>
-          <text x="354" y="243" text-anchor="middle" font-size="10.6" fill="#fef3c7">STT (nghe ra chữ), TTS (chữ ra giọng)</text>
-          <text x="354" y="259" text-anchor="middle" font-size="10.6" fill="#fef3c7">và đối thoại trực tiếp bằng giọng nói</text>
-          <line x1="482" y1="236" x2="504" y2="236" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="510" y="202" width="392" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="526" y="225" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Bản chép lời hoặc Giọng đọc tự nhiên</text>
-          <text x="526" y="243" font-size="10.8" fill="#475569">Ví dụ: Chép biên bản cuộc họp, lồng tiếng video,</text>
-          <text x="526" y="259" font-size="10.8" fill="#475569">trợ lý tổng đài trả lời khách hàng qua điện thoại.</text>
+          <text x="354" y="243" text-anchor="middle" font-size="10.6" fill="#f4f4f5">STT (nghe ra chữ), TTS (chữ ra giọng)</text>
+          <text x="354" y="259" text-anchor="middle" font-size="10.6" fill="#f4f4f5">và đối thoại trực tiếp bằng giọng nói</text>
+          <line x1="482" y1="236" x2="504" y2="236" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="202" width="392" height="68" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="526" y="225" font-size="11.5" font-weight="700" fill="#09090b">Đầu ra: Bản chép lời hoặc Giọng đọc tự nhiên</text>
+          <text x="526" y="243" font-size="10.8" fill="#52525b">Ví dụ: Chép biên bản cuộc họp, lồng tiếng video,</text>
+          <text x="526" y="259" font-size="10.8" fill="#52525b">trợ lý tổng đài trả lời khách hàng qua điện thoại.</text>
 
           <!-- Row 4: Native Multimodal -->
-          <rect x="18" y="282" width="180" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6" />
-          <text x="108" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Đầu vào: Chữ, ảnh,</text>
-          <text x="108" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">âm thanh và video</text>
-          <line x1="198" y1="315" x2="220" y2="315" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="226" y="282" width="256" height="66" rx="10" fill="#15803d" />
+          <rect x="18" y="282" width="180" height="66" rx="10" fill="#fafafa" stroke="#a1a1aa" stroke-width="1.6" />
+          <text x="108" y="308" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Đầu vào: Chữ, ảnh,</text>
+          <text x="108" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">âm thanh và video</text>
+          <line x1="198" y1="315" x2="220" y2="315" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="282" width="256" height="66" rx="10" fill="#18181b" />
           <text x="354" y="308" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">4. Đa phương thức bản địa</text>
-          <text x="354" y="328" text-anchor="middle" font-size="10.6" fill="#dcfce7">Native Multimodal (hiểu chung trong 1 não)</text>
-          <line x1="482" y1="315" x2="504" y2="315" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="510" y="282" width="392" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="526" y="305" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Phản hồi đa phương thức liền mạch</text>
-          <text x="526" y="323" font-size="10.8" fill="#475569">Ví dụ: Xem trực tiếp video bài giảng kèm giọng nói</text>
-          <text x="526" y="338" font-size="10.8" fill="#475569">rồi tóm tắt và phân tích ngay mà không qua bước trung gian.</text>
+          <text x="354" y="328" text-anchor="middle" font-size="10.6" fill="#d4d4d8">Native Multimodal (hiểu chung trong 1 não)</text>
+          <line x1="482" y1="315" x2="504" y2="315" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="282" width="392" height="66" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="526" y="305" font-size="11.5" font-weight="700" fill="#09090b">Đầu ra: Phản hồi đa phương thức liền mạch</text>
+          <text x="526" y="323" font-size="10.8" fill="#52525b">Ví dụ: Xem trực tiếp video bài giảng kèm giọng nói</text>
+          <text x="526" y="338" font-size="10.8" fill="#52525b">rồi tóm tắt và phân tích ngay mà không qua bước trung gian.</text>
 
           <!-- Row 5: Embedding Model -->
-          <rect x="18" y="360" width="180" height="68" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.6" />
-          <text x="108" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">Đầu vào: Đoạn văn,</text>
-          <text x="108" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">tài liệu hoặc câu hỏi</text>
-          <line x1="198" y1="394" x2="220" y2="394" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="226" y="360" width="256" height="68" rx="10" fill="#0284c7" />
+          <rect x="18" y="360" width="180" height="68" rx="10" fill="#fafafa" stroke="#a1a1aa" stroke-width="1.6" />
+          <text x="108" y="387" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Đầu vào: Đoạn văn,</text>
+          <text x="108" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">tài liệu hoặc câu hỏi</text>
+          <line x1="198" y1="394" x2="220" y2="394" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="226" y="360" width="256" height="68" rx="10" fill="#27272a" />
           <text x="354" y="387" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">5. Mô hình nhúng (Embedding)</text>
-          <text x="354" y="407" text-anchor="middle" font-size="10.6" fill="#e0f2fe">Biến ngữ nghĩa thành tọa độ số (Vector)</text>
-          <line x1="482" y1="394" x2="504" y2="394" stroke="#64748b" stroke-width="2" marker-end="url(#arr-m5)" />
-          <rect x="510" y="360" width="392" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="526" y="383" font-size="11.5" font-weight="700" fill="#0f172a">Đầu ra: Chuỗi tọa độ [0.12, -0.84, 0.45, ...]</text>
-          <text x="526" y="401" font-size="10.8" fill="#475569">Không dùng để trò chuyện! Dùng tìm kiếm theo ý nghĩa</text>
-          <text x="526" y="417" font-size="10.8" fill="#475569">(Semantic Search) làm nền tảng cho kỹ thuật RAG.</text>
+          <text x="354" y="407" text-anchor="middle" font-size="10.6" fill="#f4f4f5">Biến ngữ nghĩa thành tọa độ số (Vector)</text>
+          <line x1="482" y1="394" x2="504" y2="394" stroke="#52525b" stroke-width="2" marker-end="url(#arr-m5)" />
+          <rect x="510" y="360" width="392" height="68" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="526" y="383" font-size="11.5" font-weight="700" fill="#09090b">Đầu ra: Chuỗi tọa độ [0.12, -0.84, 0.45, ...]</text>
+          <text x="526" y="401" font-size="10.8" fill="#52525b">Không dùng để trò chuyện! Dùng tìm kiếm theo ý nghĩa</text>
+          <text x="526" y="417" font-size="10.8" fill="#52525b">(Semantic Search) làm nền tảng cho kỹ thuật RAG.</text>
         </svg>
         <div class="visual-caption">Chọn đúng dòng mô hình theo đúng dạng dữ liệu đầu vào giúp bài toán giải quyết nhanh, chính xác và tiết kiệm hơn gấp nhiều lần.</div>
       </div>
@@ -669,93 +669,73 @@
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy tự diễn đạt lại bằng lời của mình trước khi mở từng mục để đối chiếu phần tóm tắt và mẹo ghi nhớ.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích 4 trụ cột huấn luyện AI Model và sự khác nhau giữa Pre-training với Post-training</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Để huấn luyện một AI Model hiện đại cần đủ bốn trụ cột gồm dữ liệu sạch (Data), hàng chục nghìn chip tính toán chuyên dụng như GPU hoặc TPU (Compute), thuật toán cùng đội ngũ nghiên cứu (Algorithms &amp; Talent), và điện năng cùng hạ tầng làm mát, mạng quang (Energy &amp; Infrastructure). Giai đoạn <strong>Pre-training</strong> nạp tri thức nền từ hàng nghìn tỷ token để tạo ra <em>Base Model</em>, sau đó giai đoạn <strong>Post-training</strong> (gồm tinh chỉnh SFT, học tăng cường từ phản hồi con người RLHF và huấn luyện suy luận Reasoning RL) rèn Base Model thành trợ lý biết nghe chỉ dẫn, an toàn và biết suy luận nhiều bước.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy nhớ bốn chữ cái <strong>D-C-A-E</strong> ứng với Data, Compute, Algorithms và Energy. Pre-training giống như đọc hết thư viện để thành học giả thô, còn Post-training giống như đào tạo nghề để trở thành cộng sự biết lắng nghe và biết suy luận.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích 6 nguồn dữ liệu huấn luyện chính của các AI Model hiện đại</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Sáu nguồn dữ liệu bổ trợ cho nhau gồm web công khai đã lọc rác, sách cùng mã nguồn và bài báo khoa học giàu tính logic, dữ liệu mua bản quyền từ đối tác xuất bản, dữ liệu tổng hợp có kiểm chứng (Synthetic Data), dữ liệu phản hồi và chấm điểm của chuyên gia cho giai đoạn hậu huấn luyện, và dữ liệu từ nền tảng độc quyền của từng hệ sinh thái.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Web mở mang lại độ rộng kiến thức, sách và mã nguồn tạo độ sâu tư duy logic, dữ liệu tổng hợp cùng chuyên gia nâng trần suy luận và sự tinh tế, còn dữ liệu cấp phép cùng dữ liệu nền tảng tạo lợi thế khác biệt khó sao chép.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích lợi thế cạnh tranh đặc thù của các hãng AI hàng đầu hiện nay</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Google tự chủ chip TPU, dữ liệu Search cùng YouTube và kênh phân phối Workspace, Android. OpenAI nắm vòng lặp người dùng ChatGPT khổng lồ cùng hạ tầng hợp tác với Microsoft Azure và NVIDIA. Anthropic theo chiến lược đa chip (Trainium, TPU, GPU) và tập trung sâu vào lập trình, AI Agent cùng an toàn. Meta đẩy mạnh chiến lược mở trọng số (open-weights) với dòng Llama cùng cụm GPU lớn. xAI khai thác tin tức thời gian thực từ nền tảng X và siêu cụm Colossus. Còn DeepSeek tạo đột phá bằng tối ưu thuật toán, kiến trúc MoE, chi phí rất thấp và mở trọng số.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy gắn cho mỗi hãng một dấu ấn riêng: Google là chip TPU và hệ sinh thái tỷ người dùng; OpenAI là vòng lặp sản phẩm ChatGPT; Anthropic là lập trình, Agent và đa đám mây; Meta là trọng số mở quy mô lớn; xAI là tin tức thời gian thực trên X; còn DeepSeek là hiệu quả thuật toán với chi phí siêu thấp.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích các thuật ngữ Performance &amp; Pricing để tự đọc tin ra mắt model</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Giá API được tính theo đô-la trên mỗi một triệu token, trong đó Output Tokens thường đắt gấp ba đến năm lần Input Tokens, còn Prompt Caching (Cached Input) giảm 50% đến 90% chi phí cho phần mở đầu lặp lại. TTFT là thời gian chờ tới chữ đầu tiên, còn Throughput là tốc độ xuất chữ liên tục. Thinking Tokens trong chế độ suy luận sâu vẫn tính phí như Output và kéo dài độ trễ. Các bài kiểm tra chuẩn như SWE-bench, GPQA Diamond hay Chatbot Arena là tham khảo ban đầu, không thay thế kiểm thử trên bài toán thực tế.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ẩn dụ nhà hàng:</strong> TTFT là thời gian chờ món đầu tiên bưng ra bàn; Throughput là tốc độ dọn các món tiếp theo; Cached Input là khách quen gọi lại thực đơn cũ nên bếp không phải sơ chế lại từ đầu; còn Thinking Tokens là công sức đầu bếp nghĩ công thức trước khi mang món ra.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích Total Parameters vs Active Parameters giữa Dense Model và MoE</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Dense Model kích hoạt 100% tham số cho mọi token nên Total Parameters bằng Active Parameters, khiến mô hình càng lớn càng chậm và đắt. Ngược lại, kiến trúc Mixture of Experts (MoE) dùng một Router để chỉ kích hoạt một vài chuyên gia phù hợp nhất cho từng token, nhờ vậy giữ được kho kiến thức của Total Parameters nhưng tốc độ và chi phí tính toán lại gần với Active Parameters (dù vẫn cần đủ bộ nhớ VRAM để nạp sẵn toàn bộ chuyên gia).</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo ẩn dụ bệnh viện:</strong> Total Parameters giống như tổng số bác sĩ trong bệnh viện (quyết định độ rộng chuyên môn và diện tích phòng ốc hay VRAM cần có), còn Active Parameters là số bác sĩ trực tiếp ngồi khám cho một bệnh nhân (quyết định tốc độ và chi phí mỗi lượt).</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích sự khác nhau giữa 5 dòng AI Model phổ biến hiện nay</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> LLM chuyên xử lý văn bản và suy luận; Vision Model tách làm hai nhánh ngược chiều là VLM (nhìn ảnh hiểu nghĩa ra chữ) và Image Generation (vẽ ảnh mới từ chữ); Audio và Speech Model đảm nhiệm nghe thành chữ (STT), đọc chữ thành giọng (TTS) và đối thoại thoại trực tiếp; Native Multimodal hiểu chung văn bản, ảnh, âm thanh và video ngay trong một mô hình thống nhất; còn Embedding Model chuyển ý nghĩa văn bản thành tọa độ vector số để tìm kiếm theo nghĩa (Semantic Search) và làm nền cho kỹ thuật RAG.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh theo công việc:</strong> Viết lách và suy luận dùng LLM; đọc hóa đơn và biểu đồ dùng VLM; vẽ ảnh minh họa dùng Image Generation; chép biên bản họp hoặc lồng tiếng dùng Audio; xem video kèm giọng nói liền mạch dùng Native Multimodal; còn tìm tài liệu đúng ý nghĩa trong kho lớn dùng Embedding Model.</div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết AI MODEL">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Dữ liệu và Kiến trúc</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Hàng nghìn tỷ từ và thiết kế mạng nơ-ron</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Phần cứng và Kỹ thuật</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Cụm chip tính toán và tinh chỉnh hậu kỳ</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Hai chặng huấn luyện</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">Học nền rộng rồi tinh chỉnh theo hội thoại</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Bốn trụ cột huấn luyện</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 364, 198 364 L 18 364" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="357" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Giá theo triệu token</text>
+<text x="192" y="378" text-anchor="end" font-size="10.6" fill="#57534e">Đầu ra thường đắt gấp 3 đến 5 lần đầu vào</text>
+<path d="M 276 418 C 242 418, 236 418, 198 418 L 18 418" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="411" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Độ trễ phản hồi đầu</text>
+<text x="192" y="432" text-anchor="end" font-size="10.6" fill="#57534e">Thời gian chờ chữ đầu tiên xuất hiện</text>
+<path d="M 276 418 C 242 418, 236 472, 198 472 L 18 472" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="465" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Tốc độ sinh chữ</text>
+<text x="192" y="486" text-anchor="end" font-size="10.6" fill="#57534e">Số token in ra mỗi giây quyết định độ mượt</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Thông số và Chi phí</text>
+<path d="M 550 264 C 608 264, 616 132, 684 132" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 132 C 718 132, 724 78, 760 78 L 942 78" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="71" font-size="11.8" font-weight="600" fill="#14532d">Mô hình đặc (Dense)</text>
+<text x="766" y="92" font-size="10.6" fill="#57534e">Mọi trọng số đều chạy cho từng token</text>
+<path d="M 684 132 C 718 132, 724 132, 760 132 L 942 132" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="125" font-size="11.8" font-weight="600" fill="#14532d">Hỗn hợp chuyên gia</text>
+<text x="766" y="146" font-size="10.6" fill="#57534e">Chỉ bật một phần nhỏ tham số liên quan</text>
+<path d="M 684 132 C 718 132, 724 186, 760 186 L 942 186" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="179" font-size="11.8" font-weight="600" fill="#14532d">Lợi ích thực tế</text>
+<text x="766" y="200" font-size="10.6" fill="#57534e">Giữ kiến thức rộng nhưng chạy nhanh và rẻ</text>
+<rect x="612" y="115" width="144" height="34" rx="17" fill="#15803d" />
+<text x="684" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kiến trúc mô hình</text>
+<path d="M 550 296 C 608 296, 616 418, 684 418" fill="none" stroke="#7e22ce" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 418 C 718 418, 724 364, 760 364 L 942 364" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="357" font-size="11.8" font-weight="600" fill="#581c87">Văn bản và Suy luận</text>
+<text x="766" y="378" font-size="10.6" fill="#57534e">Trò chuyện nhanh hoặc nghĩ sâu nhiều bước</text>
+<path d="M 684 418 C 718 418, 724 418, 760 418 L 942 418" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="411" font-size="11.8" font-weight="600" fill="#581c87">Đa phương thức bản địa</text>
+<text x="766" y="432" font-size="10.6" fill="#57534e">Hiểu thẳng ảnh, âm thanh, video trong một não</text>
+<path d="M 684 418 C 718 418, 724 472, 760 472 L 942 472" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="465" font-size="11.8" font-weight="600" fill="#581c87">Mô hình nhúng vector</text>
+<text x="766" y="486" font-size="10.6" fill="#57534e">Tìm kiếm tài liệu theo ý nghĩa, không để chat</text>
+<rect x="612" y="401" width="144" height="34" rx="17" fill="#7e22ce" />
+<text x="684" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Năm dòng mô hình</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">AI MODEL</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Đi sâu Bài 03</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (16 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/16 • Đã trả lời: 0/16</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -789,72 +769,6 @@
         ]
       },
       {
-        question: "Sự khác biệt cơ bản nhất giữa giai đoạn Pre-training và Post-training là gì?",
-        correct: 2,
-        options: [
-          {
-            text: "Pre-training dùng để dạy AI vẽ ảnh, còn Post-training dùng để dạy AI viết tiếng Việt.",
-            explanation: "Cả hai giai đoạn đều áp dụng cho quá trình hình thành năng lực ngôn ngữ và đa phương thức, không phân chia theo kiểu ảnh và tiếng Việt."
-          },
-          {
-            text: "Pre-training diễn ra trên máy tính của người dùng, còn Post-training diễn ra trên máy chủ của hãng.",
-            explanation: "Cả Pre-training và Post-training đều do nhà phát triển mô hình thực hiện trên hạ tầng máy chủ trước khi phát hành sản phẩm cho người dùng."
-          },
-          {
-            text: "Pre-training giúp Base Model nạp tri thức nền và quy luật ngôn ngữ từ hàng nghìn tỷ token; Post-training rèn Base Model thành trợ lý biết làm theo chỉ dẫn, an toàn và biết suy luận.",
-            explanation: "Pre-training tạo ra kho tri thức thô (Base Model), còn Post-training (SFT, RLHF và Reasoning RL) định hình cách giao tiếp, tính hữu ích, độ an toàn và năng lực suy luận nhiều bước."
-          },
-          {
-            text: "Post-training tốn nhiều điện năng và thời gian gấp 100 lần so với Pre-training.",
-            explanation: "Ngược lại, Pre-training trên hàng nghìn tỷ token thường chiếm phần lớn tổng ngân sách tính toán ban đầu (dù Reasoning RL hiện nay đang ngày càng được đầu tư mạnh hơn)."
-          }
-        ]
-      },
-      {
-        question: "Nếu bạn tương tác trực tiếp với một Base Model (vừa xong Pre-training, chưa qua Post-training) bằng câu hỏi 'Liệt kê 3 thành phố lớn của Nhật Bản', điều gì rất dễ xảy ra?",
-        correct: 0,
-        options: [
-          {
-            text: "Mô hình có thể tự viết tiếp các câu hỏi tương tự như 'Liệt kê 3 thành phố lớn của Hàn Quốc. Liệt kê 3 thành phố lớn của Pháp...' thay vì trả lời trực tiếp như một trợ lý.",
-            explanation: "Vì Base Model chỉ được huấn luyện để đoán văn bản tiếp theo có xác suất cao nhất (như nối tiếp một danh sách đề kiểm tra), nó chưa qua SFT và RLHF để hiểu vai trò trợ lý hỏi đáp."
-          },
-          {
-            text: "Mô hình hoàn toàn không biết nước Nhật Bản tồn tại vì chưa học kiến thức địa lý.",
-            explanation: "Kiến thức địa lý và tri thức thế giới đã được nạp rất đầy đủ ngay trong giai đoạn Pre-training."
-          },
-          {
-            text: "Mô hình sẽ tự động mở trình duyệt web để tìm kiếm Wikipedia.",
-            explanation: "Base Model chỉ dự đoán token tiếp theo; khả năng dùng công cụ tìm kiếm đòi hỏi Post-training và lớp phần mềm bao quanh (Harness) hỗ trợ."
-          },
-          {
-            text: "Mô hình sẽ từ chối trả lời vì cho rằng câu hỏi vi phạm chính sách an toàn.",
-            explanation: "Các quy tắc từ chối và căn chỉnh an toàn chủ yếu được hình thành ở giai đoạn Post-training (RLHF), không phải ở Base Model."
-          }
-        ]
-      },
-      {
-        question: "Vì sao các phòng thí nghiệm AI hiện nay đầu tư rất mạnh vào dữ liệu tổng hợp (Synthetic Data) có kiểm chứng?",
-        correct: 3,
-        options: [
-          {
-            text: "Vì dữ liệu tổng hợp không cần kiểm lọc gì cả, cứ sinh ra bao nhiêu là đưa vào huấn luyện bấy nhiêu.",
-            explanation: "Nếu đưa dữ liệu tổng hợp không kiểm lọc vào huấn luyện lặp đi lặp lại sẽ dễ gây thoái hóa chất lượng (model collapse); khâu kiểm chứng mới là chìa khóa."
-          },
-          {
-            text: "Vì dữ liệu tổng hợp hoàn toàn thay thế được nhu cầu sử dụng GPU và điện năng.",
-            explanation: "Tạo và huấn luyện trên dữ liệu tổng hợp vẫn cần rất nhiều năng lực tính toán từ GPU hoặc TPU."
-          },
-          {
-            text: "Vì văn bản do con người viết trên sách báo hoàn toàn không còn giá trị gì với AI nữa.",
-            explanation: "Dữ liệu chất lượng cao do con người viết vẫn là nền móng không thể thay thế để AI học ngôn ngữ tự nhiên và tri thức thế giới."
-          },
-          {
-            text: "Vì nguồn văn bản chất lượng cao có sẵn trên web mở dần chạm trần, còn Synthetic Data có kiểm chứng (như bài toán hay mã nguồn có lời giải đúng) giúp mở rộng quy mô rèn suy luận.",
-            explanation: "Khi dữ liệu công khai chất lượng cao bị hữu hạn, việc tạo thêm hàng triệu ví dụ suy luận có kiểm tra đúng sai tự động giúp nâng trần thông minh của mô hình rõ rệt."
-          }
-        ]
-      },
-      {
         question: "Nguồn dữ liệu nào đóng vai trò đặc biệt quan trọng trong việc rèn tư duy cấu trúc và năng lực suy luận logic chặt chẽ cho AI Model?",
         correct: 1,
         options: [
@@ -873,72 +787,6 @@
           {
             text: "Các tệp ảnh độ phân giải thấp không có mô tả đi kèm.",
             explanation: "Ảnh không có ngữ cảnh văn bản không giúp rèn lập luận logic bằng ngôn ngữ."
-          }
-        ]
-      },
-      {
-        question: "Lợi thế phần cứng đặc trưng nhất giúp Google tạo ra khác biệt dài hạn trong cuộc đua AI so với nhiều đối thủ là gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Tự thiết kế dòng chip AI chuyên dụng (TPU) qua nhiều thế hệ, giúp tự chủ hạ tầng và tối ưu chi phí vận hành ở quy mô lớn.",
-            explanation: "Trong khi phần lớn đối thủ phụ thuộc lớn vào nguồn cung và biên lợi nhuận chip của NVIDIA, Google chủ động được toàn bộ chuỗi từ chip TPU đến trung tâm dữ liệu và phần mềm."
-          },
-          {
-            text: "Google không sử dụng bất kỳ trung tâm dữ liệu nào mà huấn luyện Gemini trên điện thoại người dùng.",
-            explanation: "Huấn luyện các mô hình tiên phong như Gemini đòi hỏi siêu cụm TPU khổng lồ trong các trung tâm dữ liệu của Google."
-          },
-          {
-            text: "Google là công ty duy nhất trên thế giới được phép mua chip của NVIDIA.",
-            explanation: "NVIDIA bán chip cho rất nhiều công ty như Microsoft, OpenAI, Meta, xAI và AWS; lợi thế riêng của Google là tự phát triển chip TPU song song."
-          },
-          {
-            text: "Google chỉ huấn luyện mô hình bằng văn bản Wikipedia để tiết kiệm chi phí lưu trữ.",
-            explanation: "Ngược lại, Google tận dụng lợi thế dữ liệu đa phương thức khổng lồ từ Search, YouTube và hệ sinh thái sản phẩm rộng lớn."
-          }
-        ]
-      },
-      {
-        question: "Điểm nổi bật trong chiến lược cạnh tranh của DeepSeek gây chú ý mạnh trên toàn thị trường AI là gì?",
-        correct: 2,
-        options: [
-          {
-            text: "Độc quyền dữ liệu video lớn nhất thế giới từ một nền tảng chia sẻ video tỷ người dùng.",
-            explanation: "Đó là lợi thế của Google với nền tảng YouTube, không phải của DeepSeek."
-          },
-          {
-            text: "Đóng kín hoàn toàn trọng số và bán API với mức giá cao nhất thị trường.",
-            explanation: "Ngược lại hoàn toàn: DeepSeek công bố mở trọng số (open-weights) và định giá API cực kỳ thấp."
-          },
-          {
-            text: "Đột phá về hiệu quả thuật toán, kiến trúc MoE và tối ưu hệ thống giúp đạt chất lượng cao với chi phí huấn luyện và suy luận thấp, kết hợp chiến lược open-weights.",
-            explanation: "DeepSeek cho thấy tối ưu sâu ở tầng thuật toán và kỹ thuật hệ thống có thể giảm mạnh chi phí tính toán, đồng thời mở trọng số tạo áp lực cạnh tranh toàn ngành."
-          },
-          {
-            text: "Sở hữu nền tảng mạng xã hội X để lấy tin tức thời gian thực.",
-            explanation: "Lợi thế dữ liệu thời gian thực từ mạng xã hội X thuộc về xAI với dòng Grok."
-          }
-        ]
-      },
-      {
-        question: "So sánh chiến lược của Anthropic và Meta, nhận định nào sau đây là CHÍNH XÁC?",
-        correct: 3,
-        options: [
-          {
-            text: "Anthropic chỉ phát hành open-weights miễn phí, còn Meta chỉ bán API đóng kín.",
-            explanation: "Bị đảo ngược hoàn toàn: Meta dẫn đầu hướng mở trọng số (Llama), còn Anthropic cung cấp các mô hình thương mại (Claude) qua API và sản phẩm."
-          },
-          {
-            text: "Cả Anthropic và Meta đều chỉ dùng duy nhất một nhà cung cấp đám mây là Azure.",
-            explanation: "Anthropic theo chiến lược đa đám mây và đa chip (AWS Trainium, Google TPU và NVIDIA GPU), còn Meta tự xây dựng các cụm GPU riêng quy mô khổng lồ."
-          },
-          {
-            text: "Anthropic chỉ tập trung tạo ảnh nghệ thuật, không chú trọng lập trình hay doanh nghiệp.",
-            explanation: "Anthropic nổi tiếng hàng đầu về năng lực lập trình, AI Agent và ứng dụng tri thức doanh nghiệp."
-          },
-          {
-            text: "Anthropic theo chiến lược đa hạ tầng (Trainium, TPU, GPU) và tập trung sâu vào lập trình, AI Agent cùng an toàn; còn Meta đẩy mạnh open-weights (Llama) cùng cụm GPU lớn và hệ sinh thái mạng xã hội.",
-            explanation: "Đây là tóm tắt chính xác điểm khác biệt về hạ tầng và chiến lược thị trường của hai hãng."
           }
         ]
       },
@@ -965,50 +813,6 @@
         ]
       },
       {
-        question: "Công ty bạn xây một trợ lý hỏi đáp luôn gửi kèm quyển sổ tay quy định dài 40.000 tokens ở đầu mỗi yêu cầu, phục vụ 500 lượt hỏi mỗi ngày. Cơ chế nào giúp giảm chi phí đầu vào mạnh nhất (từ 50% đến 90%)?",
-        correct: 0,
-        options: [
-          {
-            text: "Prompt Caching (Cached Input Tokens) — giữ cố định phần sổ tay ở đầu để hệ thống tái sử dụng trạng thái đã tính thay vì đọc lại từ đầu.",
-            explanation: "Khi phần mở đầu dài lặp lại giống hệt nhau giữa các lượt gọi, Prompt Caching vừa giảm giá mạnh (thường từ 50% đến 90%) vừa cải thiện thời gian chờ chữ đầu tiên (TTFT)."
-          },
-          {
-            text: "Tăng Temperature lên 1.5 để mô hình tự bỏ qua phần sổ tay.",
-            explanation: "Temperature chỉ điều chỉnh độ ngẫu nhiên khi chọn từ đầu ra, không làm giảm số Input Tokens hay chi phí."
-          },
-          {
-            text: "Bật chế độ Extended Thinking cho mọi câu hỏi dù đơn giản nhất.",
-            explanation: "Bật Thinking Tokens làm tăng mạnh chi phí Output Tokens và độ trễ, đi ngược mục tiêu tiết kiệm."
-          },
-          {
-            text: "Đổi định dạng chữ trong sổ tay sang viết IN HOA toàn bộ.",
-            explanation: "Chữ in hoa không giúp giảm giá token, thậm chí đôi khi còn tốn nhiều token hơn với một số bộ cắt token."
-          }
-        ]
-      },
-      {
-        question: "Một ứng dụng trợ lý giọng nói gặp phàn nàn rằng: 'Sau khi tôi nói xong, phải chờ tận 6 giây mới nghe AI cất tiếng đầu tiên, dù sau đó AI nói rất nhanh và mượt.' Thông số nào đang là nút thắt cần cải thiện?",
-        correct: 2,
-        options: [
-          {
-            text: "Throughput (số token mỗi giây) quá thấp.",
-            explanation: "AI nói rất nhanh và mượt sau khi bắt đầu nghĩa là Throughput đang tốt; vấn đề nằm ở khoảng lặng trước chữ đầu tiên."
-          },
-          {
-            text: "Context Window quá nhỏ.",
-            explanation: "Không có dấu hiệu tràn bộ nhớ ngữ cảnh trong tình huống này; vấn đề là thời gian chờ khởi phát phản hồi."
-          },
-          {
-            text: "TTFT (Time to First Token) quá cao.",
-            explanation: "TTFT đo chính xác khoảng thời gian chờ từ khi kết thúc yêu cầu đến khi token đầu tiên xuất hiện, quyết định cảm giác nhanh hay bị khựng khi tương tác."
-          },
-          {
-            text: "Điểm GPQA Diamond quá thấp.",
-            explanation: "GPQA Diamond đo kiến thức khoa học bậc tiến sĩ, không đo độ trễ phản hồi của hệ thống."
-          }
-        ]
-      },
-      {
         question: "Điều gì cần lưu ý nhất về mặt chi phí và tốc độ khi sử dụng chế độ suy luận sâu (Extended Thinking) của một AI Model?",
         correct: 3,
         options: [
@@ -1027,72 +831,6 @@
           {
             text: "Thinking tokens thường được tính phí như Output tokens và làm tăng tổng độ trễ, nên cần cân nhắc bật khi gặp bài toán phức tạp thực sự xứng đáng.",
             explanation: "Một bài toán khó có thể sinh hàng nghìn thinking tokens; hiểu cơ chế tính phí này giúp kiểm soát ngân sách và tốc độ hiệu quả."
-          }
-        ]
-      },
-      {
-        question: "Trong một mô hình Mixture of Experts (MoE) có thông số 'Total 400B parameters, Active 32B parameters', phát biểu nào sau đây là ĐÚNG?",
-        correct: 1,
-        options: [
-          {
-            text: "368 tỷ tham số còn lại bị hỏng nên mô hình không bao giờ dùng tới chúng.",
-            explanation: "Tất cả 400 tỷ tham số đều hoạt động bình thường; chỉ là với mỗi token cụ thể, Router chọn 32 tỷ tham số phù hợp nhất, còn token khác sẽ gọi sang chuyên gia khác."
-          },
-          {
-            text: "Mô hình lưu giữ kho tri thức rộng ở quy mô 400 tỷ tham số, nhưng mỗi token chỉ chạy tính toán qua 32 tỷ tham số được Router chọn nên nhanh và tiết kiệm hơn nhiều so với Dense 400 tỷ.",
-            explanation: "Đây chính là nguyên lý cốt lõi của MoE: tách dung lượng lưu tri thức (Total) khỏi chi phí tính toán trên mỗi token (Active)."
-          },
-          {
-            text: "Khi tự triển khai (self-host) trên máy chủ riêng, bạn chỉ cần lượng bộ nhớ VRAM đủ cho 32 tỷ tham số.",
-            explanation: "Bạn vẫn cần nạp toàn bộ 400 tỷ tham số vào bộ nhớ VRAM vì không thể biết trước token tiếp theo sẽ cần gọi chuyên gia nào."
-          },
-          {
-            text: "MoE luôn chậm gấp 10 lần Dense Model có cùng Total Parameters.",
-            explanation: "Ngược lại: cùng Total Parameters, MoE chạy nhanh và tốn ít phép tính hơn rất nhiều vì chỉ kích hoạt một phần nhỏ tham số cho mỗi token."
-          }
-        ]
-      },
-      {
-        question: "Nhiệm vụ của bộ phận Router trong kiến trúc Mixture of Experts (MoE) là gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Đọc từng token đi qua và quyết định kích hoạt một vài chuyên gia (Experts) phù hợp nhất để xử lý token đó.",
-            explanation: "Router đóng vai trò quầy điều phối, chọn đúng nhóm chuyên gia tối ưu cho từng token thay vì bật 100% mạng."
-          },
-          {
-            text: "Kết nối mạng Wi-Fi cho máy chủ để AI tải thêm dữ liệu từ Google.",
-            explanation: "Router trong MoE là một tầng mạng nơ-ron định tuyến bên trong kiến trúc mô hình, không phải thiết bị phát Wi-Fi."
-          },
-          {
-            text: "Tự động dịch toàn bộ câu hỏi của người dùng sang tiếng Anh trước khi trả lời.",
-            explanation: "Router không dịch ngôn ngữ; nó điều phối token tới các khối tham số chuyên môn bên trong mô hình."
-          },
-          {
-            text: "Cắt bớt câu trả lời khi vượt quá 100 từ để giảm chi phí cho người dùng.",
-            explanation: "Giới hạn độ dài đầu ra là tham số cấu hình độ dài tối đa, không phải nhiệm vụ của Router."
-          }
-        ]
-      },
-      {
-        question: "Một doanh nghiệp có 50.000 tài liệu quy trình nội bộ và muốn xây hệ thống tìm nhanh 5 đoạn văn bản đúng ý nghĩa nhất với câu hỏi của nhân viên (kể cả khi nhân viên dùng từ đồng nghĩa khác với văn bản gốc) rồi mới gửi 5 đoạn đó cho LLM tóm tắt. Dòng model nào là xương sống của bước tìm kiếm này?",
-        correct: 2,
-        options: [
-          {
-            text: "Image Generation Model (mô hình tạo ảnh).",
-            explanation: "Image Generation dùng để tạo hình ảnh mới từ mô tả chữ, không dùng để tìm kiếm văn bản."
-          },
-          {
-            text: "Text-to-Speech (TTS) Model.",
-            explanation: "TTS chỉ dùng để chuyển văn bản thành giọng đọc âm thanh."
-          },
-          {
-            text: "Embedding Model — chuyển văn bản và câu hỏi thành vector tọa độ để đo độ gần về mặt ngữ nghĩa.",
-            explanation: "Embedding Model nén ý nghĩa thành vector số sao cho các câu đồng nghĩa nằm gần nhau, tạo nên nền tảng của tìm kiếm theo ngữ nghĩa (Semantic Search) và kỹ thuật RAG."
-          },
-          {
-            text: "Đưa thẳng cả 50.000 tài liệu vào một câu prompt duy nhất cho LLM đọc lại ở mỗi câu hỏi.",
-            explanation: "50.000 tài liệu vượt xa Context Window và sẽ cực kỳ chậm, tốn kém; cần dùng Embedding Model để truy xuất trước vài đoạn liên quan nhất."
           }
         ]
       },

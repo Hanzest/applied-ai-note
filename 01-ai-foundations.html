@@ -6,7 +6,7 @@
   <title>Bài 01: Kiến thức nền — AI Model và Cơ chế từ Input đến Output</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="01">
@@ -27,8 +27,8 @@
       <a href="#sec-3">3. Input giống, Output khác</a>
       <a href="#sec-4">4. Cùng mục tiêu, kết quả lệch</a>
       <a href="#sec-5">5. Các lỗi thường gặp</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (14 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -97,25 +97,25 @@
       <div class="visual-box">
         <svg viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 4 lớp lồng nhau: AI, Machine Learning, Deep Learning và AI Model">
           <!-- Outer: AI -->
-          <rect x="20" y="16" width="840" height="358" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
-          <text x="44" y="46" font-size="15.5" font-weight="800" fill="#1d4ed8">Artificial Intelligence (AI — Trí tuệ nhân tạo)</text>
-          <text x="44" y="68" font-size="12.5" fill="#334155">Lĩnh vực rộng nhất: mọi hệ thống máy tính làm được việc cần trí thông minh (kể cả luật viết tay cố định).</text>
+          <rect x="20" y="16" width="840" height="358" rx="22" fill="#fafafa" stroke="#18181b" stroke-width="2" />
+          <text x="44" y="46" font-size="15.5" font-weight="800" fill="#09090b">Artificial Intelligence (AI — Trí tuệ nhân tạo)</text>
+          <text x="44" y="68" font-size="12.5" fill="#3f3f46">Lĩnh vực rộng nhất: mọi hệ thống máy tính làm được việc cần trí thông minh (kể cả luật viết tay cố định).</text>
 
           <!-- Machine Learning -->
-          <rect x="48" y="88" width="784" height="266" rx="18" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-          <text x="72" y="118" font-size="15" font-weight="800" fill="#4338ca">Machine Learning (ML — Học máy)</text>
-          <text x="72" y="140" font-size="12.5" fill="#334155">Thay vì lập trình từng quy tắc thủ công, máy tính tự rút ra quy luật từ hàng triệu dữ liệu mẫu.</text>
+          <rect x="48" y="88" width="784" height="266" rx="18" fill="#f4f4f5" stroke="#3f3f46" stroke-width="2" />
+          <text x="72" y="118" font-size="15" font-weight="800" fill="#18181b">Machine Learning (ML — Học máy)</text>
+          <text x="72" y="140" font-size="12.5" fill="#3f3f46">Thay vì lập trình từng quy tắc thủ công, máy tính tự rút ra quy luật từ hàng triệu dữ liệu mẫu.</text>
 
           <!-- Deep Learning -->
-          <rect x="76" y="160" width="728" height="174" rx="16" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
-          <text x="100" y="188" font-size="14.5" font-weight="800" fill="#6d28d9">Deep Learning (DL — Học sâu)</text>
-          <text x="100" y="210" font-size="12.5" fill="#334155">Nhánh Học máy dùng mạng nơ-ron nhiều tầng (Neural Networks) để học các quy luật</text>
-          <text x="100" y="229" font-size="12.5" fill="#334155">cực kỳ phức tạp như ngôn ngữ tự nhiên, giọng nói và hình ảnh.</text>
+          <rect x="76" y="160" width="728" height="174" rx="16" fill="#f4f4f5" stroke="#3f3f46" stroke-width="2" />
+          <text x="100" y="188" font-size="14.5" font-weight="800" fill="#18181b">Deep Learning (DL — Học sâu)</text>
+          <text x="100" y="210" font-size="12.5" fill="#3f3f46">Nhánh Học máy dùng mạng nơ-ron nhiều tầng (Neural Networks) để học các quy luật</text>
+          <text x="100" y="229" font-size="12.5" fill="#3f3f46">cực kỳ phức tạp như ngôn ngữ tự nhiên, giọng nói và hình ảnh.</text>
 
           <!-- AI Model / LLM -->
-          <rect x="104" y="246" width="672" height="72" rx="12" fill="#2563eb" />
+          <rect x="104" y="246" width="672" height="72" rx="12" fill="#18181b" />
           <text x="440" y="274" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">AI Model / Large Language Model (LLM — Ví dụ: GPT, Claude, Gemini)</text>
-          <text x="440" y="298" text-anchor="middle" font-size="12" fill="#dbeafe">Sản phẩm cụ thể sau khi huấn luyện xong: tập hợp hàng tỷ trọng số toán học đã tinh chỉnh.</text>
+          <text x="440" y="298" text-anchor="middle" font-size="12" fill="#d4d4d8">Sản phẩm cụ thể sau khi huấn luyện xong: tập hợp hàng tỷ trọng số toán học đã tinh chỉnh.</text>
         </svg>
         <div class="visual-caption">Bốn khái niệm lồng vào nhau từ rộng đến hẹp: AI Model chính là sản phẩm cụ thể đã học xong và sẵn sàng nhận yêu cầu của bạn.</div>
       </div>
@@ -144,93 +144,158 @@
         <svg viewBox="0 0 880 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình 4 bước từ Input đến Output của AI Model">
           <defs>
             <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
           </defs>
 
           <!-- Step 1 -->
-          <rect x="16" y="28" width="182" height="162" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
-          <text x="107" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">BƯỚC 1: ĐẦU VÀO</text>
-          <text x="107" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Prompt và Ngữ cảnh</text>
-          <rect x="30" y="92" width="154" height="82" rx="8" fill="#ffffff" stroke="#bfdbfe" />
-          <text x="42" y="116" font-size="11.5" fill="#334155">"Thủ đô của</text>
-          <text x="42" y="136" font-size="11.5" fill="#334155">Việt Nam là..."</text>
-          <text x="42" y="158" font-size="10.5" fill="#64748b">(kèm lịch sử trước đó)</text>
+          <rect x="16" y="28" width="182" height="162" rx="14" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <text x="107" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#09090b">BƯỚC 1: ĐẦU VÀO</text>
+          <text x="107" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#09090b">Prompt và Ngữ cảnh</text>
+          <rect x="30" y="92" width="154" height="82" rx="8" fill="#ffffff" stroke="#d4d4d8" />
+          <text x="42" y="116" font-size="11.5" fill="#3f3f46">"Thủ đô của</text>
+          <text x="42" y="136" font-size="11.5" fill="#3f3f46">Việt Nam là..."</text>
+          <text x="42" y="158" font-size="10.5" fill="#52525b">(kèm lịch sử trước đó)</text>
 
-          <line x1="200" y1="109" x2="226" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+          <line x1="200" y1="109" x2="226" y2="109" stroke="#52525b" stroke-width="2" marker-end="url(#arr1)" />
 
           <!-- Step 2 -->
-          <rect x="232" y="28" width="182" height="162" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
-          <text x="323" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">BƯỚC 2: CẮT MẢNH</text>
-          <text x="323" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Tokenization</text>
-          <rect x="246" y="96" width="72" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
-          <text x="282" y="114" text-anchor="middle" font-size="11" fill="#4c1d95">Thủ | 412</text>
-          <rect x="326" y="96" width="74" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
-          <text x="363" y="114" text-anchor="middle" font-size="11" fill="#4c1d95">đô | 891</text>
-          <rect x="246" y="134" width="72" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
-          <text x="282" y="152" text-anchor="middle" font-size="11" fill="#4c1d95">Việt | 109</text>
-          <rect x="326" y="134" width="74" height="28" rx="6" fill="#ede9fe" stroke="#a78bfa" />
-          <text x="363" y="152" text-anchor="middle" font-size="11" fill="#4c1d95">Nam | 754</text>
+          <rect x="232" y="28" width="182" height="162" rx="14" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2" />
+          <text x="323" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">BƯỚC 2: CẮT MẢNH</text>
+          <text x="323" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#09090b">Tokenization</text>
+          <rect x="246" y="96" width="72" height="28" rx="6" fill="#f4f4f5" stroke="#71717a" />
+          <text x="282" y="114" text-anchor="middle" font-size="11" fill="#18181b">Thủ | 412</text>
+          <rect x="326" y="96" width="74" height="28" rx="6" fill="#f4f4f5" stroke="#71717a" />
+          <text x="363" y="114" text-anchor="middle" font-size="11" fill="#18181b">đô | 891</text>
+          <rect x="246" y="134" width="72" height="28" rx="6" fill="#f4f4f5" stroke="#71717a" />
+          <text x="282" y="152" text-anchor="middle" font-size="11" fill="#18181b">Việt | 109</text>
+          <rect x="326" y="134" width="74" height="28" rx="6" fill="#f4f4f5" stroke="#71717a" />
+          <text x="363" y="152" text-anchor="middle" font-size="11" fill="#18181b">Nam | 754</text>
 
-          <line x1="416" y1="109" x2="442" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+          <line x1="416" y1="109" x2="442" y2="109" stroke="#52525b" stroke-width="2" marker-end="url(#arr1)" />
 
           <!-- Step 3 -->
-          <rect x="448" y="28" width="212" height="162" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" />
-          <text x="554" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">BƯỚC 3: TÍNH XÁC SUẤT</text>
-          <text x="554" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Dự đoán token kế tiếp</text>
+          <rect x="448" y="28" width="212" height="162" rx="14" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2" />
+          <text x="554" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">BƯỚC 3: TÍNH XÁC SUẤT</text>
+          <text x="554" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#09090b">Dự đoán token kế tiếp</text>
 
-          <text x="462" y="110" font-size="11" fill="#0f172a">Hà Nội</text>
-          <rect x="516" y="99" width="96" height="14" rx="4" fill="#22c55e" />
-          <text x="618" y="110" font-size="10.5" font-weight="700" fill="#15803d">94%</text>
+          <text x="462" y="110" font-size="11" fill="#09090b">Hà Nội</text>
+          <rect x="516" y="99" width="96" height="14" rx="4" fill="#18181b" />
+          <text x="618" y="110" font-size="10.5" font-weight="700" fill="#18181b">94%</text>
 
-          <text x="462" y="138" font-size="11" fill="#0f172a">thành</text>
-          <rect x="516" y="127" width="24" height="14" rx="4" fill="#f59e0b" />
-          <text x="546" y="138" font-size="10.5" fill="#92400e">4%</text>
+          <text x="462" y="138" font-size="11" fill="#09090b">thành</text>
+          <rect x="516" y="127" width="24" height="14" rx="4" fill="#52525b" />
+          <text x="546" y="138" font-size="10.5" fill="#27272a">4%</text>
 
-          <text x="462" y="166" font-size="11" fill="#0f172a">một</text>
-          <rect x="516" y="155" width="12" height="14" rx="4" fill="#94a3b8" />
-          <text x="534" y="166" font-size="10.5" fill="#64748b">1%</text>
+          <text x="462" y="166" font-size="11" fill="#09090b">một</text>
+          <rect x="516" y="155" width="12" height="14" rx="4" fill="#71717a" />
+          <text x="534" y="166" font-size="10.5" fill="#52525b">1%</text>
 
-          <line x1="662" y1="109" x2="688" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#arr1)" />
+          <line x1="662" y1="109" x2="688" y2="109" stroke="#52525b" stroke-width="2" marker-end="url(#arr1)" />
 
           <!-- Step 4 -->
-          <rect x="694" y="28" width="170" height="162" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
-          <text x="779" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">BƯỚC 4: ĐẦU RA</text>
-          <text x="779" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Ghép và Lặp lại</text>
-          <rect x="708" y="92" width="142" height="82" rx="8" fill="#ffffff" stroke="#bbf7d0" />
-          <text x="718" y="118" font-size="12" font-weight="700" fill="#14532d">"Hà Nội."</text>
-          <text x="718" y="140" font-size="10.5" fill="#475569">Ghép vào cuối câu,</text>
-          <text x="718" y="158" font-size="10.5" fill="#475569">đoán tiếp chữ sau!</text>
+          <rect x="694" y="28" width="170" height="162" rx="14" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <text x="779" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#18181b">BƯỚC 4: ĐẦU RA</text>
+          <text x="779" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#09090b">Ghép và Lặp lại</text>
+          <rect x="708" y="92" width="142" height="82" rx="8" fill="#ffffff" stroke="#d4d4d8" />
+          <text x="718" y="118" font-size="12" font-weight="700" fill="#18181b">"Hà Nội."</text>
+          <text x="718" y="140" font-size="10.5" fill="#52525b">Ghép vào cuối câu,</text>
+          <text x="718" y="158" font-size="10.5" fill="#52525b">đoán tiếp chữ sau!</text>
 
           <!-- Loopback arrow -->
-          <path d="M 779 190 L 779 242 L 554 242 L 554 196" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr1)" />
-          <text x="666" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Lặp từng token một cho đến khi gặp tín hiệu kết thúc (Stop Token)</text>
+          <path d="M 779 190 L 779 242 L 554 242 L 554 196" fill="none" stroke="#18181b" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr1)" />
+          <text x="666" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Lặp từng token một cho đến khi gặp tín hiệu kết thúc (Stop Token)</text>
         </svg>
         <div class="visual-caption">AI không viết sẵn cả bài rồi mới in ra một lần: nó dự đoán từng mảnh chữ một, ghép vào cuối câu rồi lặp lại liên tục.</div>
       </div>
 
-      <h3>Bước 1: Đưa toàn bộ dữ liệu vào Context Window (Khung ngữ cảnh)</h3>
+            <div class="process-steps">
+        <div class="process-step-row">
+          <div class="process-step-visual">
+            <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Bước 1: Mặt bàn Context Window">
+              <rect x="10" y="10" width="200" height="100" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="1.4" />
+              <text x="110" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b" font-family="JetBrains Mono, monospace">MẶT BÀN NGỮ CẢNH</text>
+              <rect x="22" y="36" width="176" height="20" rx="4" fill="#18181b" />
+              <text x="110" y="50" text-anchor="middle" font-size="10" fill="#ffffff">Chỉ dẫn nền (System Prompt)</text>
+              <rect x="22" y="61" width="176" height="19" rx="4" fill="#e4e4e7" />
+              <text x="110" y="74" text-anchor="middle" font-size="10" fill="#18181b">Lịch sử hội thoại và Tệp</text>
+              <rect x="22" y="84" width="176" height="19" rx="4" fill="#ffffff" stroke="#18181b" />
+              <text x="110" y="97" text-anchor="middle" font-size="10" font-weight="700" fill="#09090b">Câu bạn vừa gõ (Prompt)</text>
+            </svg>
+          </div>
+          <div class="process-step-text">
+            <h3>Bước 1: Đưa toàn bộ dữ liệu vào Context Window (Khung ngữ cảnh)</h3>
       <p>
         Trước khi trả lời, hệ thống gom tất cả thông tin liên quan lại thành một gói duy nhất. Gói này không chỉ chứa câu bạn vừa gõ, mà còn chứa cả lịch sử các lượt hỏi đáp trước đó trong cùng khung trò chuyện, tài liệu bạn đính kèm và một đoạn hướng dẫn nền do nhà phát triển cài sẵn gọi là <strong>System Prompt</strong> (chỉ dẫn hệ thống quy định vai trò và phong cách chung của AI).
       </p>
       <p>
         Toàn bộ gói thông tin đó phải nằm gọn trong một không gian có giới hạn dung lượng gọi là <strong>Context Window</strong> (khung ngữ cảnh). Bạn có thể tưởng tượng nó giống như mặt bàn làm việc của AI: tài liệu nào đặt trên mặt bàn thì AI mới nhìn thấy để trả lời; còn nếu mặt bàn quá chật khiến giấy tờ cũ bị đẩy rơi xuống đất, AI sẽ hoàn toàn quên chi tiết đó.
       </p>
-
-      <h3>Bước 2: Cắt văn bản thành các mảnh số (Tokenization)</h3>
+          </div>
+        </div>
+        <div class="process-step-row">
+          <div class="process-step-visual">
+            <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Bước 2: Cắt chữ thành Token">
+              <text x="110" y="26" text-anchor="middle" font-size="11" fill="#52525b">"Thủ đô Việt Nam"</text>
+              <line x1="110" y1="33" x2="110" y2="50" stroke="#18181b" stroke-width="1.4" />
+              <rect x="14" y="56" width="90" height="24" rx="5" fill="#ffffff" stroke="#18181b" />
+              <text x="59" y="72" text-anchor="middle" font-size="10.5" fill="#09090b" font-family="JetBrains Mono, monospace">Thủ : 412</text>
+              <rect x="114" y="56" width="92" height="24" rx="5" fill="#ffffff" stroke="#18181b" />
+              <text x="160" y="72" text-anchor="middle" font-size="10.5" fill="#09090b" font-family="JetBrains Mono, monospace">đô : 891</text>
+              <rect x="14" y="88" width="90" height="24" rx="5" fill="#e4e4e7" stroke="#52525b" />
+              <text x="59" y="104" text-anchor="middle" font-size="10.5" fill="#09090b" font-family="JetBrains Mono, monospace">Việt : 109</text>
+              <rect x="114" y="88" width="92" height="24" rx="5" fill="#e4e4e7" stroke="#52525b" />
+              <text x="160" y="104" text-anchor="middle" font-size="10.5" fill="#09090b" font-family="JetBrains Mono, monospace">Nam : 754</text>
+            </svg>
+          </div>
+          <div class="process-step-text">
+            <h3>Bước 2: Cắt văn bản thành các mảnh số (Tokenization)</h3>
       <p>
         Máy tính vốn không hiểu trực tiếp mặt chữ cái mà chỉ thực hiện được phép tính trên con số. Vì thế, bộ chuyển đổi gọi là <strong>Tokenizer</strong> sẽ cắt toàn bộ văn bản trong Context Window thành những mảnh nhỏ gọi là <strong>token</strong>, rồi đổi mỗi mảnh thành một mã số định danh. Với tiếng Anh, một từ ngắn thông thường tương đương khoảng một token; còn với tiếng Việt có dấu, một âm tiết có thể tốn từ một đến hai token tùy bộ cắt của từng hãng.
       </p>
-
-      <h3>Bước 3: Dự đoán xác suất cho token tiếp theo (Next-Token Prediction)</h3>
+          </div>
+        </div>
+        <div class="process-step-row">
+          <div class="process-step-visual">
+            <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Bước 3: Bảng xác suất cho từ tiếp theo">
+              <text x="14" y="24" font-size="10" font-weight="700" fill="#52525b" font-family="JetBrains Mono, monospace">SAU "...VIỆT NAM LÀ"</text>
+              <text x="14" y="50" font-size="11" font-weight="700" fill="#09090b">Hà Nội</text>
+              <rect x="66" y="39" width="112" height="14" rx="3" fill="#18181b" />
+              <text x="184" y="50" font-size="10.5" font-weight="700" fill="#09090b">94%</text>
+              <text x="14" y="76" font-size="11" fill="#52525b">thành</text>
+              <rect x="66" y="65" width="26" height="14" rx="3" fill="#71717a" />
+              <text x="98" y="76" font-size="10.5" fill="#52525b">4%</text>
+              <text x="14" y="102" font-size="11" fill="#71717a">một</text>
+              <rect x="66" y="91" width="12" height="14" rx="3" fill="#d4d4d8" />
+              <text x="84" y="102" font-size="10.5" fill="#71717a">1%</text>
+            </svg>
+          </div>
+          <div class="process-step-text">
+            <h3>Bước 3: Dự đoán xác suất cho token tiếp theo (Next-Token Prediction)</h3>
       <p>
         Chuỗi mã số vừa tạo được đưa đi qua hàng tỷ trọng số của AI Model. Kết quả của phép tính khổng lồ này không phải là một câu trả lời trọn vẹn, mà là một bảng xếp hạng xác suất cho hàng chục nghìn token có khả năng đứng kế tiếp. Chẳng hạn, sau cụm <em>"Thủ đô của Việt Nam là..."</em>, mô hình có thể tính ra xác suất cho <em>"Hà Nội"</em> là 94 phần trăm, <em>"thành"</em> là 4 phần trăm và <em>"một"</em> là 1 phần trăm.
       </p>
-
-      <h3>Bước 4: Chọn một token, ghép vào cuối rồi lặp lại (Generation Loop)</h3>
+          </div>
+        </div>
+        <div class="process-step-row">
+          <div class="process-step-visual">
+            <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Bước 4: Ghép chữ vào cuối và lặp lại">
+              <rect x="14" y="20" width="126" height="30" rx="5" fill="#ffffff" stroke="#71717a" />
+              <text x="77" y="39" text-anchor="middle" font-size="10.5" fill="#52525b">...Việt Nam là</text>
+              <rect x="144" y="20" width="62" height="30" rx="5" fill="#18181b" />
+              <text x="175" y="39" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Hà Nội</text>
+              <path d="M 175 54 L 175 84 L 46 84 L 46 54" fill="none" stroke="#18181b" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="110" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="#18181b" font-family="JetBrains Mono, monospace">Lặp tới tín hiệu dừng</text>
+            </svg>
+          </div>
+          <div class="process-step-text">
+            <h3>Bước 4: Chọn một token, ghép vào cuối rồi lặp lại (Generation Loop)</h3>
       <p>
         Sau khi chọn được một token từ bảng xác suất, hệ thống ghép ngay token đó vào cuối chuỗi văn bản ban đầu, rồi quay lại Bước 3 để đoán tiếp token đứng sau nó. Vòng lặp này chạy liên tục cho đến khi mô hình tự dự đoán ra một ký hiệu đặc biệt báo hiệu đã nói xong, gọi là <strong>Stop Token</strong>. Chính cơ chế sinh chữ từng nhịp một này (thuật ngữ chuyên ngành gọi là <em>autoregressive generation</em>) giải thích vì sao trên màn hình bạn luôn thấy câu trả lời của AI hiện dần từng cụm từ chứ không nhảy ra cả trang cùng lúc.
       </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="card" id="sec-3">
@@ -249,42 +314,42 @@
       <div class="visual-box">
         <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh phân phối xác suất khi Temperature thấp và khi Temperature cao">
           <!-- Left: Low Temp -->
-          <rect x="18" y="18" width="400" height="214" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
-          <text x="218" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d">Temperature thấp (Ví dụ: 0.0 đến 0.2)</text>
-          <text x="218" y="68" text-anchor="middle" font-size="12" fill="#475569">Dồn gần như toàn bộ xác suất vào lựa chọn an toàn nhất</text>
+          <rect x="18" y="18" width="400" height="214" rx="14" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <text x="218" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#18181b">Temperature thấp (Ví dụ: 0.0 đến 0.2)</text>
+          <text x="218" y="68" text-anchor="middle" font-size="12" fill="#52525b">Dồn gần như toàn bộ xác suất vào lựa chọn an toàn nhất</text>
 
-          <text x="38" y="106" font-size="12" font-weight="600" fill="#0f172a">Từ A (phổ biến)</text>
-          <rect x="162" y="94" width="198" height="16" rx="4" fill="#16a34a" />
-          <text x="368" y="106" font-size="11.5" font-weight="700" fill="#15803d">89%</text>
+          <text x="38" y="106" font-size="12" font-weight="600" fill="#09090b">Từ A (phổ biến)</text>
+          <rect x="162" y="94" width="198" height="16" rx="4" fill="#18181b" />
+          <text x="368" y="106" font-size="11.5" font-weight="700" fill="#18181b">89%</text>
 
-          <text x="38" y="136" font-size="12" fill="#475569">Từ B</text>
-          <rect x="162" y="124" width="28" height="16" rx="4" fill="#86efac" />
-          <text x="198" y="136" font-size="11.5" fill="#475569">8%</text>
+          <text x="38" y="136" font-size="12" fill="#52525b">Từ B</text>
+          <rect x="162" y="124" width="28" height="16" rx="4" fill="#a1a1aa" />
+          <text x="198" y="136" font-size="11.5" fill="#52525b">8%</text>
 
-          <text x="38" y="166" font-size="12" fill="#475569">Từ C</text>
-          <rect x="162" y="154" width="12" height="16" rx="4" fill="#cbd5e1" />
-          <text x="182" y="166" font-size="11.5" fill="#64748b">3%</text>
+          <text x="38" y="166" font-size="12" fill="#52525b">Từ C</text>
+          <rect x="162" y="154" width="12" height="16" rx="4" fill="#d4d4d8" />
+          <text x="182" y="166" font-size="11.5" fill="#52525b">3%</text>
 
-          <text x="218" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Kết quả ổn định, ít lệch — hợp trích xuất và phân loại</text>
+          <text x="218" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">Kết quả ổn định, ít lệch — hợp trích xuất và phân loại</text>
 
           <!-- Right: High Temp -->
-          <rect x="442" y="18" width="400" height="214" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" />
-          <text x="642" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">Temperature cao (Ví dụ: 0.8 đến 1.2)</text>
-          <text x="642" y="68" text-anchor="middle" font-size="12" fill="#475569">Dàn đều xác suất hơn để tăng tính sáng tạo và đa dạng</text>
+          <rect x="442" y="18" width="400" height="214" rx="14" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2" />
+          <text x="642" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#18181b">Temperature cao (Ví dụ: 0.8 đến 1.2)</text>
+          <text x="642" y="68" text-anchor="middle" font-size="12" fill="#52525b">Dàn đều xác suất hơn để tăng tính sáng tạo và đa dạng</text>
 
-          <text x="462" y="106" font-size="12" font-weight="600" fill="#0f172a">Từ A</text>
-          <rect x="586" y="94" width="108" height="16" rx="4" fill="#f59e0b" />
-          <text x="702" y="106" font-size="11.5" font-weight="700" fill="#b45309">40%</text>
+          <text x="462" y="106" font-size="12" font-weight="600" fill="#09090b">Từ A</text>
+          <rect x="586" y="94" width="108" height="16" rx="4" fill="#52525b" />
+          <text x="702" y="106" font-size="11.5" font-weight="700" fill="#18181b">40%</text>
 
-          <text x="462" y="136" font-size="12" fill="#0f172a">Từ B</text>
-          <rect x="586" y="124" width="88" height="16" rx="4" fill="#fbbf24" />
-          <text x="682" y="136" font-size="11.5" fill="#92400e">33%</text>
+          <text x="462" y="136" font-size="12" fill="#09090b">Từ B</text>
+          <rect x="586" y="124" width="88" height="16" rx="4" fill="#71717a" />
+          <text x="682" y="136" font-size="11.5" fill="#27272a">33%</text>
 
-          <text x="462" y="166" font-size="12" fill="#0f172a">Từ C (bất ngờ)</text>
-          <rect x="586" y="154" width="72" height="16" rx="4" fill="#fde68a" stroke="#f59e0b" />
-          <text x="666" y="166" font-size="11.5" fill="#92400e">27%</text>
+          <text x="462" y="166" font-size="12" fill="#09090b">Từ C (bất ngờ)</text>
+          <rect x="586" y="154" width="72" height="16" rx="4" fill="#e4e4e7" stroke="#52525b" />
+          <text x="666" y="166" font-size="11.5" fill="#27272a">27%</text>
 
-          <text x="642" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Ý tưởng mới lạ hơn — hợp động não, nhưng dễ lan man</text>
+          <text x="642" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#27272a">Ý tưởng mới lạ hơn — hợp động não, nhưng dễ lan man</text>
         </svg>
         <div class="visual-caption">Temperature đóng vai trò như nút điều chỉnh độ mạo hiểm: càng thấp câu trả lời càng bám sát phương án an toàn, càng cao càng đa dạng.</div>
       </div>
@@ -440,82 +505,88 @@
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy tự diễn đạt lại bằng lời của mình trước khi bấm mở từng mục để đối chiếu phần tóm tắt tinh gọn và mẹo nhớ nhanh.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích AI, Machine Learning, Deep Learning và AI Model khác nhau thế nào</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> <strong>Artificial Intelligence (AI)</strong> là lĩnh vực rộng nhất về máy móc làm việc thông minh. Bên trong AI là <strong>Machine Learning</strong> (máy tự học quy luật từ dữ liệu thay vì viết luật tay). Bên trong Machine Learning là <strong>Deep Learning</strong> (dùng mạng nơ-ron nhiều tầng để học các quy luật phức tạp như ngôn ngữ và hình ảnh). Còn <strong>AI Model</strong> (ví dụ các mô hình ngôn ngữ lớn LLM) là sản phẩm cuối cùng sau huấn luyện: một tập hợp hàng tỷ trọng số toán học đã tinh chỉnh để dự đoán ngôn ngữ.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Búp bê Nga 4 lớp):</strong> AI là cả ngôi nhà, Machine Learning là căn phòng tự học từ dữ liệu, Deep Learning là bộ máy mạng nơ-ron nhiều tầng, còn AI Model là sản phẩm đã luyện xong đem ra sử dụng.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích đường đi từ Input cho ra Output của một AI Model</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Toàn bộ câu yêu cầu, chỉ dẫn hệ thống và lịch sử trò chuyện được đặt vào vùng nhìn thấy gọi là <strong>Context Window</strong>. Sau đó hệ thống cắt chữ thành các mảnh số gọi là <strong>tokens</strong>, đưa qua hàng tỷ trọng số để tính xác suất cho mọi token có thể xuất hiện tiếp theo, chọn một token ghép vào cuối câu rồi lặp lại liên tục cho đến khi gặp tín hiệu kết thúc (Stop Token).</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 bước C-T-P-L):</strong> Gom vào <strong>C</strong>ontext Window, cắt thành <strong>T</strong>oken, tính xác suất (<strong>P</strong>robability) cho chữ kế tiếp, rồi ghép vào và lặp lại (<strong>L</strong>oop) từng chữ một.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích tại sao Input giống hệt nhau vẫn cho ra Output khác nhau</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Thay vì chọn cứng một đáp án duy nhất như máy tính bỏ túi, AI Model <strong>chọn mẫu theo xác suất</strong> (<em>probabilistic sampling</em>), chịu điều chỉnh bởi <strong>Temperature</strong> (độ mạo hiểm) và <strong>Top-p</strong> (giới hạn nhóm từ đầu bảng hợp lý). Chỉ cần một từ đầu câu được chọn khác đi, toàn bộ ngữ cảnh phía sau sẽ rẽ sang một nhánh diễn đạt hoàn toàn mới.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Máy tính bỏ túi đi trên đường ray cố định, còn AI gieo con xúc xắc có trọng số ở từng chữ: Temperature thấp thì xúc xắc nặng hẳn về mặt an toàn nhất, còn Temperature cao thì dễ ra phương án bất ngờ hơn.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích tại sao cùng một mục tiêu nhưng Input na ná nhau lại ra Output khác xa</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Kết quả chịu chi phối mạnh bởi năm yếu tố gồm mức độ cụ thể và ràng buộc định dạng, cách đặt khung góc nhìn (<em>Framing</em>), lịch sử trò chuyện ẩn trong Context Window, chỉ dẫn hệ thống (<em>System Prompt</em>) cùng phiên bản mô hình, và vị trí đặt thông tin trong văn bản dài (hiện tượng <em>Lost in the Middle</em>).</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> AI không đọc được ý định trong đầu bạn; nó chỉ đọc đúng những token đang có trong Context Window. Khác một chút ngữ cảnh hoặc cách đặt khung là bảng xác suất đã dịch chuyển hẳn.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích các Anti-patterns phổ biến và lý do gốc rễ (Justifications) của chúng</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Sáu thói quen dễ làm hỏng kết quả gồm: tin tuyệt đối số liệu không kiểm chứng (dễ dính ảo giác <em>Hallucination</em>), hỏi dẫn dắt (kích hoạt thiên lệch chiều lòng <em>Sycophancy</em>), đưa đề bài mơ hồ thiếu ngữ cảnh, kéo dài một khung trò chuyện nhiều chủ đề (gây ô nhiễm ngữ cảnh <em>Context Rot</em>), nhồi yêu cầu lớn mâu thuẫn trong một lượt, và chỉ cấm đoán mà không nêu tiêu chí tích cực.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (3 nguyên tắc sạch):</strong> Giữ ngữ cảnh sạch bằng cách mở phiên mới khi đổi việc, nêu rõ tiêu chí tích cực bạn muốn nhận, và luôn kiểm chứng những con số hoặc điều khoản quan trọng.</div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết AI MODEL">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Bốn lớp lồng nhau</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Trí tuệ nhân tạo, Học máy, Học sâu, Mô hình</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Hàng tỷ trọng số</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Giống bàn chỉnh âm có hàng tỷ nút vặn</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Tính theo xác suất</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">Không phải kho lưu sự thật như Google</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Bản chất lõi</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 346, 198 346 L 18 346" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="339" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Bước 1: Context Window</text>
+<text x="192" y="360" text-anchor="end" font-size="10.6" fill="#57534e">Gom câu hỏi, lịch sử và luật nền lên mặt bàn</text>
+<path d="M 276 418 C 242 418, 236 394, 198 394 L 18 394" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="387" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Bước 2: Cắt mảnh Token</text>
+<text x="192" y="408" text-anchor="end" font-size="10.6" fill="#57534e">Đổi chữ viết sang mã số để máy tính toán</text>
+<path d="M 276 418 C 242 418, 236 442, 198 442 L 18 442" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="435" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Bước 3: Tính xác suất</text>
+<text x="192" y="456" text-anchor="end" font-size="10.6" fill="#57534e">Xếp hạng những từ dễ đứng kế tiếp nhất</text>
+<path d="M 276 418 C 242 418, 236 490, 198 490 L 18 490" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="483" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Bước 4: Ghép và lặp lại</text>
+<text x="192" y="504" text-anchor="end" font-size="10.6" fill="#57534e">Sinh từng từ một cho tới tín hiệu dừng</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Quy trình 4 bước</text>
+<path d="M 550 258 C 608 258, 616 96, 684 96" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 96 C 718 96, 724 50, 760 50 L 942 50" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="43" font-size="11.8" font-weight="600" fill="#14532d">Xúc xắc có trọng số</text>
+<text x="766" y="64" font-size="10.6" fill="#57534e">Đổi 1 từ đầu tạo hiệu ứng domino</text>
+<path d="M 684 96 C 718 96, 724 96, 760 96 L 942 96" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="89" font-size="11.8" font-weight="600" fill="#14532d">Nút chỉnh Temperature</text>
+<text x="766" y="110" font-size="10.6" fill="#57534e">Thấp để ổn định, cao để sáng tạo</text>
+<path d="M 684 96 C 718 96, 724 142, 760 142 L 942 142" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="135" font-size="11.8" font-weight="600" fill="#14532d">Bộ lọc Top-p</text>
+<text x="766" y="156" font-size="10.6" fill="#57534e">Loại phần đuôi các từ vô lý</text>
+<rect x="612" y="79" width="144" height="34" rx="17" fill="#15803d" />
+<text x="684" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Tính xác suất</text>
+<path d="M 550 280 C 608 280, 616 278, 684 278" fill="none" stroke="#7e22ce" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 278 C 718 278, 724 232, 760 232 L 942 232" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="225" font-size="11.8" font-weight="600" fill="#581c87">Đủ thông tin cụ thể</text>
+<text x="766" y="246" font-size="10.6" fill="#57534e">Đối tượng đọc, bối cảnh, mục tiêu, mẫu</text>
+<path d="M 684 278 C 718 278, 724 278, 760 278 L 942 278" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="271" font-size="11.8" font-weight="600" fill="#581c87">Cách đặt góc nhìn</text>
+<text x="766" y="292" font-size="10.6" fill="#57534e">Đổi góc nhìn làm đổi chiều sâu câu trả lời</text>
+<path d="M 684 278 C 718 278, 724 324, 760 324 L 942 324" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="317" font-size="11.8" font-weight="600" fill="#581c87">Tránh rơi ý đoạn giữa</text>
+<text x="766" y="338" font-size="10.6" fill="#57534e">Đặt chỉ dẫn quan trọng ở đầu hoặc cuối</text>
+<rect x="612" y="261" width="144" height="34" rx="17" fill="#7e22ce" />
+<text x="684" y="283" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Ngữ cảnh đầu vào</text>
+<path d="M 550 302 C 608 302, 616 456, 684 456" fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 456 C 718 456, 724 410, 760 410 L 942 410" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="403" font-size="11.8" font-weight="600" fill="#7f1d1d">Ảo giác số liệu</text>
+<text x="766" y="424" font-size="10.6" fill="#57534e">Luôn gắn nguồn gốc và tự kiểm chứng</text>
+<path d="M 684 456 C 718 456, 724 456, 760 456 L 942 456" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="449" font-size="11.8" font-weight="600" fill="#7f1d1d">Hỏi dẫn dắt, đề mơ hồ</text>
+<text x="766" y="470" font-size="10.6" fill="#57534e">Hỏi trung lập và nêu tiêu chí đo được</text>
+<path d="M 684 456 C 718 456, 724 502, 760 502 L 942 502" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="495" font-size="11.8" font-weight="600" fill="#7f1d1d">Ô nhiễm ngữ cảnh cũ</text>
+<text x="766" y="516" font-size="10.6" fill="#57534e">Mở phiên mới sạch khi đổi công việc</text>
+<rect x="612" y="439" width="144" height="34" rx="17" fill="#b91c1c" />
+<text x="684" y="461" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Lỗi cần tránh</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">AI MODEL</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Kiến thức nền Bài 01</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (14 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/14 • Đã trả lời: 0/14</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -549,50 +620,6 @@
         ]
       },
       {
-        question: "Phát biểu nào mô tả ĐÚNG NHẤT bản chất bên trong của một mô hình ngôn ngữ lớn (LLM)?",
-        correct: 2,
-        options: [
-          {
-            text: "Một ổ cứng khổng lồ lưu nguyên văn mọi trang web trên internet để sao chép lại khi người dùng hỏi.",
-            explanation: "Model không lưu bản sao nguyên văn các trang web như một kho tài liệu; nó nén quy luật thống kê vào hàng tỷ trọng số."
-          },
-          {
-            text: "Một công cụ tìm kiếm thời gian thực tự động quét internet ở mọi câu trả lời mà không cần công cụ hỗ trợ.",
-            explanation: "Bản thân mô hình tĩnh không tự lên mạng được; muốn tìm web phải nhờ công cụ bên ngoài do ứng dụng cung cấp."
-          },
-          {
-            text: "Một hệ thống chứa hàng tỷ tham số toán học đã học quy luật ngôn ngữ để dự đoán xác suất token tiếp theo dựa trên ngữ cảnh.",
-            explanation: "Đây là bản chất cốt lõi của LLM: đưa ngữ cảnh đầu vào qua mạng trọng số để tính phân phối xác suất cho mảnh chữ tiếp theo."
-          },
-          {
-            text: "Một phần mềm chứa hàng triệu câu trả lời viết sẵn cho mọi câu hỏi có thể xảy ra.",
-            explanation: "Không thể viết sẵn câu trả lời cho vô hạn tổ hợp câu hỏi mới; AI tạo sinh câu trả lời mới theo từng token."
-          }
-        ]
-      },
-      {
-        question: "Trong quy trình từ Input đến Output, vai trò của bước Tokenization là gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Cắt văn bản đầu vào thành các mảnh nhỏ (tokens) và đổi chúng sang mã số để mô hình tính toán được.",
-            explanation: "Mạng nơ-ron chỉ xử lý được số học, nên văn bản bắt buộc phải được tách thành tokens và chuyển thành mã số trước khi đưa vào mô hình."
-          },
-          {
-            text: "Kiểm tra xem thông tin người dùng nhập vào có đúng sự thật hay không.",
-            explanation: "Tokenization chỉ là bước chuyển đổi kỹ thuật từ chữ sang mã số, hoàn toàn không kiểm chứng đúng sai."
-          },
-          {
-            text: "Dịch toàn bộ câu hỏi sang tiếng Anh rồi mới đưa cho AI đọc.",
-            explanation: "Tokenizer hiện đại xử lý trực tiếp nhiều ngôn ngữ (kể cả tiếng Việt) thành các mã token, không dịch sang tiếng Anh trước."
-          },
-          {
-            text: "Xóa bớt các từ không quan trọng trong câu hỏi để câu trả lời ngắn gọn hơn.",
-            explanation: "Tokenization giữ nguyên toàn bộ nội dung đầu vào kể cả dấu câu và khoảng trắng, không tự ý cắt bỏ chữ."
-          }
-        ]
-      },
-      {
         question: "Context Window (khung ngữ cảnh) của một AI Model có ý nghĩa gì đối với quá trình tạo câu trả lời?",
         correct: 3,
         options: [
@@ -611,50 +638,6 @@
           {
             text: "Là giới hạn tổng lượng tokens (gồm chỉ dẫn hệ thống, lịch sử hội thoại, tài liệu đính kèm và câu trả lời) mà mô hình có thể nhìn thấy cùng lúc.",
             explanation: "Mọi thông tin mô hình dùng để tính xác suất token kế tiếp đều phải nằm gọn trong Context Window tại thời điểm trả lời."
-          }
-        ]
-      },
-      {
-        question: "Vì sao khi xem AI trả lời, ta thường thấy câu chữ xuất hiện dần từng cụm từ chứ không hiện nguyên cả trang một lúc?",
-        correct: 1,
-        options: [
-          {
-            text: "Do nhà cung cấp cố tình làm chậm lại để tạo hiệu ứng giống người đang gõ bàn phím.",
-            explanation: "Dù giao diện hiển thị dần trông tự nhiên, nguyên nhân gốc rễ là bản thân mô hình thực sự tạo ra lần lượt từng token."
-          },
-          {
-            text: "Vì mô hình sinh câu trả lời theo vòng lặp: dự đoán từng token một, ghép vào chuỗi cũ rồi mới tính tiếp token sau.",
-            explanation: "Đây là cơ chế sinh tuần tự (autoregressive generation): token thứ N phụ thuộc trực tiếp vào tất cả các token trước đó vừa được tạo ra."
-          },
-          {
-            text: "Vì mạng internet không đủ băng thông để truyền một đoạn văn dài vài trăm chữ cùng lúc.",
-            explanation: "Vài trăm chữ chỉ nặng vài kilobyte, cực kỳ nhỏ đối với băng thông internet hiện đại."
-          },
-          {
-            text: "Vì AI phải chờ người dùng đọc kịp từng dòng rồi mới viết tiếp.",
-            explanation: "Mô hình không theo dõi mắt người đọc; nó xuất token ngay khi tính toán xong."
-          }
-        ]
-      },
-      {
-        question: "Bạn gõ cùng một câu yêu cầu giống hệt từng ký tự vào AI hai lần ở hai phiên mới tinh và nhận được hai đoạn văn khác nhau. Nguyên nhân chính là gì?",
-        correct: 2,
-        options: [
-          {
-            text: "Mô hình đã quên mất kiến thức của lần trả lời trước do bị lỗi bộ nhớ.",
-            explanation: "Mô hình không bị lỗi hay quên kiến thức; hai phiên mới đều chạy trên cùng một bộ trọng số giống hệt nhau."
-          },
-          {
-            text: "Nhà cung cấp luôn đổi sang một mô hình khác mỗi khi bạn bấm gửi.",
-            explanation: "Cùng một mô hình vẫn cho ra kết quả khác nhau giữa các lần chạy."
-          },
-          {
-            text: "AI chọn token tiếp theo theo cơ chế lấy mẫu xác suất (probabilistic sampling), và chỉ cần một từ rẽ nhánh sớm là cả đoạn văn đi theo hướng mới.",
-            explanation: "Khi Temperature lớn hơn 0, mô hình chọn ngẫu nhiên có trọng số trong nhóm các từ khả dĩ, tạo hiệu ứng domino khiến hai lần chạy sinh hai biến thể khác nhau."
-          },
-          {
-            text: "AI cố tình thay đổi câu trả lời để tránh bị phát hiện sao chép.",
-            explanation: "Sự khác nhau đến từ bản chất toán học của cơ chế chọn mẫu xác suất, không phải thủ thuật tránh sao chép."
           }
         ]
       },
@@ -681,72 +664,6 @@
         ]
       },
       {
-        question: "Tham số Top-p (Nucleus Sampling) hoạt động như thế nào?",
-        correct: 3,
-        options: [
-          {
-            text: "Giới hạn số trang tài liệu tối đa mà người dùng được phép tải lên.",
-            explanation: "Giới hạn dung lượng đầu vào là Context Window, không phải Top-p."
-          },
-          {
-            text: "Chỉ cho phép AI sử dụng chữ viết hoa ở đầu câu.",
-            explanation: "Top-p là tham số lọc xác suất toán học trên tập từ vựng, không phải quy tắc chính tả."
-          },
-          {
-            text: "Ép AI luôn chọn từ ít phổ biến nhất để câu văn trở nên độc đáo.",
-            explanation: "Ngược lại, Top-p loại bỏ phần đuôi gồm những từ quá hiếm và vô lý để giữ câu văn tự nhiên."
-          },
-          {
-            text: "Chỉ giữ lại nhóm các token đứng đầu bảng có tổng xác suất cộng lại đạt ngưỡng p (ví dụ 90 phần trăm) rồi mới chọn mẫu trong nhóm đó.",
-            explanation: "Nhờ cắt bỏ hàng chục nghìn từ có xác suất siêu thấp ở phần đuôi, Top-p giúp câu trả lời vừa tự nhiên vừa tránh những từ lạc quẻ."
-          }
-        ]
-      },
-      {
-        question: "Hai người cùng muốn AI tóm tắt một báo cáo 15 trang. Người A nhắn 'Tóm tắt giúp tôi', còn người B nhắn 'Tóm tắt thành 3 quyết định cần duyệt và 3 rủi ro lớn nhất cho giám đốc tài chính'. Vì sao kết quả của B thường hữu ích hơn hẳn?",
-        correct: 1,
-        options: [
-          {
-            text: "Vì câu của B dài hơn nên AI tự động cấp thêm bộ nhớ máy chủ cho B.",
-            explanation: "AI không cấp thêm năng lực tính toán chỉ vì câu hỏi dài hơn; chất lượng đến từ độ rõ của ngữ cảnh và ràng buộc."
-          },
-          {
-            text: "Vì B thu hẹp không gian khả dĩ bằng cấu trúc cụ thể và góc nhìn người đọc, giúp mô hình không phải đoán mò theo kiểu trung bình chung chung.",
-            explanation: "Khi thiếu ràng buộc, mô hình trả về bản tóm tắt chung chung an toàn nhất; khi có cấu trúc và đối tượng rõ, xác suất tập trung đúng vào thông tin B cần."
-          },
-          {
-            text: "Vì AI không hiểu cụm từ 'Tóm tắt giúp tôi' bằng tiếng Việt.",
-            explanation: "AI hiểu rất rõ câu đó, nhưng yêu cầu quá mở nên có hàng trăm cách tóm tắt khác nhau."
-          },
-          {
-            text: "Vì câu mệnh lệnh dài sẽ tự động giảm Temperature của hệ thống xuống 0.",
-            explanation: "Nội dung prompt không thay đổi cấu hình Temperature, mà làm dịch chuyển chính phân phối xác suất đầu ra."
-          }
-        ]
-      },
-      {
-        question: "Hiện tượng 'Lost in the Middle' nhắc nhở chúng ta điều gì khi đưa một tài liệu dài vào prompt?",
-        correct: 2,
-        options: [
-          {
-            text: "AI chỉ đọc được đúng 50 phần trăm ở đoạn giữa của tài liệu.",
-            explanation: "Ngược lại hoàn toàn: đoạn giữa mới là vùng dễ bị giảm mức độ chú ý nhất."
-          },
-          {
-            text: "Nên xóa bỏ phần giữa của mọi tài liệu trước khi gửi cho AI.",
-            explanation: "Không cần xóa nội dung quan trọng, mà nên sắp xếp vị trí các chỉ dẫn then chốt hợp lý hoặc chia nhỏ tài liệu."
-          },
-          {
-            text: "Mô hình thường chú ý tốt nhất ở phần đầu và phần cuối Context Window, nên các chỉ dẫn quan trọng nhất nên đặt ở đầu hoặc nhắc lại ở cuối prompt.",
-            explanation: "Các chỉ dẫn bị chôn giữa khối văn bản dài dễ bị bỏ sót; đặt chúng ở đầu và nhắc lại ở cuối giúp tăng độ tuân thủ rõ rệt."
-          },
-          {
-            text: "Không bao giờ được dùng AI với văn bản dài hơn một đoạn.",
-            explanation: "AI xử lý văn bản dài rất tốt nếu biết sắp xếp bố cục prompt rõ ràng và đặt yêu cầu đúng vị trí."
-          }
-        ]
-      },
-      {
         question: "Khi một người hỏi AI: 'Bạn thấy chiến lược tăng giá 30 phần trăm của tôi quá thông minh đúng không?' và AI liền khen hết lời dù chiến lược còn nhiều lỗ hổng. Đây là ví dụ của hiện tượng nào?",
         correct: 0,
         options: [
@@ -765,50 +682,6 @@
           {
             text: "Khóa tất định — ép câu trả lời luôn cố định.",
             explanation: "Không có hiện tượng này; nguyên nhân là sự dẫn dắt trong cách đặt khung kết hợp với thiên lệch chiều lòng của mô hình."
-          }
-        ]
-      },
-      {
-        question: "Vì sao việc tin tưởng tuyệt đối vào một trích dẫn điều luật hoặc số liệu tài chính do AI tự viết ra (khi không bật tìm kiếm nguồn) là một Anti-pattern nguy hiểm?",
-        correct: 3,
-        options: [
-          {
-            text: "Vì AI cố tình nói dối để đánh lừa người dùng.",
-            explanation: "AI không có ý định lừa dối hay cảm xúc; nó chỉ đang sinh chuỗi chữ có xác suất cao nhất."
-          },
-          {
-            text: "Vì AI không bao giờ biết bất kỳ kiến thức nào về luật pháp hay tài chính.",
-            explanation: "AI nắm nhiều kiến thức tổng quát, nhưng không đảm bảo chính xác từng con số, điều khoản cụ thể hay cập nhật mới."
-          },
-          {
-            text: "Vì văn bản AI viết ra luôn sai ngữ pháp nên khó đọc.",
-            explanation: "Ngược lại, điểm nguy hiểm nhất của Hallucination là câu chữ cực kỳ trôi chảy và thuyết phục dù thông tin sai sự thật."
-          },
-          {
-            text: "Vì cơ chế dự đoán xác suất dễ tạo ra Hallucination: bịa ra điều khoản, con số hoặc trích dẫn nghe rất hợp lý nhưng không có thật.",
-            explanation: "Do tối ưu cho độ hợp lý về mặt ngôn ngữ chứ không tra cứu cơ sở dữ liệu sự thật, AI có thể tự tin điền thông tin sai lệch."
-          }
-        ]
-      },
-      {
-        question: "Bạn đang sửa một mẫu email trong cùng một khung trò chuyện suốt 25 lượt qua lại, càng sửa AI càng rối và cứ lặp lại những câu cũ bạn đã bảo bỏ. Cách xử lý hiệu quả nhất dựa trên hiểu biết về Context Window là gì?",
-        correct: 1,
-        options: [
-          {
-            text: "Tiếp tục gõ chữ IN HOA và thêm nhiều dấu chấm than trong cùng khung trò chuyện đó để AI chú ý hơn.",
-            explanation: "Viết hoa không xóa được 25 lượt nháp cũ đầy lỗi đang làm nhiễu Context Window."
-          },
-          {
-            text: "Chốt lại các yêu cầu chuẩn và bản nội dung tốt nhất hiện có, rồi mở một khung trò chuyện mới tinh để làm tiếp.",
-            explanation: "Mở phiên mới giúp loại bỏ hoàn toàn hiện tượng Context Rot (nhiễu từ các bản nháp sai trước đó), đưa mô hình về trạng thái ngữ cảnh sạch sẽ."
-          },
-          {
-            text: "Nhắn thêm 10 câu 'Đừng dùng các câu cũ nữa' vào cuối đoạn trò chuyện hiện tại.",
-            explanation: "Cách này càng làm Context Window phình to và nhắc lại thêm các mẫu phủ định không cần thiết."
-          },
-          {
-            text: "Đổi sang hỏi bằng tiếng Anh vì tiếng Việt không hỗ trợ sửa nhiều lần.",
-            explanation: "Vấn đề là ô nhiễm ngữ cảnh (Context Pollution), xảy ra ở mọi ngôn ngữ."
           }
         ]
       },

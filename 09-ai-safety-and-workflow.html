@@ -6,7 +6,7 @@
   <title>Bài 09: Kiểm chứng, An toàn Dữ liệu và Phối hợp cùng AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="09">
@@ -25,8 +25,8 @@
       <a href="#sec-1">1. Kiểm chứng và Hallucination</a>
       <a href="#sec-2">2. An toàn dữ liệu công việc</a>
       <a href="#sec-3">3. Khung phối hợp Human-in-the-loop</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (12 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -130,46 +130,46 @@
         <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình kiểm chứng đầu ra AI gồm ba bước: đối chiếu nguồn gốc, trích dẫn nguyên văn và kiểm chéo số liệu công thức">
           <defs>
             <marker id="arrVerify" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
           </defs>
 
           <!-- Step 1 -->
-          <rect x="16" y="22" width="260" height="204" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
-          <rect x="34" y="38" width="88" height="24" rx="12" fill="#2563eb" />
+          <rect x="16" y="22" width="260" height="204" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <rect x="34" y="38" width="88" height="24" rx="12" fill="#18181b" />
           <text x="78" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">BƯỚC 1</text>
-          <text x="34" y="88" font-size="14.5" font-weight="800" fill="#0f172a">Đối chiếu nguồn gốc</text>
-          <text x="34" y="114" font-size="12" fill="#334155">Không tin số liệu hay điều luật</text>
-          <text x="34" y="133" font-size="12" fill="#334155">chỉ lấy từ trí nhớ tĩnh của AI.</text>
-          <text x="34" y="159" font-size="12" fill="#334155">Tự mở đường dẫn gốc, văn bản</text>
-          <text x="34" y="178" font-size="12" fill="#334155">pháp quy hoặc báo cáo chính</text>
-          <text x="34" y="197" font-size="12" fill="#334155">thức để xác nhận lại.</text>
+          <text x="34" y="88" font-size="14.5" font-weight="800" fill="#09090b">Đối chiếu nguồn gốc</text>
+          <text x="34" y="114" font-size="12" fill="#3f3f46">Không tin số liệu hay điều luật</text>
+          <text x="34" y="133" font-size="12" fill="#3f3f46">chỉ lấy từ trí nhớ tĩnh của AI.</text>
+          <text x="34" y="159" font-size="12" fill="#3f3f46">Tự mở đường dẫn gốc, văn bản</text>
+          <text x="34" y="178" font-size="12" fill="#3f3f46">pháp quy hoặc báo cáo chính</text>
+          <text x="34" y="197" font-size="12" fill="#3f3f46">thức để xác nhận lại.</text>
 
-          <line x1="280" y1="124" x2="306" y2="124" stroke="#475569" stroke-width="2.5" marker-end="url(#arrVerify)" />
+          <line x1="280" y1="124" x2="306" y2="124" stroke="#52525b" stroke-width="2.5" marker-end="url(#arrVerify)" />
 
           <!-- Step 2 -->
-          <rect x="310" y="22" width="260" height="204" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
-          <rect x="328" y="38" width="88" height="24" rx="12" fill="#7c3aed" />
+          <rect x="310" y="22" width="260" height="204" rx="16" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2" />
+          <rect x="328" y="38" width="88" height="24" rx="12" fill="#27272a" />
           <text x="372" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">BƯỚC 2</text>
-          <text x="328" y="88" font-size="14.5" font-weight="800" fill="#0f172a">Trích dẫn nguyên văn</text>
-          <text x="328" y="114" font-size="12" fill="#334155">Neo chặt câu trả lời vào đúng</text>
-          <text x="328" y="133" font-size="12" fill="#334155">tài liệu đính kèm của bạn.</text>
-          <text x="328" y="159" font-size="12" fill="#334155">Yêu cầu trích nguyên câu kèm</text>
-          <text x="328" y="178" font-size="12" fill="#334155">số trang và cho phép AI đáp</text>
-          <text x="328" y="197" font-size="12" fill="#334155">"Không tìm thấy" nếu thiếu.</text>
+          <text x="328" y="88" font-size="14.5" font-weight="800" fill="#09090b">Trích dẫn nguyên văn</text>
+          <text x="328" y="114" font-size="12" fill="#3f3f46">Neo chặt câu trả lời vào đúng</text>
+          <text x="328" y="133" font-size="12" fill="#3f3f46">tài liệu đính kèm của bạn.</text>
+          <text x="328" y="159" font-size="12" fill="#3f3f46">Yêu cầu trích nguyên câu kèm</text>
+          <text x="328" y="178" font-size="12" fill="#3f3f46">số trang và cho phép AI đáp</text>
+          <text x="328" y="197" font-size="12" fill="#3f3f46">"Không tìm thấy" nếu thiếu.</text>
 
-          <line x1="574" y1="124" x2="600" y2="124" stroke="#475569" stroke-width="2.5" marker-end="url(#arrVerify)" />
+          <line x1="574" y1="124" x2="600" y2="124" stroke="#52525b" stroke-width="2.5" marker-end="url(#arrVerify)" />
 
           <!-- Step 3 -->
-          <rect x="604" y="22" width="260" height="204" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
-          <rect x="622" y="38" width="88" height="24" rx="12" fill="#15803d" />
+          <rect x="604" y="22" width="260" height="204" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <rect x="622" y="38" width="88" height="24" rx="12" fill="#18181b" />
           <text x="666" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">BƯỚC 3</text>
-          <text x="622" y="88" font-size="14.5" font-weight="800" fill="#0f172a">Kiểm chéo số và công thức</text>
-          <text x="622" y="114" font-size="12" fill="#334155">Kiểm tra phép toán bằng Excel</text>
-          <text x="622" y="133" font-size="12" fill="#334155">hoặc máy tính thật thay vì chữ.</text>
-          <text x="622" y="159" font-size="12" fill="#334155">Soát nhanh đơn vị tiền tệ, ô</text>
-          <text x="622" y="178" font-size="12" fill="#334155">tổng cộng, tỷ lệ phần trăm và</text>
-          <text x="622" y="197" font-size="12" fill="#334155">tính hợp lý của kết quả.</text>
+          <text x="622" y="88" font-size="14.5" font-weight="800" fill="#09090b">Kiểm chéo số và công thức</text>
+          <text x="622" y="114" font-size="12" fill="#3f3f46">Kiểm tra phép toán bằng Excel</text>
+          <text x="622" y="133" font-size="12" fill="#3f3f46">hoặc máy tính thật thay vì chữ.</text>
+          <text x="622" y="159" font-size="12" fill="#3f3f46">Soát nhanh đơn vị tiền tệ, ô</text>
+          <text x="622" y="178" font-size="12" fill="#3f3f46">tổng cộng, tỷ lệ phần trăm và</text>
+          <text x="622" y="197" font-size="12" fill="#3f3f46">tính hợp lý của kết quả.</text>
         </svg>
         <div class="visual-caption">Quy trình ba bước gọn nhẹ giúp bạn chuyển từ đọc cảm tính sang kiểm chứng dựa trên bằng chứng rõ ràng.</div>
       </div>
@@ -309,7 +309,7 @@
         <svg viewBox="0 0 880 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ma trận 2x2 Human-in-the-loop theo hai trục mức độ dễ đảo ngược và tác động sai sót">
           <defs>
             <marker id="arrMatrix" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3f46" />
             </marker>
           </defs>
 
@@ -317,60 +317,60 @@
           <rect x="0" y="0" width="880" height="544" rx="16" fill="#ffffff" />
 
           <!-- Horizontal Y-Axis Title at Top-Left -->
-          <text x="20" y="30" font-size="13.5" font-weight="800" fill="#0f172a">Tác động sai sót (Impact) ↑</text>
+          <text x="20" y="30" font-size="13.5" font-weight="800" fill="#09090b">Tác động sai sót (Impact) ↑</text>
 
           <!-- Y-Axis Line & Markers -->
-          <line x1="96" y1="458" x2="96" y2="48" stroke="#334155" stroke-width="2.5" marker-end="url(#arrMatrix)" />
-          <text x="84" y="148" text-anchor="end" font-size="12" font-weight="800" fill="#b91c1c">CAO</text>
-          <text x="84" y="165" text-anchor="end" font-size="10.5" fill="#64748b">(High)</text>
-          <text x="84" y="352" text-anchor="end" font-size="12" font-weight="800" fill="#15803d">THẤP</text>
-          <text x="84" y="369" text-anchor="end" font-size="10.5" fill="#64748b">(Low)</text>
+          <line x1="96" y1="458" x2="96" y2="48" stroke="#3f3f46" stroke-width="2.5" marker-end="url(#arrMatrix)" />
+          <text x="84" y="148" text-anchor="end" font-size="12" font-weight="800" fill="#09090b">CAO</text>
+          <text x="84" y="165" text-anchor="end" font-size="10.5" fill="#52525b">(High)</text>
+          <text x="84" y="352" text-anchor="end" font-size="12" font-weight="800" fill="#18181b">THẤP</text>
+          <text x="84" y="369" text-anchor="end" font-size="10.5" fill="#52525b">(Low)</text>
 
           <!-- X-Axis Line & Labels -->
-          <line x1="96" y1="458" x2="854" y2="458" stroke="#334155" stroke-width="2.5" marker-end="url(#arrMatrix)" />
-          <text x="290" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">DỄ ĐẢO NGƯỢC (Reversible)</text>
-          <text x="662" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">KHÓ HOẶC KHÔNG THỂ ĐẢO NGƯỢC (Irreversible)</text>
-          <text x="476" y="520" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">Mức độ dễ đảo ngược (Reversibility) →</text>
+          <line x1="96" y1="458" x2="854" y2="458" stroke="#3f3f46" stroke-width="2.5" marker-end="url(#arrMatrix)" />
+          <text x="290" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#18181b">DỄ ĐẢO NGƯỢC (Reversible)</text>
+          <text x="662" y="486" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">KHÓ HOẶC KHÔNG THỂ ĐẢO NGƯỢC (Irreversible)</text>
+          <text x="476" y="520" text-anchor="middle" font-size="13.5" font-weight="800" fill="#09090b">Mức độ dễ đảo ngược (Reversibility) →</text>
 
           <!-- Quadrant 1: Top-Left (High Impact + Reversible) -->
-          <rect x="112" y="56" width="356" height="184" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2" />
-          <rect x="128" y="72" width="224" height="24" rx="12" fill="#2563eb" />
+          <rect x="112" y="56" width="356" height="184" rx="14" fill="#fafafa" stroke="#71717a" stroke-width="2" />
+          <rect x="128" y="72" width="224" height="24" rx="12" fill="#18181b" />
           <text x="240" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">AI LÀM NHÁP VÀ NGƯỜI DUYỆT KỸ</text>
-          <text x="128" y="120" font-size="13.5" font-weight="800" fill="#1e3a8a">Tác động cao, dễ sửa trước khi xuất</text>
-          <text x="128" y="145" font-size="12" fill="#334155">- Tạo báo cáo Excel tài chính, bài trình chiếu</text>
-          <text x="128" y="166" font-size="12" fill="#334155">- Soạn đề xuất dự án, biên tập tài liệu nội bộ</text>
-          <text x="128" y="187" font-size="12" fill="#334155">- AI dựng bản đầu nhanh, con người kiểm tra</text>
-          <text x="138" y="206" font-size="12" fill="#334155">số liệu và chỉnh sửa kỹ trước khi bàn giao.</text>
+          <text x="128" y="120" font-size="13.5" font-weight="800" fill="#18181b">Tác động cao, dễ sửa trước khi xuất</text>
+          <text x="128" y="145" font-size="12" fill="#3f3f46">- Tạo báo cáo Excel tài chính, bài trình chiếu</text>
+          <text x="128" y="166" font-size="12" fill="#3f3f46">- Soạn đề xuất dự án, biên tập tài liệu nội bộ</text>
+          <text x="128" y="187" font-size="12" fill="#3f3f46">- AI dựng bản đầu nhanh, con người kiểm tra</text>
+          <text x="138" y="206" font-size="12" fill="#3f3f46">số liệu và chỉnh sửa kỹ trước khi bàn giao.</text>
 
           <!-- Quadrant 2: Top-Right (High Impact + Irreversible) -->
-          <rect x="484" y="56" width="356" height="184" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2" />
-          <rect x="500" y="72" width="256" height="24" rx="12" fill="#b91c1c" />
+          <rect x="484" y="56" width="356" height="184" rx="14" fill="#f4f4f5" stroke="#f87171" stroke-width="2" />
+          <rect x="500" y="72" width="256" height="24" rx="12" fill="#09090b" />
           <text x="628" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">CON NGƯỜI CHỦ TRÌ VÀ AI PHẢN BIỆN</text>
           <text x="500" y="120" font-size="13.5" font-weight="800" fill="#7f1d1d">Tác động cao, không thể rút lại</text>
-          <text x="500" y="145" font-size="12" fill="#334155">- Ký hợp đồng pháp lý, phê duyệt chuyển tiền</text>
-          <text x="500" y="166" font-size="12" fill="#334155">- Quyết định y tế, tuyển dụng hoặc sa thải</text>
-          <text x="500" y="187" font-size="12" fill="#334155">- Con người trực tiếp quyết định; AI chỉ đóng</text>
-          <text x="510" y="206" font-size="12" fill="#334155">vai trò rà soát rủi ro và đặt câu hỏi phản biện.</text>
+          <text x="500" y="145" font-size="12" fill="#3f3f46">- Ký hợp đồng pháp lý, phê duyệt chuyển tiền</text>
+          <text x="500" y="166" font-size="12" fill="#3f3f46">- Quyết định y tế, tuyển dụng hoặc sa thải</text>
+          <text x="500" y="187" font-size="12" fill="#3f3f46">- Con người trực tiếp quyết định; AI chỉ đóng</text>
+          <text x="510" y="206" font-size="12" fill="#3f3f46">vai trò rà soát rủi ro và đặt câu hỏi phản biện.</text>
 
           <!-- Quadrant 3: Bottom-Left (Low Impact + Reversible) -->
-          <rect x="112" y="256" width="356" height="184" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" />
-          <rect x="128" y="272" width="176" height="24" rx="12" fill="#15803d" />
+          <rect x="112" y="256" width="356" height="184" rx="14" fill="#fafafa" stroke="#4ade80" stroke-width="2" />
+          <rect x="128" y="272" width="176" height="24" rx="12" fill="#18181b" />
           <text x="216" y="288" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">TỰ ĐỘNG HÓA</text>
-          <text x="128" y="320" font-size="13.5" font-weight="800" fill="#14532d">Tác động thấp, dễ làm lại hoặc hoàn tác</text>
-          <text x="128" y="345" font-size="12" fill="#334155">- Tóm tắt ghi chú cá nhân, gom nhóm ý tưởng</text>
-          <text x="128" y="366" font-size="12" fill="#334155">- Tự động gắn nhãn phân loại tài liệu cá nhân</text>
-          <text x="128" y="387" font-size="12" fill="#334155">- Chuyển ghi chú thô thành danh mục ôn tập</text>
-          <text x="128" y="408" font-size="12" fill="#334155">- Tối ưu tốc độ, gần như không cần rà kỹ.</text>
+          <text x="128" y="320" font-size="13.5" font-weight="800" fill="#18181b">Tác động thấp, dễ làm lại hoặc hoàn tác</text>
+          <text x="128" y="345" font-size="12" fill="#3f3f46">- Tóm tắt ghi chú cá nhân, gom nhóm ý tưởng</text>
+          <text x="128" y="366" font-size="12" fill="#3f3f46">- Tự động gắn nhãn phân loại tài liệu cá nhân</text>
+          <text x="128" y="387" font-size="12" fill="#3f3f46">- Chuyển ghi chú thô thành danh mục ôn tập</text>
+          <text x="128" y="408" font-size="12" fill="#3f3f46">- Tối ưu tốc độ, gần như không cần rà kỹ.</text>
 
           <!-- Quadrant 4: Bottom-Right (Low Impact + Irreversible) -->
-          <rect x="484" y="256" width="356" height="184" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="2" />
-          <rect x="500" y="272" width="236" height="24" rx="12" fill="#b45309" />
+          <rect x="484" y="256" width="356" height="184" rx="14" fill="#f4f4f5" stroke="#71717a" stroke-width="2" />
+          <rect x="500" y="272" width="236" height="24" rx="12" fill="#18181b" />
           <text x="618" y="288" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">AI LÀM NHÁP VÀ NGƯỜI BẤM GỬI</text>
           <text x="500" y="320" font-size="13.5" font-weight="800" fill="#78350f">Tác động vừa, đã gửi đi rất khó thu hồi</text>
-          <text x="500" y="345" font-size="12" fill="#334155">- Soạn email phản hồi khách hàng và đối tác</text>
-          <text x="500" y="366" font-size="12" fill="#334155">- Gửi lời mời họp nhóm, đăng bài mạng xã hội</text>
-          <text x="500" y="387" font-size="12" fill="#334155">- AI chuẩn bị sẵn phần lớn nội dung dạng nháp;</text>
-          <text x="510" y="406" font-size="12" fill="#334155">con người đọc duyệt rồi tự tay bấm gửi.</text>
+          <text x="500" y="345" font-size="12" fill="#3f3f46">- Soạn email phản hồi khách hàng và đối tác</text>
+          <text x="500" y="366" font-size="12" fill="#3f3f46">- Gửi lời mời họp nhóm, đăng bài mạng xã hội</text>
+          <text x="500" y="387" font-size="12" fill="#3f3f46">- AI chuẩn bị sẵn phần lớn nội dung dạng nháp;</text>
+          <text x="510" y="406" font-size="12" fill="#3f3f46">con người đọc duyệt rồi tự tay bấm gửi.</text>
         </svg>
         <div class="visual-caption">Ma trận 2×2 Human-in-the-loop: tác vụ càng khó đảo ngược và hậu quả sai sót càng lớn thì vai trò kiểm soát của con người càng phải chặt chẽ hơn.</div>
       </div>
@@ -404,60 +404,73 @@
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy thử tự diễn đạt lại bằng lời của mình trước khi mở từng mục để đối chiếu phần cốt lõi và mẹo nhớ nhanh.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách phân loại rủi ro đầu ra và quy trình kiểm chứng ba bước chống Hallucination</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Vì AI dự đoán ngôn ngữ theo xác suất nên có thể tạo ra <strong>Hallucination</strong> (ảo giác thông tin) với giọng văn rất tự tin và mạch lạc. Bạn cần phân loại công việc theo mức độ rủi ro (thấp với lên ý tưởng và nháp nhanh, trung bình với tóm tắt họp và email thường ngày, cao với số liệu tài chính, hợp đồng và cam kết gửi khách hàng), sau đó áp dụng đủ ba bước kiểm chứng cho nhóm rủi ro cao gồm đối chiếu nguồn gốc chính thức, ép trích dẫn nguyên văn từ tài liệu đính kèm kèm quyền đáp "không tìm thấy", và kiểm chéo phép tính bằng Excel hoặc máy tính thật.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Ba chữ N-T-S):</strong> Mở <strong>N</strong>guồn gốc thật, đòi <strong>T</strong>rích dẫn nguyên văn từ tài liệu đính kèm, và tính chéo <strong>S</strong>ố liệu bằng Excel thay vì tin vào câu văn mượt mà.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách bảo vệ dữ liệu công việc theo loại tài khoản, ba vùng Xanh – Vàng – Đỏ và thói quen ẩn danh</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Tài khoản cá nhân miễn phí có thể mặc định dùng dữ liệu trò chuyện để huấn luyện mô hình chung nếu bạn không tắt trong cài đặt, trong khi tài khoản trả phí nhóm và gói Doanh nghiệp có cam kết bảo mật không dùng dữ liệu khách hàng để huấn luyện. Trước khi dán thông tin vào AI, hãy phân loại theo ba vùng: <strong>Vùng Xanh</strong> dùng thoải mái, <strong>Vùng Vàng</strong> phải ẩn danh tên khách hàng, số hợp đồng và số tiền thật trước khi gửi lên tài khoản cá nhân (hoặc xử lý trong gói Doanh nghiệp đã phê duyệt), còn <strong>Vùng Đỏ</strong> (mật khẩu, mã OTP, 2FA, thẻ ngân hàng, CCCD, tài liệu NDA tối mật) tuyệt đối cấm dán. Ngoài ra, hãy tách phiên không gắn công cụ nhạy cảm khi nhờ AI đọc trang web hay tệp PDF lạ để tránh rủi ro lệnh ẩn.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Đèn giao thông dữ liệu):</strong> Vùng Xanh đi thẳng, Vùng Vàng đeo mặt nạ ẩn danh trước khi qua, còn Vùng Đỏ dừng hẳn không bao giờ dán vào khung trò chuyện AI.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích và áp dụng Ma trận 2×2 Human-in-the-loop để phân bổ ba chế độ phối hợp giữa Con người và AI</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Đánh giá mỗi công việc theo hai trục là <strong>mức độ dễ đảo ngược</strong> và <strong>tác động sai sót</strong>. Với việc tác động thấp và dễ làm lại (như tóm tắt ghi chú cá nhân hay gom ý tưởng), chọn chế độ <strong>Tự động hóa</strong>. Với việc tác động vừa hoặc cao nhưng AI dựng bản đầu rất nhanh (như soạn email khách hàng hay lập báo cáo Excel), chọn chế độ <strong>AI làm nháp và Con người duyệt</strong>. Còn với quyết định tác động cao và không thể rút lại (như ký hợp đồng, duyệt chuyển tiền, tuyển dụng hay y tế), chọn chế độ <strong>Con người chủ trì và AI phản biện</strong>.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hỏi nhanh hai câu trong năm giây: <em>"Nếu sai có dễ làm lại không?"</em> và <em>"Nếu sai có đắt giá về tiền bạc, uy tín hay pháp lý không?"</em> — càng khó hoàn tác và càng đắt giá thì con người càng phải cầm lái.</div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết AN TOÀN AI">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Không tin theo độ trôi chảy</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Câu văn tự tin vẫn có thể bịa số liệu</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Kiểm tra điểm trọng yếu</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Soi kỹ con số, ngày tháng, điều khoản, trích dẫn</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Mở trực tiếp nguồn gốc</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">Không hỏi ngược lại AI để tự xác nhận</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kiểm chứng đầu ra</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 364, 198 364 L 18 364" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="357" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Vùng Xanh (Công khai)</text>
+<text x="192" y="378" text-anchor="end" font-size="10.6" fill="#57534e">Dùng thoải mái cho kiến thức và mẫu chung</text>
+<path d="M 276 418 C 242 418, 236 418, 198 418 L 18 418" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="411" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Vùng Vàng (Nội bộ)</text>
+<text x="192" y="432" text-anchor="end" font-size="10.6" fill="#57534e">Ẩn danh trước khi đưa lên hoặc dùng gói doanh nghiệp</text>
+<path d="M 276 418 C 242 418, 236 472, 198 472 L 18 472" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="465" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Vùng Đỏ (Mật, định danh)</text>
+<text x="192" y="486" text-anchor="end" font-size="10.6" fill="#57534e">Bảng lương, mật khẩu, giấy tờ cá nhân: cấm dán</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Phân vùng dữ liệu</text>
+<path d="M 550 264 C 608 264, 616 132, 684 132" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 132 C 718 132, 724 78, 760 78 L 942 78" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="71" font-size="11.8" font-weight="600" fill="#14532d">Tự động hóa nhanh</text>
+<text x="766" y="92" font-size="10.6" fill="#57534e">Việc rủi ro thấp, dễ sửa như tóm tắt ghi chú</text>
+<path d="M 684 132 C 718 132, 724 132, 760 132 L 942 132" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="125" font-size="11.8" font-weight="600" fill="#14532d">AI làm nháp, Người duyệt</text>
+<text x="766" y="146" font-size="10.6" fill="#57534e">Email khách, báo cáo, đề xuất quan trọng</text>
+<path d="M 684 132 C 718 132, 724 186, 760 186 L 942 186" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="179" font-size="11.8" font-weight="600" fill="#14532d">Người chủ trì, AI phản biện</text>
+<text x="766" y="200" font-size="10.6" fill="#57534e">Hợp đồng, chuyển tiền, quyết định khó rút lại</text>
+<rect x="612" y="115" width="144" height="34" rx="17" fill="#15803d" />
+<text x="684" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Ba chế độ phối hợp</text>
+<path d="M 550 296 C 608 296, 616 418, 684 418" fill="none" stroke="#7e22ce" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 418 C 718 418, 724 364, 760 364 L 942 364" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="357" font-size="11.8" font-weight="600" fill="#581c87">Dữ liệu thuộc vùng nào</text>
+<text x="766" y="378" font-size="10.6" fill="#57534e">Chặn rò rỉ trước khi bấm gửi</text>
+<path d="M 684 418 C 718 418, 724 418, 760 418 L 942 418" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="411" font-size="11.8" font-weight="600" fill="#581c87">Sai có rút lại được không</text>
+<text x="766" y="432" font-size="10.6" fill="#57534e">Chọn đúng mức giám sát của con người</text>
+<path d="M 684 418 C 718 418, 724 472, 760 472 L 942 472" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="465" font-size="11.8" font-weight="600" fill="#581c87">Chốt cuối thuộc về bạn</text>
+<text x="766" y="486" font-size="10.6" fill="#57534e">Con người luôn chịu trách nhiệm kết quả</text>
+<rect x="612" y="401" width="144" height="34" rx="17" fill="#7e22ce" />
+<text x="684" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kiểm tra 10 giây</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">AN TOÀN AI</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Tổng kết Bài 09</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (12 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/12 • Đã trả lời: 0/12</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -491,50 +504,6 @@
         ]
       },
       {
-        question: "Bạn tải lên một hợp đồng dài 25 trang và muốn hạn chế tối đa việc AI tự suy diễn điều khoản không có thật. Cách đặt yêu cầu nào hiệu quả nhất theo <strong>Bước 2</strong> của quy trình kiểm chứng?",
-        correct: 0,
-        options: [
-          {
-            text: "Yêu cầu AI chỉ trả lời dựa trên tài liệu đính kèm, trích nguyên văn điều khoản kèm số mục và số trang, đồng thời trả lời rõ 'Không tìm thấy trong tài liệu' nếu không đề cập.",
-            explanation: "Chính xác: neo chặt câu trả lời vào trích dẫn nguyên văn và mở lối cho AI nói 'Không tìm thấy' giúp bạn kiểm chứng ngay lập tức và giảm mạnh ảo giác thông tin."
-          },
-          {
-            text: "Gõ thêm câu 'Hãy hứa 100 phần trăm không bịa thông tin nhé!' ở cuối câu hỏi.",
-            explanation: "Lời nhắc chung chung kiểu 'đừng bịa' không tạo ra bằng chứng để đối chiếu; mô hình vẫn có thể suy diễn nếu không bị ràng buộc trích dẫn nguyên văn."
-          },
-          {
-            text: "Hỏi AI xem nó có tự tin không; nếu nó trả lời 'Rất tự tin' thì yên tâm sử dụng.",
-            explanation: "AI không đo được sự thật từ mức độ tự tin; nó thường khẳng định rất chắc chắn ngay cả khi đang tạo ra Hallucination."
-          },
-          {
-            text: "Yêu cầu AI viết câu trả lời càng dài càng tốt để tỏ ra đã đọc kỹ hợp đồng.",
-            explanation: "Câu trả lời dài hơn không đồng nghĩa với chính xác hơn, thậm chí dễ pha trộn thêm chi tiết suy đoán."
-          }
-        ]
-      },
-      {
-        question: "AI vừa đọc bảng doanh thu 12 tháng của bạn và viết trong đoạn văn trả lời: <em>'Tổng doanh thu cả năm đạt 4,82 tỷ đồng, tăng 18,4 phần trăm so với năm trước.'</em> Cách kiểm chứng <strong>Bước 3</strong> chuẩn nhất là gì?",
-        correct: 3,
-        options: [
-          {
-            text: "Đọc xem câu văn có mượt mà, chuyên nghiệp không rồi chép thẳng vào báo cáo gửi lãnh đạo.",
-            explanation: "Độ trôi chảy của câu văn hoàn toàn không chứng minh phép tính số học là đúng."
-          },
-          {
-            text: "Hỏi lại trong cùng cuộc trò chuyện: 'Con số 4,82 tỷ đúng không?' rồi tin theo câu trả lời bằng chữ của AI.",
-            explanation: "Hỏi lại bằng văn xuôi vẫn dựa trên cơ chế dự đoán chữ và dễ lặp lại sai số cũ hoặc chiều lòng người hỏi."
-          },
-          {
-            text: "Làm tròn thành 5 tỷ cho đẹp số mà không cần cộng lại bảng gốc.",
-            explanation: "Làm tròn một con số chưa được xác minh có thể làm sai lệch nghiêm trọng báo cáo tài chính."
-          },
-          {
-            text: "Kiểm chéo trực tiếp bằng công thức thật trong Excel (như hàm tổng và công thức phần trăm tăng trưởng) hoặc máy tính thật, đồng thời soát lại đơn vị tiền tệ.",
-            explanation: "Chính xác: mọi phép tính quan trọng phải được xác minh bằng công cụ tính toán thật như Excel thay vì tin vào phép cộng nhẩm bằng văn bản của AI."
-          }
-        ]
-      },
-      {
         question: "Một đồng nghiệp nói: <em>'Đoạn phân tích này có đủ số thập phân, dẫn cả tên nghị định và giọng văn cực kỳ chắc chắn nên chắc chắn AI không bịa đâu.'</em> Nhận định này rơi vào cái bẫy nào?",
         correct: 1,
         options: [
@@ -553,50 +522,6 @@
           {
             text: "Hiểu nhầm về cách kết nối hộp thư Gmail qua chuẩn MCP.",
             explanation: "Tình huống này nói về hiện tượng ảo giác thông tin trong đầu ra của AI, không liên quan tới kết nối MCP."
-          }
-        ]
-      },
-      {
-        question: "Điểm khác biệt cốt lõi về an toàn dữ liệu giữa <strong>Tài khoản cá nhân miễn phí</strong> với <strong>Tài khoản trả phí nhóm và Gói Doanh nghiệp</strong> là gì?",
-        correct: 2,
-        options: [
-          {
-            text: "Tài khoản miễn phí không cần internet nên dữ liệu không bao giờ rời khỏi máy tính của bạn.",
-            explanation: "Các dịch vụ AI trực tuyến đều gửi dữ liệu lên máy chủ nhà cung cấp để xử lý; khác biệt nằm ở chính sách sử dụng và bảo vệ dữ liệu."
-          },
-          {
-            text: "Tài khoản doanh nghiệp cho phép bạn dán thoải mái mật khẩu ngân hàng và mã OTP mà không có rủi ro nào.",
-            explanation: "Thông tin Vùng Đỏ như mật khẩu hay mã OTP tuyệt đối không được dán vào bất kỳ khung trò chuyện AI nào, kể cả tài khoản trả phí."
-          },
-          {
-            text: "Tài khoản cá nhân miễn phí có thể mặc định dùng cuộc trò chuyện để cải thiện, huấn luyện mô hình chung nếu không tắt cài đặt; còn gói trả phí nhóm và Doanh nghiệp có cam kết bảo mật không dùng dữ liệu khách hàng đi huấn luyện.",
-            explanation: "Chính xác: cam kết không lấy dữ liệu công việc đi huấn luyện cùng quyền kiểm soát quản trị là ranh giới quan trọng nhất giữa hai loại tài khoản."
-          },
-          {
-            text: "Hai loại tài khoản hoàn toàn giống nhau về bảo mật, chỉ khác nhau màu sắc giao diện.",
-            explanation: "Chính sách bảo mật dữ liệu và quyền kiểm soát lưu trữ là lý do trọng yếu để doanh nghiệp đầu tư tài khoản trả phí."
-          }
-        ]
-      },
-      {
-        question: "Bạn đang dùng tài khoản AI cá nhân để nhờ chỉnh lại giọng văn một email thương lượng giá với khách hàng thật. Thao tác <strong>ẩn danh dữ liệu</strong> nào dưới đây là đúng chuẩn?",
-        correct: 1,
-        options: [
-          {
-            text: "Dán nguyên văn email kèm tên khách hàng, số hợp đồng và số tiền thật, rồi dặn thêm 'Nhớ giữ bí mật giúp tôi nhé'.",
-            explanation: "Lời dặn trong khung trò chuyện không làm thay đổi cách máy chủ lưu trữ hay chính sách dữ liệu của tài khoản cá nhân."
-          },
-          {
-            text: "Thay tên khách hàng, tên công ty, số hợp đồng và số tiền thật bằng các nhãn như [TÊN_KHÁCH_HÀNG], [SỐ_HỢP_ĐỒNG], [SỐ_TIỀN], sau đó điền lại thông tin thật trên máy tính của bạn.",
-            explanation: "Chính xác: cách làm này giữ nguyên đầy đủ ngữ cảnh giao tiếp để AI viết hay y hệt mà không làm lộ bất kỳ thông tin thật nào."
-          },
-          {
-            text: "Chụp ảnh màn hình email thật rồi tải ảnh lên vì hình ảnh không chứa dữ liệu nhạy cảm.",
-            explanation: "Ảnh chụp màn hình vẫn chứa nguyên vẹn dữ liệu thật và vẫn được tải lên máy chủ giống như văn bản."
-          },
-          {
-            text: "Đổi tên khách hàng sang chữ in hoa toàn bộ rồi dán nguyên bản lên khung trò chuyện.",
-            explanation: "Viết hoa tên khách hàng không che giấu được danh tính thật của họ."
           }
         ]
       },
@@ -623,28 +548,6 @@
         ]
       },
       {
-        question: "Bạn nhận được một tệp PDF báo giá từ một đơn vị lạ gửi qua mạng và muốn nhờ trợ lý AI tóm tắt nhanh. Cách làm nào an toàn nhất để phòng rủi ro <strong>lệnh ẩn trong tài liệu lạ</strong>?",
-        correct: 0,
-        options: [
-          {
-            text: "Mở một phiên trò chuyện riêng không gắn các bộ kết nối MCP có quyền gửi email hay truy cập kho dữ liệu nội bộ, và bấm Từ chối ngay nếu AI đột ngột xin phép thực hiện thao tác bất thường.",
-            explanation: "Chính xác: tách riêng phiên khi đọc tệp PDF hoặc trang web từ nguồn chưa tin cậy và không cho phép thao tác ngoài ý muốn sẽ chặn đứng rủi ro lệnh ẩn."
-          },
-          {
-            text: "Dùng ngay phiên AI đang bật toàn quyền tự động gửi Gmail và truy cập toàn bộ Google Drive của công ty để tóm tắt cho tiện.",
-            explanation: "Nếu tệp PDF lạ có chứa lệnh ẩn, việc để chung phiên với các quyền nhạy cảm có thể khiến dữ liệu công việc gặp rủi ro."
-          },
-          {
-            text: "Bật chế độ tự động đồng ý mọi hộp thoại xác nhận của AI để AI đọc tệp PDF nhanh hơn.",
-            explanation: "Tắt bước xác nhận làm mất đi chốt bảo vệ quan trọng nhất khi xử lý tài liệu từ nguồn lạ."
-          },
-          {
-            text: "Đổi tên tệp PDF thành chữ thường là mọi lệnh ẩn bên trong sẽ tự biến mất.",
-            explanation: "Đổi tên tệp không làm thay đổi nội dung văn bản nằm bên trong tệp PDF."
-          }
-        ]
-      },
-      {
         question: "<strong>Ma trận 2×2 Human-in-the-loop</strong> dùng hai tiêu chí nào để giúp bạn chọn chế độ phối hợp phù hợp giữa Con người và AI?",
         correct: 2,
         options: [
@@ -663,50 +566,6 @@
           {
             text: "Số năm kinh nghiệm của người dùng và tên thương hiệu của AI Model.",
             explanation: "Dù ai sử dụng mô hình nào, ranh giới tự động hóa vẫn phải dựa trên tính dễ đảo ngược và tác động nếu xảy ra sai sót."
-          }
-        ]
-      },
-      {
-        question: "Theo Ma trận 2×2 Human-in-the-loop, cách phân bổ nào dưới đây là <strong>HỢP LÝ NHẤT</strong> cho ba công việc khác nhau?",
-        correct: 1,
-        options: [
-          {
-            text: "Tự động hóa hoàn toàn việc ký hợp đồng pháp lý; còn việc tóm tắt ghi chú cá nhân thì con người làm thủ công toàn bộ.",
-            explanation: "Bị đảo ngược hoàn toàn: ký hợp đồng tác động rất cao và không thể rút lại nên con người phải chủ trì, còn ghi chú cá nhân rất hợp để tự động hóa."
-          },
-          {
-            text: "Tự động hóa việc tóm tắt ghi chú cá nhân; AI làm nháp và Con người duyệt cho email khách hàng cùng báo cáo Excel; Con người chủ trì và AI phản biện khi ký hợp đồng hay duyệt chuyển tiền.",
-            explanation: "Chính xác: cách phân bổ này khớp hoàn toàn với ba chế độ phối hợp trên Ma trận 2×2, vừa tận dụng tốc độ của AI vừa kiểm soát chặt rủi ro."
-          },
-          {
-            text: "Áp dụng chế độ Tự động hóa hoàn toàn cho cả ba việc để tiết kiệm thời gian tối đa.",
-            explanation: "Tự động hóa các việc tác động cao và không thể hoàn tác như chuyển tiền hay gửi thư nhạy cảm tạo ra rủi ro quá lớn."
-          },
-          {
-            text: "Không dùng AI ở bất kỳ bước nào trong việc lập báo cáo Excel hay rà soát rủi ro hợp đồng.",
-            explanation: "Human-in-the-loop không có nghĩa là tránh xa AI; AI hỗ trợ cực tốt khi dựng bản nháp báo cáo hoặc đóng vai trò phản biện tìm điểm mù."
-          }
-        ]
-      },
-      {
-        question: "Một quản lý muốn dùng AI hỗ trợ chuẩn bị cho quyết định <strong>phê duyệt ký hợp đồng hợp tác giá trị lớn</strong>. Vai trò phù hợp nhất của AI theo Ma trận 2×2 là gì?",
-        correct: 3,
-        options: [
-          {
-            text: "Để AI tự đọc hợp đồng rồi tự bấm xác nhận ký duyệt mà quản lý không cần xem qua.",
-            explanation: "Ký hợp đồng giá trị lớn có tác động rất cao và không thể đảo ngược nên tuyệt đối không thể giao AI tự động chốt."
-          },
-          {
-            text: "Gửi toàn bộ hợp đồng chưa ẩn danh lên tài khoản miễn phí công khai rồi nhờ AI quyết định thay.",
-            explanation: "Vừa vi phạm an toàn dữ liệu Vùng Vàng trên tài khoản miễn phí, vừa giao sai quyền quyết định cho AI."
-          },
-          {
-            text: "Bỏ qua hoàn toàn không cho AI hỗ trợ bất kỳ góc nhìn nào dù đã dùng gói doanh nghiệp an toàn.",
-            explanation: "AI vẫn rất hữu ích ở vai trò trợ lý rà soát rủi ro và đặt câu hỏi phản biện cho con người."
-          },
-          {
-            text: "Chế độ Con người chủ trì và AI phản biện: người quản lý (cùng bộ phận pháp chế) trực tiếp xem xét và ra quyết định cuối cùng, còn AI hỗ trợ chỉ ra điểm mù và đặt câu hỏi phản biện trên bản hợp đồng đã được bảo mật đúng chuẩn.",
-            explanation: "Chính xác: ở ô tác động cao và không thể đảo ngược, con người luôn cầm lái quyết định còn AI giúp mở rộng góc nhìn và rà sót rủi ro."
           }
         ]
       },

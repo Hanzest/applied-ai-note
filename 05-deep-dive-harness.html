@@ -6,7 +6,7 @@
   <title>Bài 05: Đi sâu vào Harness — Tool Call, Vòng lặp Agent và Kinh tế học Token</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="05">
@@ -27,8 +27,8 @@
       <a href="#sec-3">3. Kinh tế học Token</a>
       <a href="#sec-4">4. Biên độ năng lực Harness</a>
       <a href="#sec-5">5. Cùng Model, khác Harness</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (16 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -269,97 +269,97 @@ sequenceDiagram
       <div class="visual-box">
         <svg viewBox="0 0 880 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ bậc thang Token Staircase minh họa lượng Input Tokens tăng dồn qua 4 lượt lặp Agent">
           <!-- Title -->
-          <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">Biểu đồ Bậc thang Token (Token Staircase) trong 1 Vòng lặp Agent 4 Lượt</text>
-          <text x="440" y="48" text-anchor="middle" font-size="12" fill="#475569">Mỗi lượt mới phải gửi lại toàn bộ lịch sử trước đó cộng thêm kết quả công cụ mới, khiến tổng Input tăng dần như bậc thang</text>
+          <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#09090b">Biểu đồ Bậc thang Token (Token Staircase) trong 1 Vòng lặp Agent 4 Lượt</text>
+          <text x="440" y="48" text-anchor="middle" font-size="12" fill="#52525b">Mỗi lượt mới phải gửi lại toàn bộ lịch sử trước đó cộng thêm kết quả công cụ mới, khiến tổng Input tăng dần như bậc thang</text>
 
           <!-- Y-axis unit label placed horizontally above top gridline to avoid overlap or clipping -->
-          <text x="24" y="82" font-size="11.5" font-weight="700" fill="#475569">Input Tokens mỗi lượt</text>
+          <text x="24" y="82" font-size="11.5" font-weight="700" fill="#52525b">Input Tokens mỗi lượt</text>
 
           <!-- Axes (base y=326, scale 15px per 1,000 tokens -> 12,000 at y=146) -->
-          <line x1="92" y1="94" x2="92" y2="326" stroke="#94a3b8" stroke-width="1.5" />
-          <line x1="92" y1="326" x2="634" y2="326" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="92" y1="94" x2="92" y2="326" stroke="#71717a" stroke-width="1.5" />
+          <line x1="92" y1="326" x2="634" y2="326" stroke="#71717a" stroke-width="1.5" />
 
           <!-- Horizontal gridlines -->
           <line x1="92" y1="266" x2="634" y2="266" stroke="#e2e8f0" stroke-dasharray="4 4" />
-          <text x="80" y="270" text-anchor="end" font-size="11" fill="#64748b">4.000</text>
+          <text x="80" y="270" text-anchor="end" font-size="11" fill="#52525b">4.000</text>
 
           <line x1="92" y1="206" x2="634" y2="206" stroke="#e2e8f0" stroke-dasharray="4 4" />
-          <text x="80" y="210" text-anchor="end" font-size="11" fill="#64748b">8.000</text>
+          <text x="80" y="210" text-anchor="end" font-size="11" fill="#52525b">8.000</text>
 
           <line x1="92" y1="146" x2="634" y2="146" stroke="#e2e8f0" stroke-dasharray="4 4" />
-          <text x="80" y="150" text-anchor="end" font-size="11" fill="#64748b">12.000</text>
+          <text x="80" y="150" text-anchor="end" font-size="11" fill="#52525b">12.000</text>
 
-          <text x="80" y="330" text-anchor="end" font-size="11" fill="#64748b">0</text>
+          <text x="80" y="330" text-anchor="end" font-size="11" fill="#52525b">0</text>
 
           <!-- Turn 1: 2,000 tokens = 30px -> y=296..326 -->
-          <rect x="118" y="296" width="98" height="30" rx="4" fill="#3b82f6" />
+          <rect x="118" y="296" width="98" height="30" rx="4" fill="#18181b" />
           <text x="167" y="315" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Gốc 2,0k</text>
-          <text x="167" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">2.000</text>
-          <text x="167" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 1</text>
-          <text x="167" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~80</text>
+          <text x="167" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#09090b">2.000</text>
+          <text x="167" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Lượt 1</text>
+          <text x="167" y="363" text-anchor="middle" font-size="10.5" fill="#18181b">Out: ~80</text>
 
           <!-- Turn 2: 5,080 tokens = 76px -> Old 31px (295..326) + Tool1 45px (250..295) -->
-          <rect x="246" y="295" width="98" height="31" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
-          <text x="295" y="314" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e3a8a">Gửi lại 2,08k</text>
-          <rect x="246" y="250" width="98" height="45" rx="4" fill="#8b5cf6" />
+          <rect x="246" y="295" width="98" height="31" rx="2" fill="#a1a1aa" stroke="#18181b" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="295" y="314" text-anchor="middle" font-size="9.5" font-weight="600" fill="#18181b">Gửi lại 2,08k</text>
+          <rect x="246" y="250" width="98" height="45" rx="4" fill="#3f3f46" />
           <text x="295" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 1 (3,0k)</text>
-          <text x="295" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">5.080</text>
-          <text x="295" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 2</text>
-          <text x="295" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~90</text>
+          <text x="295" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#18181b">5.080</text>
+          <text x="295" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Lượt 2</text>
+          <text x="295" y="363" text-anchor="middle" font-size="10.5" fill="#18181b">Out: ~90</text>
 
           <!-- Turn 3: 9,170 tokens = 138px -> Old 78px (248..326) + Tool2 60px (188..248) -->
-          <rect x="374" y="248" width="98" height="78" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
-          <text x="423" y="283" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Gửi lại (Cache)</text>
-          <text x="423" y="298" text-anchor="middle" font-size="10" fill="#1e3a8a">5,17k</text>
-          <rect x="374" y="188" width="98" height="60" rx="4" fill="#f59e0b" />
+          <rect x="374" y="248" width="98" height="78" rx="2" fill="#a1a1aa" stroke="#18181b" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="423" y="283" text-anchor="middle" font-size="10" font-weight="600" fill="#18181b">Gửi lại (Cache)</text>
+          <text x="423" y="298" text-anchor="middle" font-size="10" fill="#18181b">5,17k</text>
+          <rect x="374" y="188" width="98" height="60" rx="4" fill="#52525b" />
           <text x="423" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 2 (4,0k)</text>
-          <text x="423" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">9.170</text>
-          <text x="423" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 3</text>
-          <text x="423" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~100</text>
+          <text x="423" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#18181b">9.170</text>
+          <text x="423" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Lượt 3</text>
+          <text x="423" y="363" text-anchor="middle" font-size="10.5" fill="#18181b">Out: ~100</text>
 
           <!-- Turn 4: 12,270 tokens = 184px -> Old 139px (187..326) + Tool3 45px (142..187) -->
-          <rect x="502" y="187" width="98" height="139" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 2" />
-          <text x="551" y="253" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">Gửi lại (Cache)</text>
-          <text x="551" y="268" text-anchor="middle" font-size="10" fill="#1e3a8a">9,27k</text>
-          <rect x="502" y="142" width="98" height="45" rx="4" fill="#10b981" />
+          <rect x="502" y="187" width="98" height="139" rx="2" fill="#a1a1aa" stroke="#18181b" stroke-width="1" stroke-dasharray="3 2" />
+          <text x="551" y="253" text-anchor="middle" font-size="10" font-weight="600" fill="#18181b">Gửi lại (Cache)</text>
+          <text x="551" y="268" text-anchor="middle" font-size="10" fill="#18181b">9,27k</text>
+          <rect x="502" y="142" width="98" height="45" rx="4" fill="#27272a" />
           <text x="551" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">+Tool 3 (3,0k)</text>
-          <text x="551" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">12.270</text>
-          <text x="551" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lượt 4</text>
-          <text x="551" y="363" text-anchor="middle" font-size="10.5" fill="#15803d">Out: ~500</text>
+          <text x="551" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#09090b">12.270</text>
+          <text x="551" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#09090b">Lượt 4</text>
+          <text x="551" y="363" text-anchor="middle" font-size="10.5" fill="#18181b">Out: ~500</text>
 
           <!-- Staircase trend line (generous vertical clearance above value labels) -->
-          <path d="M 167 260 L 295 214 L 423 152 L 551 104" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="6 4" />
-          <circle cx="167" cy="260" r="3.5" fill="#ef4444" />
-          <circle cx="295" cy="214" r="3.5" fill="#ef4444" />
-          <circle cx="423" cy="152" r="3.5" fill="#ef4444" />
-          <circle cx="551" cy="104" r="3.5" fill="#ef4444" />
+          <path d="M 167 260 L 295 214 L 423 152 L 551 104" fill="none" stroke="#27272a" stroke-width="2.2" stroke-dasharray="6 4" />
+          <circle cx="167" cy="260" r="3.5" fill="#27272a" />
+          <circle cx="295" cy="214" r="3.5" fill="#27272a" />
+          <circle cx="423" cy="152" r="3.5" fill="#27272a" />
+          <circle cx="551" cy="104" r="3.5" fill="#27272a" />
 
           <!-- Right Summary Panel -->
-          <rect x="652" y="86" width="210" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-          <text x="757" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Tổng kết 4 lượt</text>
+          <rect x="652" y="86" width="210" height="270" rx="14" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="757" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#09090b">Tổng kết 4 lượt</text>
 
-          <rect x="668" y="128" width="178" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe" />
-          <text x="757" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Tổng Input cộng dồn</text>
-          <text x="757" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">28.520 tokens</text>
+          <rect x="668" y="128" width="178" height="58" rx="10" fill="#fafafa" stroke="#d4d4d8" />
+          <text x="757" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#09090b">Tổng Input cộng dồn</text>
+          <text x="757" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="#18181b">28.520 tokens</text>
 
-          <rect x="668" y="198" width="178" height="54" rx="10" fill="#f0fdf4" stroke="#bbf7d0" />
-          <text x="757" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Tổng Output sinh ra</text>
-          <text x="757" y="241" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d">770 tokens</text>
+          <rect x="668" y="198" width="178" height="54" rx="10" fill="#fafafa" stroke="#d4d4d8" />
+          <text x="757" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#18181b">Tổng Output sinh ra</text>
+          <text x="757" y="241" text-anchor="middle" font-size="15" font-weight="800" fill="#18181b">770 tokens</text>
 
-          <rect x="668" y="264" width="178" height="76" rx="10" fill="#fffbeb" stroke="#fcd34d" />
-          <text x="757" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Phần lặp lại (Cache)</text>
+          <rect x="668" y="264" width="178" height="76" rx="10" fill="#f4f4f5" stroke="#a1a1aa" />
+          <text x="757" y="285" text-anchor="middle" font-size="11" font-weight="800" fill="#18181b">Phần lặp lại (Cache)</text>
           <text x="757" y="305" text-anchor="middle" font-size="11" fill="#78350f">~16.520 / 28.520 tokens</text>
-          <text x="757" y="325" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">~58% ở 4 bước; &gt;85% nếu dài</text>
+          <text x="757" y="325" text-anchor="middle" font-size="10.5" font-weight="700" fill="#27272a">~58% ở 4 bước; &gt;85% nếu dài</text>
 
           <!-- Bottom Legend -->
-          <rect x="92" y="384" width="14" height="14" rx="3" fill="#3b82f6" />
-          <text x="112" y="395" font-size="11" fill="#334155">Ngữ cảnh gốc</text>
+          <rect x="92" y="384" width="14" height="14" rx="3" fill="#18181b" />
+          <text x="112" y="395" font-size="11" fill="#3f3f46">Ngữ cảnh gốc</text>
 
-          <rect x="218" y="384" width="14" height="14" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-dasharray="3 2" />
-          <text x="238" y="395" font-size="11" fill="#334155">Lịch sử gửi lại (hưởng Prompt Caching)</text>
+          <rect x="218" y="384" width="14" height="14" rx="3" fill="#a1a1aa" stroke="#18181b" stroke-dasharray="3 2" />
+          <text x="238" y="395" font-size="11" fill="#3f3f46">Lịch sử gửi lại (hưởng Prompt Caching)</text>
 
-          <rect x="478" y="384" width="14" height="14" rx="3" fill="#8b5cf6" />
-          <text x="498" y="395" font-size="11" fill="#334155">Kết quả công cụ mới mỗi lượt</text>
+          <rect x="478" y="384" width="14" height="14" rx="3" fill="#3f3f46" />
+          <text x="498" y="395" font-size="11" fill="#3f3f46">Kết quả công cụ mới mỗi lượt</text>
         </svg>
         <div class="visual-caption">Khi số vòng lặp tăng lên N bước, tổng Input Tokens cộng dồn tăng nhanh gần theo quy luật bậc hai — đó là lý do Agent chạy 30 bước tiêu tốn nhiều hơn rất nhiều so với một lượt trò chuyện thông thường.</div>
       </div>
@@ -498,82 +498,73 @@ sequenceDiagram
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy tự diễn đạt lại bằng lời của mình trước khi bấm mở từng mục để kiểm tra độ chắc chắn của bạn.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích bản chất gốc rễ của Tool Call (Function Calling)</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> AI Model không bao giờ tự bấm nút hay chạm trực tiếp vào ổ cứng. Mô hình vẫn chỉ xuất ra một đoạn <strong>văn bản JSON có cấu trúc</strong> để đề nghị gọi công cụ nằm trong danh sách <em>Tool Definitions</em>. Chính <strong>Harness</strong> chặn đoạn JSON đó lại, thực thi hành động ngoài đời thực, thu khối <code>tool_result</code> rồi nạp ngược vào Context Window để gọi mô hình tiếp.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Mô hình chỉ biết <em>viết phiếu đề nghị bằng JSON</em>, còn Harness mới là <em>đôi tay đi làm việc thật</em> rồi nộp kết quả lại cho mô hình đọc.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách Vòng lặp Agent (Agent Loop) vận hành nhiều bước</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Từ một câu yêu cầu duy nhất của người dùng, Harness có thể điều phối nhiều vòng lặp liên tiếp: gửi ngữ cảnh cho mô hình, nhận phiếu JSON gọi công cụ, thực thi công cụ ngoài thế giới thật, ghép <code>tool_result</code> vào cuối ngữ cảnh rồi gọi lại mô hình. Vòng lặp chỉ dừng khi mô hình xuất câu trả lời cuối không còn gọi công cụ (<code>end_turn</code>), chạm giới hạn an toàn <code>max_steps</code>, hoặc tạm dừng chờ người dùng phê duyệt theo cơ chế Human-in-the-loop.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Vòng tròn S-G-T-N):</strong> <strong>S</strong>uy luận ở mô hình, <strong>G</strong>ọi công cụ bằng JSON, <strong>T</strong>hực thi thật ở Harness, rồi <strong>N</strong>ạp kết quả vào ngữ cảnh để quay lại bước đầu.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích Kinh tế học Token (Bậc thang Input, Prompt Caching và Compaction)</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Bởi vì AI Model có tính <em>Stateless</em> (không tự lưu trí nhớ giữa các lần gọi), ở mỗi lượt lặp mới Harness đều phải gửi lại toàn bộ lịch sử cũ cộng thêm kết quả công cụ mới, tạo thành <strong>biểu đồ bậc thang Input Tokens</strong> tăng cộng dồn rất nhanh. Harness giải quyết bằng hai kỹ thuật song song: <strong>Prompt Caching</strong> tái sử dụng bộ nhớ đệm phần đầu giống nhau để giảm 75 đến 90 phần trăm chi phí, còn <strong>Context Compaction</strong> nén và tóm tắt lịch sử cũ khi khung ngữ cảnh gần đầy.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Input tăng theo kiểu <em>bậc thang cộng dồn</em> vì lượt sau luôn cõng trọn lượt trước. Muốn cứu tiền thì nhờ <strong>Prompt Caching</strong>, còn muốn cứu dung lượng ngữ cảnh thì nhờ <strong>Context Compaction</strong>.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích 4 trụ cột mà Harness dùng để quyết định năng lực và độ an toàn của Agent</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Harness định hình biên độ năng lực của Agent qua bốn trụ cột gồm: bộ công cụ được cấp (hệ thống tệp, Terminal chạy mã, trình duyệt web và chuẩn mở MCP); hộp cát Sandbox cách ly kết hợp cơ chế Human-in-the-loop xin duyệt hành động nhạy cảm; cơ chế tự phục hồi lỗi (<em>Error Recovery</em>) bằng cách gửi thông báo lỗi ngược vào ngữ cảnh để mô hình tự sửa; và bộ nhớ bền vững (<em>Memory</em>) cùng trợ lý phụ (<em>Subagent</em>) để giữ ngữ cảnh chính luôn sạch gọn.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (4 chữ T-S-E-M):</strong> <strong>T</strong>ools tạo tay chân hành động, <strong>S</strong>andbox và phân quyền làm phanh an toàn, <strong>E</strong>rror recovery giúp tự sửa sai, còn <strong>M</strong>emory và Subagent giúp nhớ lâu và chia việc gọn.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích vì sao cùng 1 Model đặt ở 2 Harness khác nhau lại tạo ra kết quả rất khác nhau</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Đặt cùng một AI Model vào ô trò chuyện web trần thì nó phải đoán hoặc tính nhẩm bằng xác suất trên dữ liệu bạn dán thủ công; đặt vào Agent Harness có hệ thống tệp và Sandbox Python thì nó đọc đủ 100 phần trăm tệp gốc, tính toán bằng mã thật chính xác tuyệt đối và tự sửa lỗi định dạng dữ liệu khi cần. Chất lượng trải nghiệm thực tế luôn là tích tổng hòa của <strong>Model, Skill và Harness</strong>.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Cùng một vị bác sĩ giỏi (Model), nhưng để tay không trong căn phòng trống (ô chat trần) sẽ khác hoàn toàn khi đặt vào phòng phẫu thuật đầy đủ thiết bị xét nghiệm (Agent Harness).</div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết LỚP HARNESS">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Model không tự bấm nút</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Chỉ phát ra đề nghị gọi công cụ có cấu trúc</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Harness trực tiếp chạy</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Mở tệp, chạy mã rồi gửi kết quả ngược về</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Tách bạch não và tay</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">An toàn và kiểm soát được quyền thực thi</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Bản chất gọi công cụ</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 364, 198 364 L 18 364" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="357" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Suy luận rồi hành động</text>
+<text x="192" y="378" text-anchor="end" font-size="10.6" fill="#57534e">Quan sát kết quả bước trước để quyết bước sau</text>
+<path d="M 276 418 C 242 418, 236 418, 198 418 L 18 418" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="411" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Tự sửa lỗi khi chạy mã</text>
+<text x="192" y="432" text-anchor="end" font-size="10.6" fill="#57534e">Thấy dữ liệu bẩn liền viết lại mã chuẩn hóa</text>
+<path d="M 276 418 C 242 418, 236 472, 198 472 L 18 472" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="465" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Đặt giới hạn số vòng</text>
+<text x="192" y="486" text-anchor="end" font-size="10.6" fill="#57534e">Chặn lặp vô hạn và xin duyệt thao tác lớn</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Vòng lặp Agent</text>
+<path d="M 550 264 C 608 264, 616 132, 684 132" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 132 C 718 132, 724 78, 760 78 L 942 78" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="71" font-size="11.8" font-weight="600" fill="#14532d">Chi phí hình bậc thang</text>
+<text x="766" y="92" font-size="10.6" fill="#57534e">Mỗi vòng sau gửi kèm toàn bộ lịch sử cũ</text>
+<path d="M 684 132 C 718 132, 724 132, 760 132 L 942 132" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="125" font-size="11.8" font-weight="600" fill="#14532d">Bộ nhớ đệm Prompt</text>
+<text x="766" y="146" font-size="10.6" fill="#57534e">Giảm mạnh chi phí phần tiền tố lặp lại</text>
+<path d="M 684 132 C 718 132, 724 186, 760 186 L 942 186" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="179" font-size="11.8" font-weight="600" fill="#14532d">Nén ngữ cảnh thông minh</text>
+<text x="766" y="200" font-size="10.6" fill="#57534e">Chỉ giữ thông tin cần thiết từ kết quả công cụ</text>
+<rect x="612" y="115" width="144" height="34" rx="17" fill="#15803d" />
+<text x="684" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kinh tế học Token</text>
+<path d="M 550 296 C 608 296, 616 418, 684 418" fill="none" stroke="#7e22ce" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 418 C 718 418, 724 364, 760 364 L 942 364" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="357" font-size="11.8" font-weight="600" fill="#581c87">Cùng Model, khác Harness</text>
+<text x="766" y="378" font-size="10.6" fill="#57534e">Kết quả thực tế chênh nhau rất rõ rệt</text>
+<path d="M 684 418 C 718 418, 724 418, 760 418 L 942 418" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="411" font-size="11.8" font-weight="600" fill="#581c87">Chạy mã trong Sandbox</text>
+<text x="766" y="432" font-size="10.6" fill="#57534e">Tính toán hàng nghìn dòng chính xác tuyệt đối</text>
+<path d="M 684 418 C 718 418, 724 472, 760 472 L 942 472" fill="none" stroke="#a855f7" stroke-width="1.6" />
+<text x="766" y="465" font-size="11.8" font-weight="600" fill="#581c87">Quản lý bộ nhớ và quyền</text>
+<text x="766" y="486" font-size="10.6" fill="#57534e">Cân bằng giữa tự động hóa và an toàn</text>
+<rect x="612" y="401" width="144" height="34" rx="17" fill="#7e22ce" />
+<text x="684" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Biên độ năng lực</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">LỚP HARNESS</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Đi sâu Bài 05</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (16 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/16 • Đã trả lời: 0/16</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -607,72 +598,6 @@ sequenceDiagram
         ]
       },
       {
-        question: "Làm thế nào để AI Model biết hiện tại nó có những công cụ nào được phép gọi (ví dụ <code>read_file</code>, <code>web_search</code>) và cần truyền tham số gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Harness đính kèm bản mô tả danh sách công cụ (Tool Definitions: tên, công dụng, tham số) vào phần đầu của Context Window trước khi gửi cho Model.",
-            explanation: "Nhờ đọc Tool Definitions nằm ngay trong Context Window, Model biết chính xác tên công cụ và định dạng tham số JSON cần xuất ra."
-          },
-          {
-            text: "Model tự quét toàn bộ phần mềm đang cài trên máy tính của bạn ở mỗi lần mở ứng dụng.",
-            explanation: "Model không có khả năng tự quét máy tính; nó chỉ nhìn thấy những gì Harness đưa vào Context Window."
-          },
-          {
-            text: "Người dùng bắt buộc phải gõ mã nguồn của từng công cụ vào cuối mỗi câu chat.",
-            explanation: "Người dùng chỉ cần gõ yêu cầu bằng ngôn ngữ tự nhiên; việc khai báo Tool Definitions do Harness tự động chuẩn bị phía sau."
-          },
-          {
-            text: "Mọi công cụ của mọi ứng dụng trên thế giới đều đã được đóng cứng cố định lúc huấn luyện Model.",
-            explanation: "Model chỉ học cách sử dụng định dạng gọi công cụ tổng quát; còn bộ công cụ cụ thể ở mỗi phiên làm việc hoàn toàn do Harness cung cấp động."
-          }
-        ]
-      },
-      {
-        question: "Sau khi Harness thực thi công cụ thật và thu được kết quả (<code>tool_result</code>), Harness làm gì tiếp theo?",
-        correct: 2,
-        options: [
-          {
-            text: "In nguyên văn đoạn dữ liệu thô đó ra màn hình rồi kết thúc luôn cuộc trò chuyện.",
-            explanation: "Nếu kết thúc ngay thì Model chưa hề đọc kết quả để tổng hợp hay trả lời câu hỏi gốc của người dùng."
-          },
-          {
-            text: "Xóa sạch câu hỏi ban đầu của người dùng để tiết kiệm bộ nhớ rồi chỉ gửi riêng <code>tool_result</code> cho Model.",
-            explanation: "Nếu xóa câu hỏi ban đầu, Model sẽ không biết phải làm gì với đoạn dữ liệu vừa nhận được."
-          },
-          {
-            text: "Ghép <code>tool_result</code> vào cuối Context Window hiện tại rồi gửi toàn bộ lịch sử đó để gọi Model thêm một lượt nữa.",
-            explanation: "Đây là mắt xích cốt lõi của Agent Loop: nạp kết quả thế giới thật ngược lại vào ngữ cảnh để Model tiếp tục suy luận."
-          },
-          {
-            text: "Dùng <code>tool_result</code> để huấn luyện lại trọng số (weights) của Model ngay lập tức.",
-            explanation: "Không có quá trình huấn luyện lại trọng số nào xảy ra lúc sử dụng; dữ liệu chỉ được đưa vào Context Window tạm thời của phiên."
-          }
-        ]
-      },
-      {
-        question: "Trong phép ẩn dụ 'Chuyên gia trong phòng kín', vai trò của AI Model và Harness tương ứng với ai?",
-        correct: 3,
-        options: [
-          {
-            text: "Model là tủ hồ sơ lưu tài liệu, còn Harness là câu hỏi của khách hàng.",
-            explanation: "Model không phải tủ hồ sơ tĩnh, còn Harness là bộ điều phối thực thi công cụ chứ không phải câu hỏi."
-          },
-          {
-            text: "Model là người trợ lý chạy đi lấy tài liệu bên ngoài, còn Harness ngồi yên trong phòng kín.",
-            explanation: "Bị đảo ngược vai trò: Model mới là bên nằm trong phòng kín chỉ giao tiếp qua văn bản, còn Harness ở bên ngoài làm việc thật."
-          },
-          {
-            text: "Cả Model và Harness đều là hai tủ hồ sơ tách biệt không giao tiếp với nhau.",
-            explanation: "Model và Harness giao tiếp liên tục qua lại trong từng vòng lặp bằng các thông điệp có cấu trúc."
-          },
-          {
-            text: "Model là chuyên gia suy luận trong phòng kín chỉ viết giấy đề nghị, còn Harness là trợ lý ngoài đời thực đi mở tủ hồ sơ và dùng máy tính rồi đẩy kết quả qua khe cửa.",
-            explanation: "Phép ẩn dụ này phản ánh chính xác ranh giới giữa suy luận sinh chữ (Model) và tương tác thế giới thật (Harness)."
-          }
-        ]
-      },
-      {
         question: "Điều kiện nào dưới đây khiến Vòng lặp Agent (Agent Loop) kết thúc một cách tự nhiên và trả kết quả cuối cùng cho người dùng?",
         correct: 1,
         options: [
@@ -691,72 +616,6 @@ sequenceDiagram
           {
             text: "Khi số lượng Output Tokens bằng đúng số lượng Input Tokens.",
             explanation: "Không có quy tắc nào bắt Output phải bằng Input; trong thực tế Input của Agent Loop thường lớn hơn Output rất nhiều lần."
-          }
-        ]
-      },
-      {
-        question: "Vì sao mọi Agent Harness chuyên nghiệp đều đặt một giới hạn số bước tối đa (<code>max_steps</code>) cho vòng lặp Agent?",
-        correct: 2,
-        options: [
-          {
-            text: "Vì AI Model chỉ biết đếm tối đa đến 5 bước.",
-            explanation: "Model không bị giới hạn chỉ đếm đến 5; giới hạn bước là quy định an toàn do kỹ sư thiết kế Harness đặt ra."
-          },
-          {
-            text: "Để ép Model luôn trả lời thật ngắn dưới 2 câu.",
-            explanation: "<code>max_steps</code> kiểm soát số lượt lặp gọi công cụ, không ép độ dài câu trả lời dưới 2 câu."
-          },
-          {
-            text: "Để ngăn vòng lặp chạy vô tận nếu Agent bị kẹt thử đi thử lại một lỗi, tránh đốt cạn ngân sách token và thời gian.",
-            explanation: "Nếu gặp lỗi không tự giải quyết được, không có <code>max_steps</code> Agent có thể lặp hàng trăm lần gây tốn kém chi phí khổng lồ."
-          },
-          {
-            text: "Vì mỗi công cụ trên máy tính chỉ được phép mở 1 lần duy nhất mỗi ngày.",
-            explanation: "Công cụ đọc tệp hay chạy mã có thể gọi nhiều lần bình thường; <code>max_steps</code> chỉ để chặn vòng lặp mất kiểm soát."
-          }
-        ]
-      },
-      {
-        question: "Nguyên nhân gốc rễ khiến tổng Input Tokens tăng theo hình 'bậc thang cộng dồn' qua các lượt trong Agent Loop là gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Vì AI Model có tính Stateless (không tự giữ trí nhớ giữa các lần gọi), nên ở mỗi lượt mới Harness phải gửi lại toàn bộ lịch sử trước đó cộng thêm kết quả công cụ vừa thu được.",
-            explanation: "Do phải gửi lại toàn bộ tiền tố cũ cộng dữ liệu công cụ mới ở từng lượt, tổng lượng Input gửi qua nhiều lượt cộng dồn tăng rất nhanh."
-          },
-          {
-            text: "Vì mỗi lần gọi công cụ, hệ thống tự động nhân đôi cỡ chữ của văn bản đầu vào.",
-            explanation: "Cỡ chữ giao diện hoàn toàn không ảnh hưởng đến số lượng tokens."
-          },
-          {
-            text: "Vì các nhà cung cấp AI cố tình tính sai gấp 10 lần khi thấy có chữ JSON.",
-            explanation: "Số lượng token được đếm minh bạch theo đúng số token thực tế gửi vào ở mỗi lượt gọi API."
-          },
-          {
-            text: "Vì người dùng gõ câu hỏi mới dài hơn sau mỗi lượt công cụ chạy.",
-            explanation: "Người dùng chỉ gõ đúng 1 câu ở Lượt 1; sự phình to đến từ các <code>tool_result</code> và việc lặp lại toàn bộ lịch sử."
-          }
-        ]
-      },
-      {
-        question: "Giả sử Lượt 1 gửi 2.000 input tokens (output 100), sau đó công cụ 1 trả về 3.000 tokens. Ở Lượt 2 (chưa nén ngữ cảnh), lượng Input Tokens Harness phải gửi lên Model xấp xỉ bao nhiêu?",
-        correct: 3,
-        options: [
-          {
-            text: "Chỉ 3.000 tokens (chỉ gửi riêng kết quả công cụ 1).",
-            explanation: "Nếu chỉ gửi kết quả công cụ 1 mà bỏ Lượt 1, Model sẽ quên mất System Prompt, Tool Definitions và câu hỏi của người dùng."
-          },
-          {
-            text: "2.000 tokens (giữ nguyên như Lượt 1).",
-            explanation: "Không thể giữ nguyên 2.000 vì phải cộng thêm output của Lượt 1 và 3.000 tokens kết quả công cụ 1."
-          },
-          {
-            text: "100 tokens (chỉ gửi phần Model vừa xuất ra).",
-            explanation: "Chỉ gửi 100 tokens output thì thiếu cả ngữ cảnh ban đầu lẫn kết quả công cụ."
-          },
-          {
-            text: "Khoảng 5.100 tokens (gồm 2.000 input Lượt 1 cộng 100 output Lượt 1 cộng 3.000 kết quả công cụ 1).",
-            explanation: "Chính xác! Mỗi lượt mới mang theo trọn vẹn những gì đã diễn ra ở các lượt trước cộng thêm kết quả công cụ vừa thu được."
           }
         ]
       },
@@ -783,50 +642,6 @@ sequenceDiagram
         ]
       },
       {
-        question: "Kỹ thuật Prompt Caching giúp giảm chi phí mạnh trong Agent Loop bằng cơ chế nào?",
-        correct: 2,
-        options: [
-          {
-            text: "Tự động xóa bớt 80% chữ trong tài liệu của người dùng trước khi gửi cho Model.",
-            explanation: "Prompt Caching không xóa chữ nào của bạn; Model vẫn nhận đủ 100% nội dung ngữ cảnh."
-          },
-          {
-            text: "Tự động chuyển sang một AI Model miễn phí ở Lượt 2 trở đi.",
-            explanation: "Prompt Caching hoạt động trên chính cùng một Model, không đổi sang Model khác."
-          },
-          {
-            text: "Lưu đệm trạng thái tính toán của phần tiền tố giống hệt nhau giữa các lượt (System Prompt, Tool Definitions, lịch sử cũ) để tái sử dụng với chi phí thấp hơn 75 đến 90 phần trăm.",
-            explanation: "Vì phần đầu Context Window lặp lại y nguyên qua các bước Agent Loop, tái sử dụng bộ nhớ đệm KV Cache tiết kiệm phần lớn chi phí và tăng tốc phản hồi."
-          },
-          {
-            text: "Tắt hết các công cụ để Agent chỉ trả lời trong 1 lượt duy nhất.",
-            explanation: "Prompt Caching giữ nguyên sức mạnh lặp nhiều bước của Agent chứ không tắt công cụ."
-          }
-        ]
-      },
-      {
-        question: "Vì sao ngoài Prompt Caching, một Harness chạy tác vụ dài vẫn cần thêm kỹ thuật Context Compaction (nén và tóm tắt ngữ cảnh)?",
-        correct: 0,
-        options: [
-          {
-            text: "Vì Prompt Caching chỉ giảm chi phí chứ không làm nhỏ dung lượng Context Window; khi lặp quá nhiều bước, cần nén bớt kết quả công cụ cũ để tránh đầy giới hạn ngữ cảnh và tránh nhiễu (Context Rot).",
-            explanation: "Nén ngữ cảnh giúp giữ lại dữ kiện cốt lõi, hạ độ cao của bậc thang token và giúp Model tập trung tốt hơn ở các bước dài hơi."
-          },
-          {
-            text: "Vì Prompt Caching làm chữ tiếng Việt bị mất dấu nên cần tóm tắt lại.",
-            explanation: "Prompt Caching giữ nguyên chính xác từng token, hoàn toàn không làm lỗi dấu tiếng Việt."
-          },
-          {
-            text: "Vì Context Compaction giúp AI tự đoán mật khẩu của các tệp bị khóa.",
-            explanation: "Context Compaction chỉ tóm gọn lịch sử hội thoại trong Context Window, không liên quan đến mở khóa mật khẩu."
-          },
-          {
-            text: "Vì hai kỹ thuật này là một, chỉ khác tên gọi ở các hãng khác nhau.",
-            explanation: "Đây là hai cơ chế khác nhau rõ rệt: Caching tái sử dụng phép tính nguyên bản của phần tiền tố; Compaction nén và tóm tắt nội dung cũ thành ít token hơn."
-          }
-        ]
-      },
-      {
         question: "Cơ chế Human-in-the-loop (xin người dùng phê duyệt) trong Harness nên được áp dụng nghiêm ngặt nhất cho nhóm hành động nào dưới đây?",
         correct: 3,
         options: [
@@ -845,72 +660,6 @@ sequenceDiagram
           {
             text: "Xóa vĩnh viễn thư mục dữ liệu, gửi email ra ngoài cho khách hàng, hoặc thực hiện giao dịch thanh toán.",
             explanation: "Các hành động có tác động thực tế, khó hoặc không thể hoàn tác bắt buộc phải có bước dừng xin người dùng xác nhận trước khi Harness thực thi."
-          }
-        ]
-      },
-      {
-        question: "Vai trò của Sandbox (hộp cát cách ly) trong một Agent Harness có công cụ chạy mã (Terminal hoặc Python) là gì?",
-        correct: 1,
-        options: [
-          {
-            text: "Tăng độ sáng tạo (Temperature) của Model khi viết báo cáo.",
-            explanation: "Temperature là tham số lấy mẫu của Model, không liên quan đến Sandbox."
-          },
-          {
-            text: "Tạo môi trường thực thi cách ly an toàn để mã nguồn do AI viết chạy trong phạm vi kiểm soát, không thể vô tình phá hỏng hệ thống hay truy cập dữ liệu ngoài vùng cho phép.",
-            explanation: "Sandbox là lớp cách ly bảo vệ máy chủ và dữ liệu người dùng khi Agent thực thi lệnh hay mã tự sinh."
-          },
-          {
-            text: "Lưu trữ vĩnh viễn mọi đoạn chat của tất cả người dùng chung một chỗ.",
-            explanation: "Ngược lại, Sandbox cô lập từng môi trường thực thi riêng biệt và thường dọn sạch sau khi hoàn thành."
-          },
-          {
-            text: "Dịch mã Python sang văn bản tiếng Việt để người dùng dễ đọc hơn.",
-            explanation: "Sandbox là môi trường chạy mã an toàn, không phải công cụ dịch thuật."
-          }
-        ]
-      },
-      {
-        question: "Trong Agent Loop, điều gì xảy ra với cơ chế Tự phục hồi lỗi (Error Recovery) khi Model gọi <code>read_file('bao_cao_t9.csv')</code> nhưng tên tệp thật là <code>baocao_T9.csv</code>?",
-        correct: 2,
-        options: [
-          {
-            text: "Harness tự động bịa ra một bảng số liệu giả để Model có cái trả lời cho xong.",
-            explanation: "Bịa dữ liệu sẽ gây sai lệch nghiêm trọng; Harness luôn trả đúng trạng thái thật từ hệ thống."
-          },
-          {
-            text: "Ứng dụng lập tức sập nguồn và xóa sạch toàn bộ cuộc trò chuyện hiện tại.",
-            explanation: "Harness tốt bắt lỗi có kiểm soát để vòng lặp tiếp tục tự sửa, không làm sập phiên làm việc."
-          },
-          {
-            text: "Harness bắt thông báo lỗi 'không tìm thấy tệp' rồi gửi ngược vào Context Window; ở lượt tiếp theo Model đọc lỗi, tự liệt kê thư mục để tìm đúng tên tệp và đọc lại.",
-            explanation: "Nhờ truyền lỗi ngược thành <code>tool_result</code>, Model có thông tin phản hồi để tự điều chỉnh kế hoạch ở bước kế tiếp."
-          },
-          {
-            text: "AI Model tự động đổi tên mọi tệp trên ổ cứng của bạn cho khớp với tên nó vừa đoán.",
-            explanation: "Model không có quyền tự ý đổi tên tệp người dùng khi chỉ gọi công cụ đọc tệp."
-          }
-        ]
-      },
-      {
-        question: "Lợi ích lớn nhất của việc Harness dùng Subagent (trợ lý phụ có Context Window riêng) cho tác vụ đọc 15 tài liệu dài tìm vài con số cốt lõi là gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Giữ Context Window của Agent chính sạch gọn (chỉ nhận bản tóm tắt ngắn từ Subagent), tránh phình bậc thang token và giảm nhiễu ngữ cảnh.",
-            explanation: "Thay vì nhồi hàng trăm nghìn token văn bản thô từ 15 tệp vào lịch sử chính, Subagent xử lý cô lập rồi chỉ trả về tinh hoa cần thiết."
-          },
-          {
-            text: "Để không cần dùng tới bất kỳ AI Model nào nữa.",
-            explanation: "Subagent bản chất vẫn gọi AI Model trong một phiên ngữ cảnh riêng biệt."
-          },
-          {
-            text: "Để bỏ qua mọi kiểm duyệt phân quyền và tự do xóa tệp.",
-            explanation: "Subagent vẫn chịu sự quản lý phân quyền và Sandbox của Harness như Agent chính."
-          },
-          {
-            text: "Để biến mọi tài liệu PDF thành tập tin âm thanh.",
-            explanation: "Subagent dùng để phân tách ngữ cảnh và khối lượng công việc, không phải bộ chuyển đổi âm thanh."
           }
         ]
       },

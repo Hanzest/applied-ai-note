@@ -289,7 +289,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive Quiz Engine (Shows why correct is right & each other is wrong)
+     3. Interactive Card-Stack Quiz Engine
      ------------------------------------------------------------------------ */
   function initQuiz() {
     const container = document.getElementById("quizContainer");
@@ -299,17 +299,23 @@
     const pageId = getCurrentPageId();
     const letters = ["A", "B", "C", "D", "E"];
     const state = {
+      current: 0,
+      finished: false,
       answered: new Map() // index -> chosenIndex
     };
 
-    function updateScoreUI() {
+    function getCounts() {
       const total = data.length;
       const answeredCount = state.answered.size;
       let correctCount = 0;
       state.answered.forEach((chosen, qIdx) => {
         if (chosen === data[qIdx].correct) correctCount++;
       });
+      return { total, answeredCount, correctCount };
+    }
 
+    function updateScoreUI() {
+      const { total, answeredCount, correctCount } = getCounts();
       const scoreEl = document.getElementById("quizScoreText");
       if (scoreEl) {
         scoreEl.textContent = `Điểm: ${correctCount}/${total} • Đã trả lời: ${answeredCount}/${total}`;
@@ -324,101 +330,222 @@
       saveProgress(progress);
     }
 
-    function renderQuiz() {
+    function renderStack() {
       container.innerHTML = "";
-      state.answered.clear();
+      const total = data.length;
 
-      data.forEach((q, qIdx) => {
-        const qCard = document.createElement("div");
-        qCard.className = "quiz-question";
-        qCard.id = `q-${qIdx + 1}`;
+      // Top dot indicator bar
+      const dotsBar = document.createElement("div");
+      dotsBar.className = "quiz-stack-dots";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "quiz-stack-dot";
+        const isAnswered = state.answered.has(i);
+        const isCorrect = isAnswered && state.answered.get(i) === data[i].correct;
+        if (!state.finished && i === state.current) dot.classList.add("active");
+        if (isAnswered) dot.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        dot.textContent = isAnswered ? (isCorrect ? "✓" : "✗") : String(i + 1);
+        dot.title = `Câu ${i + 1}`;
+        dot.addEventListener("click", () => {
+          state.finished = false;
+          state.current = i;
+          renderStack();
+        });
+        dotsBar.appendChild(dot);
+      }
+      container.appendChild(dotsBar);
 
-        const title = document.createElement("div");
-        title.className = "quiz-question-title";
-        title.innerHTML = `<span class="quiz-q-num">Câu ${qIdx + 1}/${data.length}</span>${q.question}`;
-        qCard.appendChild(title);
+      // Stack stage
+      const stage = document.createElement("div");
+      stage.className = "quiz-stack-stage";
 
-        const optionsWrap = document.createElement("div");
-        optionsWrap.className = "quiz-options";
+      if (state.finished) {
+        const { correctCount } = getCounts();
+        const pct = Math.round((correctCount / total) * 100);
+        const summary = document.createElement("div");
+        summary.className = "quiz-stack-card quiz-summary-card";
+        summary.innerHTML = `
+          <div class="quiz-summary-badge">HOÀN THÀNH ${total}/${total} CÂU</div>
+          <h3 class="quiz-summary-score">${correctCount} / ${total} câu đúng (${pct}%)</h3>
+          <p class="quiz-summary-msg">
+            ${
+              correctCount === total
+                ? "Xuất sắc! Bạn đã nắm chắc toàn bộ nguyên lý cốt lõi của bài học này."
+                : correctCount >= Math.ceil(total * 0.6)
+                  ? "Khá vững rồi! Bạn có thể bấm lại các ô số phía trên để xem kỹ hơn những câu vừa nhầm."
+                  : "Bạn nên liếc lại Mindmap tổng kết phía trên rồi làm lại bộ thẻ một lượt để nhớ chắc bản chất."
+            }
+          </p>
+          <div class="quiz-stack-actions" style="justify-content: center;">
+            <button type="button" class="btn" id="quizReviewFirstBtn">← Xem lại từng câu</button>
+            <button type="button" class="btn btn-primary" id="quizRetryInsideBtn">Làm lại từ đầu</button>
+          </div>
+        `;
+        stage.appendChild(summary);
+        container.appendChild(stage);
 
-        const feedbackBox = document.createElement("div");
-        feedbackBox.className = "quiz-feedback";
+        summary.querySelector("#quizReviewFirstBtn").addEventListener("click", () => {
+          state.finished = false;
+          state.current = 0;
+          renderStack();
+        });
+        summary.querySelector("#quizRetryInsideBtn").addEventListener("click", resetQuiz);
+        return;
+      }
 
-        q.options.forEach((opt, optIdx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "quiz-option";
-          btn.innerHTML = `
-            <span class="quiz-opt-letter">${letters[optIdx]}</span>
-            <span>${opt.text}</span>
-          `;
+      const remaining = total - 1 - state.current;
+      if (remaining >= 2) {
+        const back2 = document.createElement("div");
+        back2.className = "quiz-stack-layer layer-2";
+        back2.setAttribute("aria-hidden", "true");
+        stage.appendChild(back2);
+      }
+      if (remaining >= 1) {
+        const back1 = document.createElement("div");
+        back1.className = "quiz-stack-layer layer-1";
+        back1.setAttribute("aria-hidden", "true");
+        stage.appendChild(back1);
+      }
 
-          btn.addEventListener("click", () => {
-            if (state.answered.has(qIdx)) return;
-            state.answered.set(qIdx, optIdx);
+      const qIdx = state.current;
+      const q = data[qIdx];
+      const chosenIdx = state.answered.has(qIdx) ? state.answered.get(qIdx) : null;
 
-            const allBtns = optionsWrap.querySelectorAll(".quiz-option");
-            allBtns.forEach((b, idx) => {
-              b.disabled = true;
-              if (idx === q.correct) {
-                b.classList.add("correct");
-              } else if (idx === optIdx) {
-                b.classList.add("wrong");
-              }
-            });
+      const card = document.createElement("div");
+      card.className = "quiz-stack-card";
 
-            const isRight = optIdx === q.correct;
-            const reasonsHtml = q.options
-              .map((o, idx) => {
-                const isThisCorrect = idx === q.correct;
-                const isPickedWrong = idx === optIdx && !isThisCorrect;
-                const cls = isThisCorrect
-                  ? "reason-correct"
-                  : isPickedWrong
-                    ? "reason-picked-wrong"
-                    : "reason-wrong";
-                const prefix = isThisCorrect
-                  ? `✓ Đáp án ${letters[idx]} (Đúng):`
-                  : `✗ Đáp án ${letters[idx]} (Sai):`;
-                return `<li class="quiz-reason-item ${cls}"><strong>${prefix}</strong> ${o.explanation}</li>`;
-              })
-              .join("");
+      const title = document.createElement("div");
+      title.className = "quiz-question-title";
+      title.innerHTML = `<span class="quiz-q-num">Thẻ ${qIdx + 1}/${total}</span>${q.question}`;
+      card.appendChild(title);
 
-            feedbackBox.innerHTML = `
-              <div class="quiz-feedback-status ${isRight ? "is-correct" : "is-wrong"}">
-                ${
-                  isRight
-                    ? `Chính xác! Bạn đã chọn đúng đáp án ${letters[q.correct]}.`
-                    : `Chưa chính xác. Bạn chọn ${letters[optIdx]}, đáp án đúng là ${letters[q.correct]}.`
-                }
-              </div>
-              <ul class="quiz-reason-list">${reasonsHtml}</ul>
-            `;
-            feedbackBox.classList.add("show");
-            updateScoreUI();
-          });
+      const optionsWrap = document.createElement("div");
+      optionsWrap.className = "quiz-options";
 
-          optionsWrap.appendChild(btn);
+      const feedbackBox = document.createElement("div");
+      feedbackBox.className = "quiz-feedback";
+
+      function showFeedback(picked) {
+        const isRight = picked === q.correct;
+        const correctOpt = q.options[q.correct];
+        const pickedOpt = q.options[picked];
+
+        let summaryHtml = `
+          <div class="quiz-feedback-status ${isRight ? "is-correct" : "is-wrong"}">
+            ${
+              isRight
+                ? `✓ Chính xác! Đáp án đúng là ${letters[q.correct]}.`
+                : `✗ Chưa đúng. Bạn chọn ${letters[picked]}, đáp án đúng là ${letters[q.correct]}.`
+            }
+          </div>
+          <p class="quiz-feedback-main"><strong>Vì sao ${letters[q.correct]} đúng:</strong> ${correctOpt.explanation}</p>
+        `;
+
+        if (!isRight) {
+          summaryHtml += `<p class="quiz-feedback-main"><strong>Vì sao ${letters[picked]} chưa đúng:</strong> ${pickedOpt.explanation}</p>`;
+        }
+
+        const otherHtml = q.options
+          .map((o, idx) => {
+            const prefix = idx === q.correct ? `✓ ${letters[idx]}` : `✗ ${letters[idx]}`;
+            return `<li><strong>${prefix}:</strong> ${o.explanation}</li>`;
+          })
+          .join("");
+
+        summaryHtml += `
+          <details class="quiz-all-reasons">
+            <summary>Xem giải thích đầy đủ cả ${q.options.length} phương án</summary>
+            <ul>${otherHtml}</ul>
+          </details>
+        `;
+
+        feedbackBox.innerHTML = summaryHtml;
+        feedbackBox.classList.add("show");
+      }
+
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.innerHTML = `
+          <span class="quiz-opt-letter">${letters[optIdx]}</span>
+          <span>${opt.text}</span>
+        `;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (optIdx === q.correct) btn.classList.add("correct");
+          else if (optIdx === chosenIdx) btn.classList.add("wrong");
+        }
+
+        btn.addEventListener("click", () => {
+          if (state.answered.has(qIdx)) return;
+          state.answered.set(qIdx, optIdx);
+          updateScoreUI();
+          renderStack();
         });
 
-        qCard.appendChild(optionsWrap);
-        qCard.appendChild(feedbackBox);
-        container.appendChild(qCard);
+        optionsWrap.appendChild(btn);
       });
 
-      const scoreEl = document.getElementById("quizScoreText");
-      if (scoreEl) {
-        scoreEl.textContent = `Điểm: 0/${data.length} • Đã trả lời: 0/${data.length}`;
+      card.appendChild(optionsWrap);
+      if (chosenIdx !== null) {
+        showFeedback(chosenIdx);
       }
+      card.appendChild(feedbackBox);
+
+      // Navigation footer inside card
+      const navRow = document.createElement("div");
+      navRow.className = "quiz-stack-actions";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "btn";
+      prevBtn.textContent = "← Thẻ trước";
+      prevBtn.disabled = qIdx === 0;
+      prevBtn.addEventListener("click", () => {
+        if (state.current > 0) {
+          state.current--;
+          renderStack();
+        }
+      });
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = chosenIdx !== null ? "btn btn-primary" : "btn";
+      nextBtn.textContent = qIdx === total - 1 ? "Xem tổng kết →" : "Thẻ tiếp theo →";
+      nextBtn.addEventListener("click", () => {
+        if (qIdx === total - 1) {
+          state.finished = true;
+        } else {
+          state.current++;
+        }
+        renderStack();
+      });
+
+      navRow.appendChild(prevBtn);
+      navRow.appendChild(nextBtn);
+      card.appendChild(navRow);
+
+      stage.appendChild(card);
+      container.appendChild(stage);
     }
 
-    renderQuiz();
+    function resetQuiz() {
+      state.current = 0;
+      state.finished = false;
+      state.answered.clear();
+      updateScoreUI();
+      renderStack();
+    }
+
+    updateScoreUI();
+    renderStack();
 
     const resetBtn = document.getElementById("quizResetBtn");
     if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        renderQuiz();
-      });
+      resetBtn.addEventListener("click", resetQuiz);
     }
   }
 

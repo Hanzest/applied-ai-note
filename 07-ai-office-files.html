@@ -6,7 +6,7 @@
   <title>Bài 07: Ứng dụng AI tạo file Word (.docx), Excel (.xlsx) và Tài liệu Văn phòng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-page="07">
@@ -26,8 +26,8 @@
       <a href="#sec-2">2. Cách AI tạo tệp thật</a>
       <a href="#sec-3">3. Phối hợp 3 lớp</a>
       <a href="#sec-4">4. Rủi ro và nguyên tắc</a>
-      <a href="#wrapup">Wrap-up</a>
-      <a href="#exercises">Bài tập (12 câu)</a>
+      <a href="#wrapup">Mindmap</a>
+      <a href="#exercises">Bài tập (5 thẻ)</a>
     </nav>
 
     <!-- 1. GIỚI THIỆU -->
@@ -87,75 +87,75 @@
         <svg viewBox="0 0 920 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ minh họa tệp bao_cao.xlsx và hop_dong.docx mở gói nén thành ba nhóm thông tin rõ ràng">
           <defs>
             <marker id="arrOffice" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#52525b" />
             </marker>
           </defs>
 
           <!-- Background panels -->
-          <rect x="16" y="16" width="436" height="356" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2" />
-          <rect x="468" y="16" width="436" height="356" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
+          <rect x="16" y="16" width="436" height="356" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
+          <rect x="468" y="16" width="436" height="356" rx="16" fill="#fafafa" stroke="#a1a1aa" stroke-width="2" />
 
           <!-- LEFT: EXCEL -->
-          <text x="234" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">BÊN TRONG TỆP EXCEL (.xlsx)</text>
+          <text x="234" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#18181b">BÊN TRONG TỆP EXCEL (.xlsx)</text>
 
-          <rect x="34" y="64" width="154" height="48" rx="10" fill="#15803d" />
+          <rect x="34" y="64" width="154" height="48" rx="10" fill="#18181b" />
           <text x="111" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">bao_cao.xlsx</text>
-          <text x="111" y="102" text-anchor="middle" font-size="10.5" fill="#dcfce7">Nhìn ngoài như 1 tệp</text>
+          <text x="111" y="102" text-anchor="middle" font-size="10.5" fill="#d4d4d8">Nhìn ngoài như 1 tệp</text>
 
-          <line x1="190" y1="88" x2="246" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arrOffice)" />
-          <text x="218" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Mở gói</text>
+          <line x1="190" y1="88" x2="246" y2="88" stroke="#52525b" stroke-width="2" marker-end="url(#arrOffice)" />
+          <text x="218" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b">Mở gói</text>
 
-          <rect x="252" y="64" width="182" height="48" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" />
-          <text x="343" y="85" text-anchor="middle" font-size="12.5" font-weight="800" fill="#166534">Gói nén (.zip)</text>
-          <text x="343" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Chứa văn bản có cấu trúc</text>
+          <rect x="252" y="64" width="182" height="48" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="2" stroke-dasharray="5,3" />
+          <text x="343" y="85" text-anchor="middle" font-size="12.5" font-weight="800" fill="#18181b">Gói nén (.zip)</text>
+          <text x="343" y="102" text-anchor="middle" font-size="10.5" fill="#52525b">Chứa văn bản có cấu trúc</text>
 
           <!-- Connector left -->
-          <line x1="343" y1="112" x2="343" y2="130" stroke="#16a34a" stroke-width="2" />
-          <line x1="56" y1="130" x2="412" y2="130" stroke="#16a34a" stroke-width="1.5" />
+          <line x1="343" y1="112" x2="343" y2="130" stroke="#18181b" stroke-width="2" />
+          <line x1="56" y1="130" x2="412" y2="130" stroke="#18181b" stroke-width="1.5" />
 
           <!-- Excel human-readable cards -->
-          <rect x="34" y="144" width="400" height="62" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
-          <text x="52" y="169" font-size="13" font-weight="800" fill="#166534">1. Nội dung ô &amp; Công thức</text>
-          <text x="52" y="191" font-size="11.5" fill="#334155">Chữ, con số từng bảng và công thức (=SUM, =IF...)</text>
+          <rect x="34" y="144" width="400" height="62" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="52" y="169" font-size="13" font-weight="800" fill="#18181b">1. Nội dung ô &amp; Công thức</text>
+          <text x="52" y="191" font-size="11.5" fill="#3f3f46">Chữ, con số từng bảng và công thức (=SUM, =IF...)</text>
 
-          <rect x="34" y="218" width="400" height="62" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5" />
-          <text x="52" y="243" font-size="13" font-weight="800" fill="#166534">2. Định dạng màu sắc &amp; Cỡ chữ</text>
-          <text x="52" y="265" font-size="11.5" fill="#334155">Phông chữ, màu nền, viền bảng và định dạng số tiền</text>
+          <rect x="34" y="218" width="400" height="62" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="52" y="243" font-size="13" font-weight="800" fill="#18181b">2. Định dạng màu sắc &amp; Cỡ chữ</text>
+          <text x="52" y="265" font-size="11.5" fill="#3f3f46">Phông chữ, màu nền, viền bảng và định dạng số tiền</text>
 
-          <rect x="34" y="292" width="400" height="62" rx="12" fill="#dcfce7" stroke="#86efac" stroke-width="1.5" />
-          <text x="52" y="317" font-size="13" font-weight="800" fill="#14532d">3. Hình ảnh &amp; Biểu đồ</text>
-          <text x="52" y="339" font-size="11.5" fill="#166534">Biểu đồ gắn với dữ liệu và hình ảnh, logo đính kèm</text>
+          <rect x="34" y="292" width="400" height="62" rx="12" fill="#d4d4d8" stroke="#a1a1aa" stroke-width="1.5" />
+          <text x="52" y="317" font-size="13" font-weight="800" fill="#18181b">3. Hình ảnh &amp; Biểu đồ</text>
+          <text x="52" y="339" font-size="11.5" fill="#18181b">Biểu đồ gắn với dữ liệu và hình ảnh, logo đính kèm</text>
 
           <!-- RIGHT: WORD -->
-          <text x="686" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">BÊN TRONG TỆP WORD (.docx)</text>
+          <text x="686" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#09090b">BÊN TRONG TỆP WORD (.docx)</text>
 
-          <rect x="486" y="64" width="154" height="48" rx="10" fill="#2563eb" />
+          <rect x="486" y="64" width="154" height="48" rx="10" fill="#18181b" />
           <text x="563" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">hop_dong.docx</text>
-          <text x="563" y="102" text-anchor="middle" font-size="10.5" fill="#dbeafe">Nhìn ngoài như 1 tệp</text>
+          <text x="563" y="102" text-anchor="middle" font-size="10.5" fill="#d4d4d8">Nhìn ngoài như 1 tệp</text>
 
-          <line x1="642" y1="88" x2="698" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#arrOffice)" />
-          <text x="670" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Mở gói</text>
+          <line x1="642" y1="88" x2="698" y2="88" stroke="#52525b" stroke-width="2" marker-end="url(#arrOffice)" />
+          <text x="670" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b">Mở gói</text>
 
-          <rect x="704" y="64" width="182" height="48" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" />
-          <text x="795" y="85" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e40af">Gói nén (.zip)</text>
-          <text x="795" y="102" text-anchor="middle" font-size="10.5" fill="#475569">Chứa văn bản có cấu trúc</text>
+          <rect x="704" y="64" width="182" height="48" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="2" stroke-dasharray="5,3" />
+          <text x="795" y="85" text-anchor="middle" font-size="12.5" font-weight="800" fill="#18181b">Gói nén (.zip)</text>
+          <text x="795" y="102" text-anchor="middle" font-size="10.5" fill="#52525b">Chứa văn bản có cấu trúc</text>
 
           <!-- Connector right -->
-          <line x1="795" y1="112" x2="795" y2="130" stroke="#2563eb" stroke-width="2" />
-          <line x1="508" y1="130" x2="864" y2="130" stroke="#2563eb" stroke-width="1.5" />
+          <line x1="795" y1="112" x2="795" y2="130" stroke="#18181b" stroke-width="2" />
+          <line x1="508" y1="130" x2="864" y2="130" stroke="#18181b" stroke-width="1.5" />
 
           <!-- Word human-readable cards -->
-          <rect x="486" y="144" width="400" height="62" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
-          <text x="504" y="169" font-size="13" font-weight="800" fill="#1e40af">1. Nội dung văn bản &amp; Bảng</text>
-          <text x="504" y="191" font-size="11.5" fill="#334155">Đoạn văn, điều khoản, bảng biểu và danh sách đánh số</text>
+          <rect x="486" y="144" width="400" height="62" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="504" y="169" font-size="13" font-weight="800" fill="#18181b">1. Nội dung văn bản &amp; Bảng</text>
+          <text x="504" y="191" font-size="11.5" fill="#3f3f46">Đoạn văn, điều khoản, bảng biểu và danh sách đánh số</text>
 
-          <rect x="486" y="218" width="400" height="62" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
-          <text x="504" y="243" font-size="13" font-weight="800" fill="#1e40af">2. Tiêu đề &amp; Kiểu trình bày</text>
-          <text x="504" y="265" font-size="11.5" fill="#334155">Cấp tiêu đề, cỡ chữ, giãn dòng, lề và số trang</text>
+          <rect x="486" y="218" width="400" height="62" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+          <text x="504" y="243" font-size="13" font-weight="800" fill="#18181b">2. Tiêu đề &amp; Kiểu trình bày</text>
+          <text x="504" y="265" font-size="11.5" fill="#3f3f46">Cấp tiêu đề, cỡ chữ, giãn dòng, lề và số trang</text>
 
-          <rect x="486" y="292" width="400" height="62" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5" />
-          <text x="504" y="317" font-size="13" font-weight="800" fill="#1e3a8a">3. Hình ảnh đính kèm</text>
-          <text x="504" y="339" font-size="11.5" fill="#1e40af">Logo thương hiệu, sơ đồ minh họa và ảnh trong bài</text>
+          <rect x="486" y="292" width="400" height="62" rx="12" fill="#d4d4d8" stroke="#a1a1aa" stroke-width="1.5" />
+          <text x="504" y="317" font-size="13" font-weight="800" fill="#18181b">3. Hình ảnh đính kèm</text>
+          <text x="504" y="339" font-size="11.5" fill="#18181b">Logo thương hiệu, sơ đồ minh họa và ảnh trong bài</text>
         </svg>
         <div class="visual-caption">Tệp Excel (.xlsx) và Word (.docx) không hề là hộp đen đóng kín: bên trong là một gói nén gom gọn các tài liệu văn bản có cấu trúc mô tả nội dung, định dạng, công thức và hình ảnh.</div>
       </div>
@@ -338,71 +338,73 @@ sequenceDiagram
       </p>
     </section>
 
-    <!-- 4. WRAP-UP ACCORDION -->
-    <section class="card wrapup-card" id="wrapup">
-      <div class="section-label">Wrap-up • Tự kiểm tra kiến thức</div>
-      <h2>Tổng kết cô đọng theo từng Learning Outcome</h2>
-      <p style="color: var(--text-muted); margin-bottom: 14px;">
-        Hãy tự diễn đạt lại từng ý chính bằng lời của mình trước khi bấm mở để đối chiếu phần tóm tắt cốt lõi và mẹo nhớ nhanh.
-      </p>
-      <div class="accordion-controls">
-        <button type="button" class="btn" id="expandAllWrapup">Mở tất cả</button>
-        <button type="button" class="btn" id="collapseAllWrapup">Thu gọn tất cả</button>
-      </div>
-
-      <div class="accordion-list">
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích bản chất thật bên trong tệp Word (.docx), Excel (.xlsx) và PowerPoint (.pptx)</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Bề ngoài các tệp văn phòng trông như những tệp đóng kín, nhưng thực chất bên trong là một <strong>gói nén dạng <code>.zip</code></strong> chứa các <strong>tài liệu văn bản có cấu trúc</strong> (tách bạch rõ nội dung chữ viết và công thức, định dạng màu sắc cỡ chữ, cùng hình ảnh và biểu đồ). Nhờ phần lõi là văn bản có cấu trúc công khai, chương trình do AI điều khiển có thể đọc, tạo mới và chỉnh sửa tệp trực tiếp.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hễ thấy đuôi <code>.docx</code>, <code>.xlsx</code> hay <code>.pptx</code>, hãy hình dung đó là <strong>chiếc hộp nén <code>.zip</code> chứa các trang văn bản có cấu trúc và ảnh</strong> — không phải hộp đen bí mật.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích vì sao AI tạo được tệp văn phòng chuyên nghiệp và giá trị của công thức tự động sống</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Dù AI Model chỉ sinh chữ, nó có thể viết chương trình tạo tệp để Harness chạy và xuất ra tệp Excel giữ nguyên <strong>công thức tự động sống</strong> (như <code>=SUM(...)</code> hay <code>=IF(...)</code>), hoặc soạn văn bản có bố cục sẵn rồi chuyển đổi sang PDF và Word. Chèn công thức sống vượt trội hơn việc để AI tự tính nhẩm gõ con số chết vì giao phép tính cho bộ máy toán học chính xác của Excel và giúp bảng tính tự cập nhật mỗi khi bạn thay đổi số đầu vào.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh:</strong> Hãy nhớ câu khẩu quyết <strong>"AI viết công thức, Excel bấm máy tính"</strong> — đừng bắt một mô hình ngôn ngữ tự cộng nhẩm sổ kế toán thay cho bảng tính.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích cách ba lớp Model, Skill và Harness phối hợp để tạo và tự kiểm tra tài liệu</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> <strong>AI Model</strong> hiểu mục tiêu nghiệp vụ, cấu trúc dữ liệu và viết hướng dẫn tạo tệp; <strong>Skill</strong> giữ chuẩn nghề nghiệp như bắt buộc dùng công thức sống, căn rộng cột tránh dấu <code>###</code> và không để sót lỗi <code>#REF!</code> hay <code>#DIV/0!</code>; còn <strong>Harness</strong> chạy lệnh xuất tệp thật, kiểm tra lỗi công thức rồi chụp ảnh từng trang gửi lại cho Vision Model tự soi bố cục và chỉnh sửa trước khi bàn giao.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (Ba vai diễn):</strong> Model là người lên kế hoạch và viết lệnh, Skill là bộ tiêu chuẩn chất lượng, còn Harness vừa là xưởng xuất tệp thật vừa là mắt kiểm định bố cục.</div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            <span>Tôi có thể giải thích những rủi ro công việc phổ biến và nguyên tắc kiểm tra an toàn khi nhờ AI tạo báo cáo</span>
-            <span class="accordion-icon">+</span>
-          </button>
-          <div class="accordion-panel">
-            <p><strong>Cốt lõi:</strong> Cần cảnh giác ba rủi ro chính trong công việc: sai số liệu do để AI tự cộng nhẩm thay vì dùng công thức; công thức không báo lỗi đỏ nhưng sai logic nghiệp vụ (như chọn thiếu dòng hay tính nhầm cột thuế, chiết khấu, KPI); và gửi thẳng tệp chưa đối chiếu số liệu gốc, chưa xem trước bản in hoặc đưa dữ liệu mật lên tài khoản AI cá nhân. Nguyên tắc hiệu quả nhất là giao AI dựng khung, làm sạch bảng và tạo bản nháp hoàn chỉnh, còn con người luôn kiểm tra công thức trọng yếu và chốt số liệu cuối cùng.</p>
-            <div class="memory-hack"><strong>Mẹo nhớ nhanh (60 giây trước khi gửi):</strong> Soi công thức ở ô tổng, đối chiếu vài con số với dữ liệu gốc, mở xem trước bản in để tránh vỡ trang hoặc dấu <code>###</code>, và luôn ẩn danh dữ liệu mật.</div>
-          </div>
-        </div>
-      </div>
+    <!-- 4. MINDMAP TỔNG KẾT -->
+    <section class="card" id="wrapup">
+      <div class="section-label">Tổng kết trực quan</div>
+      <h2>Mindmap tổng kết kiến thức cốt lõi</h2>
+      <div class="mindmap-box" style="padding: 16px 8px 10px;">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tư duy tổng kết TỆP OFFICE">
+<path d="M 410 264 C 350 264, 345 132, 276 132" fill="none" stroke="#c2410c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 132 C 242 132, 236 78, 198 78 L 18 78" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="71" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Thực chất là gói nén</text>
+<text x="192" y="92" text-anchor="end" font-size="10.6" fill="#57534e">Chứa các tệp văn bản XML có cấu trúc rõ</text>
+<path d="M 276 132 C 242 132, 236 132, 198 132 L 18 132" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="125" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Word và Excel sống</text>
+<text x="192" y="146" text-anchor="end" font-size="10.6" fill="#57534e">Lưu tách bạch nội dung, định dạng và công thức</text>
+<path d="M 276 132 C 242 132, 236 186, 198 186 L 18 186" fill="none" stroke="#ea580c" stroke-width="1.6" />
+<text x="192" y="179" text-anchor="end" font-size="11.8" font-weight="600" fill="#7c2d12">Không phải hộp kín</text>
+<text x="192" y="200" text-anchor="end" font-size="10.6" fill="#57534e">Mã lệnh máy tính tạo và chỉnh sửa chính xác</text>
+<rect x="198" y="115" width="146" height="34" rx="17" fill="#c2410c" />
+<text x="271" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Bên trong tệp Office</text>
+<path d="M 410 296 C 350 296, 345 418, 276 418" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 276 418 C 242 418, 236 364, 198 364 L 18 364" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="357" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Viết mã thay vì vẽ tay</text>
+<text x="192" y="378" text-anchor="end" font-size="10.6" fill="#57534e">Model viết kịch bản, Harness chạy sinh tệp thật</text>
+<path d="M 276 418 C 242 418, 236 418, 198 418 L 18 418" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="411" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Giữ công thức động</text>
+<text x="192" y="432" text-anchor="end" font-size="10.6" fill="#57534e">Dùng hàm tự tính thay vì điền số chết</text>
+<path d="M 276 418 C 242 418, 236 472, 198 472 L 18 472" fill="none" stroke="#14b8a6" stroke-width="1.6" />
+<text x="192" y="465" text-anchor="end" font-size="11.8" font-weight="600" fill="#134e4a">Kiểm tra bằng hình ảnh</text>
+<text x="192" y="486" text-anchor="end" font-size="10.6" fill="#57534e">Xuất ảnh trang in để soi tràn cột và ngắt trang</text>
+<rect x="198" y="401" width="146" height="34" rx="17" fill="#0f766e" />
+<text x="271" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Cách AI tạo tệp thật</text>
+<path d="M 550 264 C 608 264, 616 132, 684 132" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 132 C 718 132, 724 78, 760 78 L 942 78" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="71" font-size="11.8" font-weight="600" fill="#14532d">Model hiểu số liệu</text>
+<text x="766" y="92" font-size="10.6" fill="#57534e">Phân tích yêu cầu và viết mã xử lý</text>
+<path d="M 684 132 C 718 132, 724 132, 760 132 L 942 132" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="125" font-size="11.8" font-weight="600" fill="#14532d">Skill giữ chuẩn trình bày</text>
+<text x="766" y="146" font-size="10.6" fill="#57534e">Định dạng tiền tệ, màu sắc và cấu trúc bảng</text>
+<path d="M 684 132 C 718 132, 724 186, 760 186 L 942 186" fill="none" stroke="#22c55e" stroke-width="1.6" />
+<text x="766" y="179" font-size="11.8" font-weight="600" fill="#14532d">Harness chạy và xuất tệp</text>
+<text x="766" y="200" font-size="10.6" fill="#57534e">Tạo tệp hoàn chỉnh để bạn tải về dùng</text>
+<rect x="612" y="115" width="144" height="34" rx="17" fill="#15803d" />
+<text x="684" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Phối hợp ba lớp</text>
+<path d="M 550 296 C 608 296, 616 418, 684 418" fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round" />
+<path d="M 684 418 C 718 418, 724 364, 760 364 L 942 364" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="357" font-size="11.8" font-weight="600" fill="#7f1d1d">Bấm xem thanh công thức</text>
+<text x="766" y="378" font-size="10.6" fill="#57534e">Chắc chắn ô tổng dùng công thức sống đúng vùng</text>
+<path d="M 684 418 C 718 418, 724 418, 760 418 L 942 418" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="411" font-size="11.8" font-weight="600" fill="#7f1d1d">Đối chiếu số liệu gốc</text>
+<text x="766" y="432" font-size="10.6" fill="#57534e">Kiểm tra lại một hai con số tổng quan trọng</text>
+<path d="M 684 418 C 718 418, 724 472, 760 472 L 942 472" fill="none" stroke="#ef4444" stroke-width="1.6" />
+<text x="766" y="465" font-size="11.8" font-weight="600" fill="#7f1d1d">Xem trước bản in</text>
+<text x="766" y="486" font-size="10.6" fill="#57534e">Tránh lỗi dấu tiếng Việt, tràn cột hay cắt bảng</text>
+<rect x="612" y="401" width="144" height="34" rx="17" fill="#b91c1c" />
+<text x="684" y="423" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Kiểm tra 60 giây</text>
+<rect x="398" y="236" width="164" height="88" rx="44" fill="#18181b" />
+<text x="480" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">TỆP OFFICE</text>
+<text x="480" y="294" text-anchor="middle" font-size="11.2" fill="#d4d4d8">Ứng dụng Bài 07</text>
+</svg>
+</div>
     </section>
 
     <!-- 5. EXERCISES -->
     <section class="card" id="exercises">
       <div class="section-label">Exercises • Luyện tập tương tác</div>
-      <h2>Kiểm tra mức độ hiểu bài (12 câu)</h2>
+      <h2>Kiểm tra mức độ hiểu bài (5 thẻ)</h2>
       <div class="quiz-header">
-        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/12 • Đã trả lời: 0/12</div>
+        <div class="quiz-score-pill" id="quizScoreText">Điểm: 0/5 • Đã trả lời: 0/5</div>
         <button type="button" class="btn" id="quizResetBtn">Làm lại từ đầu</button>
       </div>
       <div id="quizContainer"></div>
@@ -436,50 +438,6 @@ sequenceDiagram
         ]
       },
       {
-        question: "Vì sao bản chất 'gói nén chứa các tài liệu văn bản có cấu trúc' lại mở ra khả năng để AI tạo và chỉnh sửa tệp Word, Excel và PowerPoint?",
-        correct: 0,
-        options: [
-          {
-            text: "Vì mọi nội dung, định dạng và công thức đều được mô tả bằng cấu trúc văn bản công khai, nên chương trình do AI tạo ra có thể dựng mới và đóng gói thành tệp hợp lệ.",
-            explanation: "Chính xác: khi tài liệu văn phòng có lõi là văn bản chuẩn hóa rõ ràng, AI và Harness có thể tạo ra tệp thật mở mượt trên nhiều phần mềm khác nhau."
-          },
-          {
-            text: "Vì gói nén tự động biến mọi con số sai thành con số đúng mà không cần kiểm tra.",
-            explanation: "Cấu trúc gói nén giúp chương trình dễ tạo tệp, nhưng độ chính xác số liệu vẫn phụ thuộc vào công thức và khâu kiểm tra."
-          },
-          {
-            text: "Vì tệp văn phòng chỉ cho phép lưu chữ đen trắng không có màu sắc hay biểu đồ.",
-            explanation: "Các tệp .docx và .xlsx lưu đầy đủ màu sắc, cỡ chữ, bảng biểu, hình ảnh và biểu đồ ngay bên trong gói nén."
-          },
-          {
-            text: "Vì AI trực tiếp điều khiển tay người dùng cầm chuột vẽ từng đường kẻ bảng.",
-            explanation: "AI tạo tệp thông qua lệnh chương trình do Harness chạy, không phải điều khiển tay người dùng vẽ thủ công."
-          }
-        ]
-      },
-      {
-        question: "Trong bảng tính Excel, vì sao việc để AI tạo tệp giữ nguyên <strong>công thức tự động sống</strong> (như <code>=SUM(...)</code>) vượt trội hoàn toàn so với việc để AI tự tính nhẩm rồi gõ con số chết?",
-        correct: 3,
-        options: [
-          {
-            text: "Vì Excel không cho phép lưu các con số tĩnh bình thường trong ô tính.",
-            explanation: "Excel lưu con số tĩnh hoàn toàn bình thường; lý do tránh số chết nằm ở độ chính xác và khả năng tự cập nhật."
-          },
-          {
-            text: "Vì chèn công thức làm dung lượng tệp lớn gấp mười lần nên trông đáng tin hơn.",
-            explanation: "Chuỗi công thức rất nhẹ và độ tin cậy của báo cáo không bao giờ đo bằng dung lượng tệp."
-          },
-          {
-            text: "Vì AI không thể viết ra các chữ số từ 0 đến 9 trong văn bản.",
-            explanation: "AI viết chữ số bình thường, nhưng tính nhẩm số học trên nhiều dòng lại là điểm yếu do cơ chế dự đoán xác suất."
-          },
-          {
-            text: "Vì mô hình ngôn ngữ dễ tính nhẩm sai do dự đoán theo xác suất; giữ công thức sống giao phép tính chính xác cho Excel và giúp bảng tự cập nhật khi bạn sửa số đầu vào.",
-            explanation: "Chính xác: kết hợp khả năng lập công thức của AI với bộ máy tính toán chính xác của Excel giúp loại bỏ sai số cộng nhẩm và giữ bảng tính luôn linh hoạt."
-          }
-        ]
-      },
-      {
         question: "Khi cần tạo một bộ hồ sơ năng lực một trang hoặc bảng báo giá thiết kế đẹp mắt dưới dạng PDF thay vì một mô hình tài chính nhiều công thức, cách làm nào của AI phát huy ưu thế nhanh gọn nhất?",
         correct: 2,
         options: [
@@ -498,50 +456,6 @@ sequenceDiagram
           {
             text: "Gửi từng câu chữ rời rạc để người dùng tự kẻ khung thủ công suốt nhiều giờ.",
             explanation: "Như vậy sẽ bỏ lỡ lợi thế tạo bố cục và xuất tệp hoàn chỉnh tự động của AI kết hợp Harness."
-          }
-        ]
-      },
-      {
-        question: "Bạn có một bảng 600 dòng đơn hàng và cần tổng hợp doanh thu theo từng chi nhánh. Cách làm nào dưới đây dễ gây sai sót số liệu và <strong>nên tránh</strong>?",
-        correct: 1,
-        options: [
-          {
-            text: "Tải tệp dữ liệu lên công cụ AI có hỗ trợ xuất tệp thật và yêu cầu tạo bảng tổng hợp dùng công thức Excel tự động sống.",
-            explanation: "Đây là cách làm rất hiệu quả vì xử lý trọn vẹn 600 dòng mà vẫn giữ công thức sống minh bạch."
-          },
-          {
-            text: "Sao chép toàn bộ 600 dòng dán vào ô trò chuyện văn bản thông thường rồi nhờ AI tự cộng nhẩm và in ra con số chết để bạn chép vào báo cáo.",
-            explanation: "Chính xác, đây là cách làm cần tránh: AI dễ cộng sai hoặc bỏ sót dòng ở giữa bảng dài, đồng thời con số chết không tự cập nhật khi số liệu đổi."
-          },
-          {
-            text: "Nhờ AI hướng dẫn viết công thức tổng hợp phù hợp rồi tự áp dụng trực tiếp trên tệp Excel gốc của bạn.",
-            explanation: "Đây là cách làm rất an toàn vì toàn bộ phép cộng được chính Excel thực hiện trên dữ liệu gốc."
-          },
-          {
-            text: "Ẩn danh tên khách hàng trong tệp dữ liệu rồi nhờ hệ thống AI tạo bản nháp báo cáo kèm công thức và tự kiểm tra lại các ô tổng.",
-            explanation: "Đây là quy trình chuẩn mực, vừa bảo mật thông tin khách hàng vừa đảm bảo độ chính xác số liệu."
-          }
-        ]
-      },
-      {
-        question: "Trong sự phối hợp ba lớp <strong>Model</strong>, <strong>Skill</strong> và <strong>Harness</strong> khi lập báo cáo văn phòng, lớp <strong>Skill</strong> đảm nhận vai trò gì?",
-        correct: 0,
-        options: [
-          {
-            text: "Giữ bộ quy chuẩn nghề nghiệp và trình bày (như bắt buộc dùng công thức sống, căn rộng cột tránh dấu ### và rà sạch các lỗi công thức như #REF!, #DIV/0!).",
-            explanation: "Chính xác: Skill đóng gói kinh nghiệm thực chiến của chuyên gia văn phòng và tài chính để định hướng AI làm đúng chuẩn ngay từ đầu."
-          },
-          {
-            text: "Thay thế hoàn toàn người dùng chịu trách nhiệm pháp lý nếu báo cáo gửi đi bị sai số liệu.",
-            explanation: "Con người luôn là người kiểm tra và chịu trách nhiệm cuối cùng trước khi phát hành báo cáo."
-          },
-          {
-            text: "Cung cấp màn hình máy tính và máy in giấy tại văn phòng của bạn.",
-            explanation: "Skill là tập hướng dẫn tiêu chuẩn cho AI, không phải thiết bị phần cứng văn phòng."
-          },
-          {
-            text: "Tự ý xóa toàn bộ công thức trong bảng tính để biến chúng thành chữ thường.",
-            explanation: "Ngược lại, Skill chuẩn luôn yêu cầu giữ nguyên công thức tự động sống chứ không xóa bỏ chúng."
           }
         ]
       },
@@ -568,28 +482,6 @@ sequenceDiagram
         ]
       },
       {
-        question: "Vì sao một <strong>Harness</strong> hiện đại lại chụp ảnh từng trang tệp Word hoặc Excel vừa tạo rồi gửi ngược cho mô hình đọc hiểu hình ảnh (<strong>Vision Model</strong>)?",
-        correct: 3,
-        options: [
-          {
-            text: "Để gửi cho bạn một tập ảnh thay vì giao tệp Word hoặc Excel gốc.",
-            explanation: "Ảnh chụp chỉ phục vụ khâu kiểm tra nội bộ; sản phẩm cuối bàn giao cho bạn vẫn là tệp Word hoặc Excel thật chỉnh sửa được."
-          },
-          {
-            text: "Để giảm độ phân giải của bảng tính cho dễ đọc hơn.",
-            explanation: "Mục tiêu của bước này là nâng cao chất lượng trình bày của tài liệu, không phải làm mờ hay giảm độ phân giải."
-          },
-          {
-            text: "Vì Harness không thể kiểm tra xem tệp có tồn tại hay không nếu thiếu ảnh chụp.",
-            explanation: "Hệ thống kiểm tra tệp tồn tại rất dễ; lý do chụp ảnh là để nhìn trực quan xem bố cục trang có đẹp và cân đối không."
-          },
-          {
-            text: "Để AI tự nhìn bằng mắt phát hiện các lỗi dàn trang thực tế như chữ tràn khung, biểu đồ che mất bảng hay vỡ trang rồi tự chỉnh sửa trước khi bàn giao.",
-            explanation: "Chính xác: bước kiểm tra bằng hình ảnh bắt được những lỗi thẩm mỹ mà việc kiểm tra câu chữ đơn thuần khó phát hiện ra."
-          }
-        ]
-      },
-      {
         question: "Một tệp báo cáo Excel do AI tạo ra hoàn toàn sạch bóng lỗi đỏ (không hề có <code>#REF!</code> hay <code>#DIV/0!</code>). Bạn có thể gửi ngay cho ban giám đốc mà không cần kiểm tra thêm không?",
         correct: 1,
         options: [
@@ -608,50 +500,6 @@ sequenceDiagram
           {
             text: "Không bao giờ dùng được vì bảng tính AI tạo ra không thể tính số thập phân.",
             explanation: "Excel xử lý số thập phân và phép tính tài chính rất chuẩn; điều cần kiểm tra là logic nghiệp vụ do con người rà soát."
-          }
-        ]
-      },
-      {
-        question: "Khi mở tệp Excel AI vừa tạo, bạn thấy một cột doanh thu hiển thị toàn ký tự <code>#######</code> thay vì con số. Đây là hiện tượng gì và xử lý ra sao?",
-        correct: 0,
-        options: [
-          {
-            text: "Cột đang quá hẹp so với chiều dài con số đã định dạng; dữ liệu vẫn còn nguyên và chỉ cần nới rộng độ rộng cột là số hiện ra đầy đủ.",
-            explanation: "Chính xác: dấu ### là cách Excel báo hiệu không đủ chỗ hiển thị số tiền, hoàn toàn không phải mất dữ liệu."
-          },
-          {
-            text: "AI đã tự ý xóa toàn bộ số liệu doanh thu của công ty bạn.",
-            explanation: "Giá trị số bên trong ô vẫn được giữ nguyên vẹn; chỉ cần kéo rộng cột là đọc được bình thường."
-          },
-          {
-            text: "Công thức trong ô đang bị lỗi chia cho số không.",
-            explanation: "Lỗi chia cho số không trong Excel hiển thị là <code>#DIV/0!</code>, không phải <code>#######</code>."
-          },
-          {
-            text: "Tệp Excel bị nhiễm virus nên đã mã hóa toàn bộ số tiền.",
-            explanation: "Đây là hành vi hiển thị mặc định hoàn toàn bình thường của Excel khi cột bị hẹp."
-          }
-        ]
-      },
-      {
-        question: "Bạn muốn nhờ AI định dạng lại cho đẹp một bảng lương thật có đầy đủ họ tên, số Căn cước công dân (CCCD) và mức thu nhập của 150 nhân viên trên một tài khoản AI cá nhân miễn phí. Cách xử lý nào an toàn nhất?",
-        correct: 3,
-        options: [
-          {
-            text: "Tải thẳng bảng lương gốc lên vì AI chỉ đọc vài giây rồi quên sạch.",
-            explanation: "Tài khoản cá nhân miễn phí thường không có cam kết bảo mật doanh nghiệp và có thể lưu dữ liệu, gây rủi ro lộ thông tin mật."
-          },
-          {
-            text: "Đổi đuôi tệp từ <code>.xlsx</code> sang <code>.zip</code> rồi tải lên để AI không đọc được dữ liệu bên trong.",
-            explanation: "Đổi đuôi tệp không hề ẩn danh dữ liệu; nội dung bên trong vẫn chứa nguyên vẹn họ tên, số CCCD và mức lương."
-          },
-          {
-            text: "Chụp ảnh màn hình toàn bộ bảng lương gửi lên thay cho tệp Excel.",
-            explanation: "Mô hình đọc ảnh có thể đọc rõ từng con số trên ảnh chụp, nên gửi ảnh chứa dữ liệu mật vẫn gây rủi ro rò rỉ tương đương gửi tệp."
-          },
-          {
-            text: "Không tải dữ liệu thật lên công cụ cá nhân: hãy ẩn danh bằng mã giả và xóa cột CCCD để nhờ AI dựng mẫu định dạng hoặc công thức, hoặc chỉ xử lý trên môi trường AI doanh nghiệp đã được phê duyệt.",
-            explanation: "Chính xác: bảo vệ thông tin nhân sự và khách hàng luôn phải đặt lên hàng đầu trước khi đưa dữ liệu vào bất kỳ công cụ AI nào."
           }
         ]
       },

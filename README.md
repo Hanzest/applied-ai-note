@@ -20,3 +20,8 @@ Bộ tài liệu học tập tương tác gồm 9 bài học và bảng tra cứ
   8. [`08-ai-gmail-mcp.html`](08-ai-gmail-mcp.html) — Ứng dụng AI đọc Gmail & Chuẩn kết nối MCP
   9. [`09-ai-safety-and-workflow.html`](09-ai-safety-and-workflow.html) — Kiểm chứng, Quyền riêng tư & Phối hợp cùng AI
 - **[Tóm tắt Thuật ngữ (`glossary.html`)](glossary.html)** — Tra cứu nhanh 37 thuật ngữ chuẩn ngành kèm liên kết về bài học giải thích chi tiết.
+
+## Chuyên đề song song
+
+- **[Nền tảng Marketing, Lòng tin và Tạo ra Giá trị (`marketing-foundations.html`)](marketing-foundations.html)** — Tài liệu học tập kiểu blog gồm 6 chương cốt lõi (Tạo ra Giá trị, Bản chất Marketing, Cơ chế Lòng tin, Hành trình & Thương hiệu, Kinh tế học Tăng trưởng, Áp dụng Thực chiến cho Làm video, Khởi nghiệp và Doanh nghiệp), thiết kế tối ưu cho cả đọc web và in PDF A4 trắng đen font Lora.
+  - **Trang đọc trực tuyến (GitHub Pages):** https://hanzest.github.io/applied-ai-note/marketing-foundations.html

@@ -3,240 +3,882 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hiểu bản chất AI — Lộ trình &amp; Bản đồ Kiến thức</title>
+  <title>Thư viện Kiến thức Cốt lõi — Chọn chủ đề học tập</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ai-accent: #2563eb;
+      --ai-soft: #eff6ff;
+      --ai-border: #bfdbfe;
+      --mkt-accent: #111827;
+      --mkt-soft: #f3f4f6;
+      --mkt-border: #d1d5db;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(15, 23, 42, 0.05), transparent 34%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hub-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+      flex: 1;
+    }
+
+    /* Hero & Search */
+    .hub-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hub-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-header h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hub-subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .search-wrap {
+      max-width: 640px;
+      margin: 28px auto 0;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--text);
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.07);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      width: 19px;
+      height: 19px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 15px 84px 15px 46px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-actions {
+      position: absolute;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-clear {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-kbd {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-subtle);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .search-status {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-subtle);
+      text-align: center;
+    }
+
+    /* Section Header */
+    .section-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .section-count {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+    }
+
+    /* Topic Cards */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .topic-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--card-accent, var(--text));
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--card-border-hover, var(--border-strong));
+    }
+
+    .topic-card.is-ai {
+      --card-accent: var(--ai-accent);
+      --card-border-hover: #93c5fd;
+    }
+
+    .topic-card.is-marketing {
+      --card-accent: var(--mkt-accent);
+      --card-border-hover: #9ca3af;
+    }
+
+    .topic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .topic-card.is-ai .topic-badge {
+      background: var(--ai-soft);
+      color: #1d4ed8;
+      border: 1px solid var(--ai-border);
+    }
+
+    .topic-card.is-marketing .topic-badge {
+      background: var(--mkt-soft);
+      color: #111827;
+      border: 1px solid var(--mkt-border);
+    }
+
+    .topic-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .topic-title {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .topic-card.is-marketing .topic-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .topic-lead {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .topic-desc {
+      margin: 0 0 18px;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .topic-tag {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface-muted);
+      color: #334155;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .topic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .topic-status {
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .topic-status.has-progress {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .topic-cta {
+      font-weight: 700;
+      color: var(--card-accent);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .topic-card:hover .topic-cta {
+      transform: translateX(3px);
+    }
+
+    /* Realtime Matched Lessons/Chapters */
+    .matches-section {
+      display: none;
+      margin-top: 28px;
+    }
+
+    .matches-section.visible {
+      display: block;
+    }
+
+    .matches-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .match-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .match-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .match-topic-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .match-topic-pill.ai {
+      background: var(--ai-soft);
+      color: #1d4ed8;
+    }
+
+    .match-topic-pill.marketing {
+      background: var(--mkt-soft);
+      color: #111827;
+    }
+
+    .match-label {
+      color: var(--text-subtle);
+    }
+
+    .match-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .match-snippet {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    mark {
+      background: #fef08a;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      margin-top: 12px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .reset-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .hub-footer {
+      text-align: center;
+      padding: 20px 24px 32px;
+      font-size: 0.83rem;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 760px) {
+      .hub-shell {
+        padding: 36px 16px 52px;
+      }
+
+      .topics-grid,
+      .matches-list {
+        grid-template-columns: 1fr;
+      }
+
+      .search-kbd {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body data-page="index">
-  <main class="page-container wide">
-    <section class="lesson-hero">
-      <div class="lesson-kicker">Lộ trình học tập tương tác • 9 Bài học + Tra cứu nhanh</div>
-      <h1>Hiểu bản chất AI từ gốc rễ đến ứng dụng thực tế</h1>
-      <p class="lesson-subtitle">
-        Hệ thống bài học trực quan giúp bạn nắm vững cách AI Model tạo ra câu trả lời, phân biệt rạch ròi Model – Skill – Harness, hiểu cách AI tạo website, xuất file Word/Excel và kết nối Gmail qua chuẩn MCP.
+<body>
+  <main class="hub-shell">
+    <header class="hub-header">
+      <div class="hub-kicker">Thư viện Kiến thức Cốt lõi • 2 Chủ đề</div>
+      <h1>Chọn chủ đề bạn muốn học</h1>
+      <p class="hub-subtitle">
+        Các bộ tài liệu cô đọng, đi thẳng vào bản chất để hiểu gốc rễ và áp dụng được ngay vào công việc.
       </p>
-    </section>
 
-    <section class="progress-banner" aria-label="Tiến độ học tập">
-      <div style="flex: 1; min-width: 260px;">
-        <div style="font-weight: 700; font-size: 0.96rem; color: #0f172a;">Tiến độ hoàn thành bài tập</div>
-        <div id="overallProgressText" style="font-size: 0.88rem; color: var(--text-muted); margin-top: 3px;">
-          Đã hoàn thành bài tập 0/9 bài (0%)
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="topicSearch"
+            class="search-input"
+            placeholder="Tìm chủ đề, bài học, khái niệm (VD: MCP, Lòng tin, LTV)..."
+            autocomplete="off"
+            aria-label="Tìm kiếm chủ đề và bài học"
+          />
+          <div class="search-actions">
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Xóa từ khóa tìm kiếm">✕</button>
+            <span class="search-kbd" title="Nhấn / để tìm nhanh">/</span>
+          </div>
         </div>
-        <div class="progress-bar-track">
-          <div class="progress-bar-fill" id="overallProgressFill"></div>
-        </div>
+        <div class="search-status" id="searchStatus" aria-live="polite"></div>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a class="btn btn-primary" href="01-ai-foundations.html">Bắt đầu Bài 01 →</a>
-        <a class="btn" href="glossary.html">Tra cứu Glossary</a>
-        <button type="button" class="btn" id="resetAllProgressBtn">Đặt lại tiến độ</button>
+    </header>
+
+    <section aria-labelledby="topicsHeading">
+      <div class="section-row">
+        <h2 class="section-heading" id="topicsHeading">Chủ đề hiện có</h2>
+        <span class="section-count" id="topicsCount">2 chủ đề</span>
       </div>
-    </section>
 
-    <!-- Course Architecture SVG -->
-    <section class="card">
-      <div class="section-label">Bản đồ kiến thức toàn khóa</div>
-      <h2>Cách 9 bài học kết nối với nhau thành một bức tranh thống nhất</h2>
-      <p>
-        Thay vì học rời rạc các mẹo gõ lệnh, lộ trình này đi theo 3 tầng: bắt đầu từ cơ chế vận hành cốt lõi của AI, tách bạch 3 lớp cấu thành mọi sản phẩm AI hiện đại, rồi giải mã các ứng dụng thực tế quen thuộc nhất.
-      </p>
-      <div class="visual-box">
-        <svg viewBox="0 0 940 328" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 tầng kiến thức của khóa học">
-          <defs>
-            <marker id="arrowIdx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
-            </marker>
-          </defs>
-          <!-- Column 1 -->
-          <rect x="16" y="20" width="276" height="288" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
-          <text x="154" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">PHẦN I — NỀN TẢNG</text>
-          <rect x="32" y="72" width="244" height="94" rx="12" fill="#ffffff" stroke="#bfdbfe" />
-          <text x="46" y="98" font-size="12.5" font-weight="700" fill="#0f172a">Bài 01: Kiến thức nền AI</text>
-          <text x="46" y="121" font-size="11.5" fill="#475569">AI Model, Token, xác suất,</text>
-          <text x="46" y="140" font-size="11.5" fill="#475569">biến thiên và các lỗi hay gặp</text>
+      <div class="topics-grid" id="topicsGrid"></div>
 
-          <rect x="32" y="182" width="244" height="94" rx="12" fill="#ffffff" stroke="#bfdbfe" />
-          <text x="46" y="208" font-size="12.5" font-weight="700" fill="#0f172a">Bài 02: Ba lớp hệ thống</text>
-          <text x="46" y="231" font-size="11.5" fill="#475569">Model, Skill và Harness,</text>
-          <text x="46" y="250" font-size="11.5" fill="#475569">phép thử đổi 1 lớp và tin AI</text>
-
-          <!-- Arrow 1->2 -->
-          <line x1="296" y1="164" x2="328" y2="164" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowIdx)" />
-
-          <!-- Column 2 -->
-          <rect x="332" y="20" width="276" height="288" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2" />
-          <text x="470" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">PHẦN II — ĐI SÂU 3 LỚP</text>
-          <rect x="348" y="70" width="244" height="64" rx="10" fill="#ffffff" stroke="#ddd6fe" />
-          <text x="362" y="96" font-size="12.5" font-weight="700" fill="#0f172a">Bài 03: Đi sâu vào Model</text>
-          <text x="362" y="117" font-size="11.5" fill="#475569">Huấn luyện, phần cứng, giá, MoE</text>
-
-          <rect x="348" y="146" width="244" height="64" rx="10" fill="#ffffff" stroke="#ddd6fe" />
-          <text x="362" y="172" font-size="12.5" font-weight="700" fill="#0f172a">Bài 04: Đi sâu vào Skill</text>
-          <text x="362" y="193" font-size="11.5" fill="#475569">Quy trình chuẩn và cách nạp</text>
-
-          <rect x="348" y="222" width="244" height="64" rx="10" fill="#ffffff" stroke="#ddd6fe" />
-          <text x="362" y="248" font-size="12.5" font-weight="700" fill="#0f172a">Bài 05: Đi sâu vào Harness</text>
-          <text x="362" y="269" font-size="11.5" fill="#475569">Tool Call, vòng lặp và Token</text>
-
-          <!-- Arrow 2->3 -->
-          <line x1="612" y1="164" x2="644" y2="164" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrowIdx)" />
-
-          <!-- Column 3 -->
-          <rect x="648" y="20" width="276" height="288" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" />
-          <text x="786" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">PHẦN III — ỨNG DỤNG THẬT</text>
-          <rect x="664" y="70" width="244" height="46" rx="9" fill="#ffffff" stroke="#a7f3d0" />
-          <text x="678" y="98" font-size="12" font-weight="700" fill="#0f172a">Bài 06: Tạo Website bằng AI</text>
-
-          <rect x="664" y="128" width="244" height="46" rx="9" fill="#ffffff" stroke="#a7f3d0" />
-          <text x="678" y="156" font-size="12" font-weight="700" fill="#0f172a">Bài 07: Tạo tệp Word và Excel</text>
-
-          <rect x="664" y="186" width="244" height="46" rx="9" fill="#ffffff" stroke="#a7f3d0" />
-          <text x="678" y="214" font-size="12" font-weight="700" fill="#0f172a">Bài 08: Đọc Gmail qua chuẩn MCP</text>
-
-          <rect x="664" y="244" width="244" height="46" rx="9" fill="#ffffff" stroke="#a7f3d0" />
-          <text x="678" y="272" font-size="12" font-weight="700" fill="#0f172a">Bài 09: An toàn và kiểm chứng</text>
-        </svg>
-        <div class="visual-caption">Mỗi phần sau kế thừa trực tiếp cơ chế của phần trước — khi hiểu rõ Phần I &amp; II, các ứng dụng ở Phần III trở nên hoàn toàn trong suốt.</div>
+      <div class="empty-state" id="emptyState">
+        <p id="emptyMessage">Không tìm thấy chủ đề hoặc bài học nào khớp với từ khóa của bạn.</p>
+        <button type="button" class="reset-btn" id="emptyResetBtn">Hiển thị lại tất cả chủ đề</button>
       </div>
     </section>
 
-    <!-- Part I -->
-    <section class="card">
-      <div class="section-label">Phần I — Nền tảng &amp; Bức tranh tổng thể</div>
-      <h2>Hiểu cơ chế gốc &amp; khung phân tách 3 lớp</h2>
-      <div class="syllabus-grid">
-        <a class="lesson-tile" href="01-ai-foundations.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 01</span>
-            <span class="lesson-tile-status" data-lesson-status="01">14 câu hỏi</span>
-          </div>
-          <h3>Kiến thức nền: AI Model &amp; Cơ chế Input → Output</h3>
-          <p>Phân biệt trí tuệ nhân tạo, học máy, học sâu và mô hình AI; giải thích cơ chế xử lý đầu vào theo xác suất, lý do kết quả thay đổi và những thói quen dễ làm giảm chất lượng câu trả lời.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="02-model-skill-harness.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 02</span>
-            <span class="lesson-tile-status" data-lesson-status="02">12 câu hỏi</span>
-          </div>
-          <h3>Phân biệt Model, Skill và Harness</h3>
-          <p>Bản chất từng lớp, thí nghiệm "Giữ 2 đổi 1" để thấy vai trò riêng biệt, và cách đọc đúng bản chất các tin tức công nghệ AI mới.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
+    <section class="matches-section" id="matchesSection" aria-labelledby="matchesHeading">
+      <div class="section-row">
+        <h2 class="section-heading" id="matchesHeading">Bài học &amp; Chương khớp trực tiếp</h2>
+        <span class="section-count" id="matchesCount"></span>
       </div>
-    </section>
-
-    <!-- Part II -->
-    <section class="card">
-      <div class="section-label">Phần II — Đi sâu vào từng lớp</div>
-      <h2>Giải phẫu Model, Skill và Harness</h2>
-      <div class="syllabus-grid">
-        <a class="lesson-tile" href="03-deep-dive-model.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 03</span>
-            <span class="lesson-tile-status" data-lesson-status="03">16 câu hỏi</span>
-          </div>
-          <h3>Đi sâu vào Model: Huấn luyện, Lợi thế các hãng, Thông số &amp; Giá</h3>
-          <p>Hiểu rõ bốn yếu tố để huấn luyện mô hình, nguồn dữ liệu và phần cứng của các hãng AI lớn, các chỉ số tốc độ và chi phí, kiến trúc chuyên gia MoE và những dòng mô hình phổ biến.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="04-deep-dive-skill.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 04</span>
-            <span class="lesson-tile-status" data-lesson-status="04">12 câu hỏi</span>
-          </div>
-          <h3>Đi sâu vào Skill: Đóng gói Chuyên môn &amp; Quy trình</h3>
-          <p>Cách đóng gói quy trình chuẩn, tiêu chí kiểm lỗi và ví dụ mẫu thành kỹ năng tái sử dụng; cơ chế nạp thông tin theo từng tầng để tiết kiệm bộ nhớ ngữ cảnh.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="05-deep-dive-harness.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 05</span>
-            <span class="lesson-tile-status" data-lesson-status="05">16 câu hỏi</span>
-          </div>
-          <h3>Đi sâu vào Harness: Tool Call, Vòng lặp Agent &amp; Kinh tế học Token</h3>
-          <p>Hiểu bản chất gốc của việc gọi công cụ (Tool Call), lý do lượng dữ liệu đầu vào tăng theo hình bậc thang sau nhiều vòng lặp và cách lớp Harness mở rộng giới hạn hành động của AI.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Part III -->
-    <section class="card">
-      <div class="section-label">Phần III — Ứng dụng Thực tế</div>
-      <h2>Vì sao AI làm được những việc thực tế trong công việc?</h2>
-      <div class="syllabus-grid">
-        <a class="lesson-tile" href="06-ai-building-web.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 06</span>
-            <span class="lesson-tile-status" data-lesson-status="06">12 câu hỏi</span>
-          </div>
-          <h3>Ứng dụng AI tạo Website: HTML, CSS và JavaScript</h3>
-          <p>Giải thích vai trò của ba lớp HTML, CSS và JavaScript trong mọi trang web, lý do AI viết web rất tốt khi có công cụ kiểm thử, kèm bản thử nghiệm tương tác trực tiếp ngay trong bài.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="07-ai-office-files.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 07</span>
-            <span class="lesson-tile-status" data-lesson-status="07">12 câu hỏi</span>
-          </div>
-          <h3>Ứng dụng AI tạo file Word (.docx) &amp; Excel (.xlsx)</h3>
-          <p>Khám phá cấu trúc thật bên trong tệp Word và Excel, cách AI viết mã lệnh để tạo bảng tính giữ nguyên công thức thật và tự kiểm tra bố cục bằng mô hình nhìn ảnh.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="08-ai-gmail-mcp.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 08</span>
-            <span class="lesson-tile-status" data-lesson-status="08">14 câu hỏi</span>
-          </div>
-          <h3>Ứng dụng AI đọc Gmail &amp; Chuẩn kết nối MCP</h3>
-          <p>Hiểu chuẩn kết nối MCP chính là cơ chế gọi công cụ được chuẩn hóa chung, luồng AI tìm kiếm và soạn nháp Gmail, hệ sinh thái các MCP hữu ích khác cùng rủi ro lệnh ẩn.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-
-        <a class="lesson-tile" href="09-ai-safety-and-workflow.html">
-          <div class="lesson-tile-top">
-            <span class="lesson-tile-num">Bài 09</span>
-            <span class="lesson-tile-status" data-lesson-status="09">12 câu hỏi</span>
-          </div>
-          <h3>Kiểm chứng, Quyền riêng tư &amp; Phối hợp cùng AI</h3>
-          <p>Cách kiểm chứng hiện tượng bịa thông tin (Hallucination), bảo vệ dữ liệu nhạy cảm, phòng chống tấn công tiêm lệnh ẩn và nguyên tắc giữ con người ở vị trí kiểm duyệt.</p>
-          <span class="lesson-tile-cta">Vào bài học →</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-      <div>
-        <div class="section-label">Tài liệu tham khảo nhanh</div>
-        <h2 style="margin-bottom: 6px;">Bảng Tóm tắt Thuật ngữ (Glossary)</h2>
-        <p style="margin: 0; color: var(--text-muted);">
-          Tổng hợp cô đọng các thuật ngữ tiếng Anh chuẩn ngành xuyên suốt 9 bài học, kèm đường dẫn về đúng bài giải thích chi tiết.
-        </p>
-      </div>
-      <a class="btn btn-primary" href="glossary.html">Mở Glossary →</a>
-    </section>
-
-    <section class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-left: 5px solid #111827;">
-      <div style="flex: 1; min-width: 260px;">
-        <div class="section-label" style="color: #111827;">Chuyên đề song song • Tài liệu học kiểu Blog &amp; Bản in A4</div>
-        <h2 style="margin-bottom: 6px;">Nền tảng Marketing, Lòng tin và Tạo ra Giá trị</h2>
-        <p style="margin: 0; color: var(--text-muted);">
-          6 chương cốt lõi theo mạch nhân quả giúp hiểu tận gốc cách tạo giá trị, định vị, xây dựng lòng tin, thiết kế hành trình thương hiệu và kinh tế học tăng trưởng cho làm video, khởi nghiệp và doanh nghiệp — hỗ trợ đọc web và in PDF A4 trắng đen chuẩn font Lora.
-        </p>
-      </div>
-      <a class="btn btn-primary" href="marketing-foundations.html">Đọc chuyên đề →</a>
+      <div class="matches-list" id="matchesList"></div>
     </section>
   </main>
 
-  <script src="assets/app.js"></script>
+  <footer class="hub-footer">
+    Học từ bản chất • Tự chọn lộ trình hoặc gõ từ khóa để nhảy thẳng tới phần bạn cần.
+  </footer>
+
+  <script>
+    (function () {
+      const TOPICS = [
+        {
+          id: "ai",
+          theme: "is-ai",
+          badge: "Chủ đề 01",
+          meta: "9 bài học + Glossary",
+          title: "AI Foundations",
+          lead: "Hiểu bản chất AI từ gốc rễ đến ứng dụng thực tế",
+          desc: "Nắm rõ cách AI Model tạo câu trả lời theo xác suất, phân biệt rạch ròi Model – Skill – Harness, hiểu cách AI tạo web, xử lý file Word/Excel, đọc Gmail qua chuẩn MCP và làm việc an toàn.",
+          href: "ai-foundations.html",
+          cta: "Vào học →",
+          tags: ["AI Model", "Skill & Harness", "Tool Call", "MCP", "120 câu hỏi"],
+          keywords: "applied ai notes tri tue nhan tao hoc may hoc sau llm prompt token hallucination agent workflow word excel gmail website",
+          items: [
+            { label: "Bài 01", title: "Kiến thức nền: AI Model & Cơ chế Input → Output", snippet: "AI, Machine Learning, Deep Learning, Token, xác suất và lý do câu trả lời thay đổi.", href: "01-ai-foundations.html", keywords: "ai model token xac suat temperature input output" },
+            { label: "Bài 02", title: "Phân biệt Model, Skill và Harness", snippet: "Khung 3 lớp cấu thành mọi sản phẩm AI hiện đại và phép thử Giữ 2 đổi 1.", href: "02-model-skill-harness.html", keywords: "model skill harness ba lop kien truc" },
+            { label: "Bài 03", title: "Đi sâu vào Model: Huấn luyện, Thông số & Giá", snippet: "Dữ liệu, phần cứng GPU/TPU, tốc độ, chi phí token, kiến trúc MoE và các dòng mô hình.", href: "03-deep-dive-model.html", keywords: "training huan luyen gpu tpu moe pricing gia chi phi context window" },
+            { label: "Bài 04", title: "Đi sâu vào Skill: Đóng gói Chuyên môn & Quy trình", snippet: "Cách đóng gói quy trình chuẩn tái sử dụng và cơ chế nạp ngữ cảnh theo từng tầng.", href: "04-deep-dive-skill.html", keywords: "skill ky nang progressive disclosure quy trinh prompt" },
+            { label: "Bài 05", title: "Đi sâu vào Harness: Tool Call, Agent Loop & Token", snippet: "Cơ chế gọi công cụ, vòng lặp Agent và kinh tế học token vào/ra theo bậc thang.", href: "05-deep-dive-harness.html", keywords: "harness tool call agent loop kinh te hoc token" },
+            { label: "Bài 06", title: "Ứng dụng AI tạo Website: HTML, CSS và JavaScript", snippet: "Vai trò 3 lớp web, vì sao AI viết web tốt khi có vòng kiểm thử và demo trực tiếp.", href: "06-ai-building-web.html", keywords: "website html css javascript code giao dien" },
+            { label: "Bài 07", title: "Ứng dụng AI tạo file Word (.docx) & Excel (.xlsx)", snippet: "Cấu trúc bên trong tệp văn phòng, tạo bảng tính giữ công thức sống và kiểm tra hình ảnh.", href: "07-ai-office-files.html", keywords: "word docx excel xlsx van phong cong thuc bang tinh" },
+            { label: "Bài 08", title: "Ứng dụng AI đọc Gmail & Chuẩn kết nối MCP", snippet: "Model Context Protocol là Tool Call chuẩn hóa, luồng đọc/soạn nháp Gmail và hệ sinh thái MCP.", href: "08-ai-gmail-mcp.html", keywords: "gmail email mcp model context protocol ket noi cong cu" },
+            { label: "Bài 09", title: "Kiểm chứng, Quyền riêng tư & Phối hợp cùng AI", snippet: "Xử lý Hallucination, bảo vệ dữ liệu nhạy cảm, phòng Prompt Injection và Human-in-the-loop.", href: "09-ai-safety-and-workflow.html", keywords: "an toan bao mat hallucination prompt injection human in the loop privacy" },
+            { label: "Tra cứu", title: "Bảng Tóm tắt Thuật ngữ AI (Glossary)", snippet: "Tra cứu nhanh 37 thuật ngữ AI chuẩn ngành kèm liên kết về bài giải thích chi tiết.", href: "glossary.html", keywords: "glossary thuat ngu tra cuu tu dien" }
+          ]
+        },
+        {
+          id: "marketing",
+          theme: "is-marketing",
+          badge: "Chủ đề 02",
+          meta: "6 chương • Bản in A4",
+          title: "Marketing Foundations",
+          lead: "Nền tảng Marketing, Lòng tin và Tạo ra Giá trị",
+          desc: "Hệ thống tư duy gốc rễ theo mạch nhân quả giúp hiểu tận gốc cách tạo giá trị cảm nhận, định vị thông điệp, xây dựng lòng tin, thiết kế thương hiệu và tăng trưởng bền vững cho làm video, khởi nghiệp và doanh nghiệp.",
+          href: "marketing-foundations.html",
+          cta: "Vào học →",
+          tags: ["Tạo giá trị", "Định vị", "Lòng tin", "LTV / CAC", "Blog & PDF A4"],
+          keywords: "marketing long tin trust tao ra gia tri perceived value jtbd thuong hieu brand lam video khoi nghiep startup doanh nghiep kinh doanh sales ban hang truyen thong",
+          items: [
+            { label: "Mở đầu", title: "Bảng định hướng & 14 Thuật ngữ Cốt lõi", snippet: "Tra nhanh gặp bài toán nào mở chương nào và định nghĩa 14 thuật ngữ gốc.", href: "marketing-foundations.html#gap-bai-toan", keywords: "thuat ngu tra cuu bai toan mo dau" },
+            { label: "Chương 1", title: "Tạo ra Giá trị — Điểm khởi đầu trước mọi nỗ lực Marketing", snippet: "Giá trị cảm nhận, Jobs to Be Done và Phương trình Giá trị V = (O × P) / (T × E).", href: "marketing-foundations.html#chuong-1", keywords: "gia tri perceived value jtbd jobs to be done value equation ma sat" },
+            { label: "Chương 2", title: "Bản chất của Marketing — Định vị, Phân khúc & Cầu nối Giá trị", snippet: "Định vị trong tâm trí, độ cộng hưởng thông điệp R = (M × C) / N và phân biệt Marketing – Bán hàng – Thương hiệu.", href: "marketing-foundations.html#chuong-2", keywords: "marketing dinh vi positioning phan khuc icp sales ban hang brand thuong hieu nhieu" },
+            { label: "Chương 3", title: "Cơ chế Tạo dựng Lòng tin — Tài sản Khó sao chép nhất", snippet: "Phương trình Lòng tin T = (Cr + Re + In) / Se, bằng chứng xã hội và đảo ngược rủi ro.", href: "marketing-foundations.html#chuong-3", keywords: "long tin trust equation david maister social proof bang chung xa hoi risk reversal dao nguoc rui ro vi ky" },
+            { label: "Chương 4", title: "Hành trình Khách hàng & Thương hiệu — Từ Người lạ đến Người Ủng hộ", snippet: "Chuỗi tỷ lệ chuyển đổi 4 chặng, thương hiệu là ký ức điểm chạm và đòn bẩy cải thiện đồng đều.", href: "marketing-foundations.html#chuong-4", keywords: "hanh trinh khach hang phieu funnel touchpoint diem cham chuyen doi conversion thuong hieu" },
+            { label: "Chương 5", title: "Kinh tế học Tăng trưởng & Vòng lặp Tích lũy", snippet: "Tỷ lệ LTV / CAC >= 3, lợi nhuận gộp, bánh đà tăng trưởng và góc nhìn cho người làm video.", href: "marketing-foundations.html#chuong-5", keywords: "ltv cac kinh te hoc tang truong flywheel banh da loi nhuan gop giu chan" },
+            { label: "Chương 6", title: "Áp dụng Thực chiến — Làm video, Khởi nghiệp & Doanh nghiệp", snippet: "Công thức lãi kép thương hiệu, bảng ánh xạ 3 bối cảnh và 5 câu hỏi kiểm định trước khi ra mắt.", href: "marketing-foundations.html#chuong-6", keywords: "thuc chien lam video youtube tiktok khoi nghiep startup doanh nghiep lai kep brand compounding checklist" }
+          ]
+        }
+      ];
+
+      function normalizeVi(str) {
+        return (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return (str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function highlightMatch(text, rawQuery) {
+        const cleanQuery = (rawQuery || "").trim();
+        if (!cleanQuery) return escapeHtml(text);
+
+        const terms = cleanQuery.split(/\s+/).filter(Boolean);
+        if (!terms.length) return escapeHtml(text);
+
+        const normChars = [];
+        const origIndexMap = [];
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i]
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d");
+          for (let j = 0; j < ch.length; j++) {
+            normChars.push(ch[j]);
+            origIndexMap.push(i);
+          }
+        }
+        const normText = normChars.join("");
+        const marked = new Array(text.length).fill(false);
+
+        terms.forEach((t) => {
+          const nt = normalizeVi(t);
+          if (!nt) return;
+          let pos = normText.indexOf(nt);
+          while (pos !== -1) {
+            const startOrig = origIndexMap[pos];
+            const endOrig = origIndexMap[pos + nt.length - 1];
+            for (let k = startOrig; k <= endOrig; k++) {
+              marked[k] = true;
+            }
+            pos = normText.indexOf(nt, pos + nt.length);
+          }
+        });
+
+        let out = "";
+        let inMark = false;
+        for (let i = 0; i < text.length; i++) {
+          if (marked[i] && !inMark) {
+            out += "<mark>";
+            inMark = true;
+          } else if (!marked[i] && inMark) {
+            out += "</mark>";
+            inMark = false;
+          }
+          out += escapeHtml(text[i]);
+        }
+        if (inMark) out += "</mark>";
+        return out;
+      }
+
+      function getAiProgressSummary() {
+        try {
+          const raw = JSON.parse(localStorage.getItem("ai_syllabus_progress_v1") || "{}");
+          const ids = ["01", "02", "03", "04", "05", "06", "07", "08", "09"];
+          let done = 0;
+          let answered = 0;
+          ids.forEach((id) => {
+            const p = raw[id];
+            if (p && p.total > 0) {
+              answered += p.answered || 0;
+              if (p.answered >= p.total) done++;
+            }
+          });
+          if (done > 0 || answered > 0) {
+            return { text: `Tiến độ: ${done}/9 bài hoàn thành`, hasProgress: true };
+          }
+        } catch {
+          // Ignore storage access errors
+        }
+        return { text: "Tương tác • Lưu tiến độ", hasProgress: false };
+      }
+
+      function matchesTokens(haystack, tokens) {
+        return tokens.every((tk) => haystack.includes(tk));
+      }
+
+      const searchInput = document.getElementById("topicSearch");
+      const clearBtn = document.getElementById("searchClearBtn");
+      const searchStatus = document.getElementById("searchStatus");
+      const topicsGrid = document.getElementById("topicsGrid");
+      const topicsCount = document.getElementById("topicsCount");
+      const emptyState = document.getElementById("emptyState");
+      const emptyMessage = document.getElementById("emptyMessage");
+      const emptyResetBtn = document.getElementById("emptyResetBtn");
+      const matchesSection = document.getElementById("matchesSection");
+      const matchesList = document.getElementById("matchesList");
+      const matchesCount = document.getElementById("matchesCount");
+
+      function render(rawQuery) {
+        const query = (rawQuery || "").trim();
+        const normQuery = normalizeVi(query);
+        const tokens = normQuery ? normQuery.split(" ").filter(Boolean) : [];
+
+        clearBtn.classList.toggle("visible", query.length > 0);
+
+        const aiStatus = getAiProgressSummary();
+        const visibleTopics = [];
+        const matchedItems = [];
+
+        TOPICS.forEach((topic) => {
+          const topicMatchedItems = topic.items.filter((item) => {
+            if (!tokens.length) return false;
+            const itemHaystack = normalizeVi(
+              `${topic.title} ${item.label} ${item.title} ${item.snippet} ${item.keywords}`
+            );
+            return matchesTokens(itemHaystack, tokens);
+          });
+
+          const topicHaystack = normalizeVi(
+            `${topic.badge} ${topic.title} ${topic.lead} ${topic.desc} ${topic.tags.join(" ")} ${topic.keywords}`
+          );
+          const topicDirectMatch = !tokens.length || matchesTokens(topicHaystack, tokens);
+
+          if (topicDirectMatch || topicMatchedItems.length > 0) {
+            visibleTopics.push(topic);
+          }
+
+          topicMatchedItems.forEach((item) => {
+            matchedItems.push({ topic, item });
+          });
+        });
+
+        // Render topic cards
+        topicsGrid.innerHTML = visibleTopics
+          .map((topic) => {
+            const footerStatus =
+              topic.id === "ai"
+                ? aiStatus
+                : { text: "Đọc blog • Chuẩn in A4", hasProgress: false };
+
+            const tagsHtml = topic.tags
+              .map((t) => `<span class="topic-tag">${highlightMatch(t, query)}</span>`)
+              .join("");
+
+            return `
+              <a class="topic-card ${topic.theme}" href="${topic.href}">
+                <div class="topic-top">
+                  <span class="topic-badge">${escapeHtml(topic.badge)}</span>
+                  <span class="topic-meta">${escapeHtml(topic.meta)}</span>
+                </div>
+                <h3 class="topic-title">${highlightMatch(topic.title, query)}</h3>
+                <div class="topic-lead">${highlightMatch(topic.lead, query)}</div>
+                <p class="topic-desc">${highlightMatch(topic.desc, query)}</p>
+                <div class="topic-tags">${tagsHtml}</div>
+                <div class="topic-footer">
+                  <span class="topic-status ${footerStatus.hasProgress ? "has-progress" : ""}">${escapeHtml(footerStatus.text)}</span>
+                  <span class="topic-cta">${escapeHtml(topic.cta)}</span>
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+
+        topicsCount.textContent = `${visibleTopics.length}/${TOPICS.length} chủ đề`;
+
+        // Render direct matching lessons/chapters when searching
+        if (tokens.length > 0 && matchedItems.length > 0) {
+          matchesSection.classList.add("visible");
+          matchesCount.textContent = `${matchedItems.length} mục`;
+          matchesList.innerHTML = matchedItems
+            .map(({ topic, item }) => {
+              return `
+                <a class="match-item" href="${item.href}">
+                  <div class="match-top">
+                    <span class="match-topic-pill ${topic.id}">${escapeHtml(topic.title)}</span>
+                    <span class="match-label">${escapeHtml(item.label)}</span>
+                  </div>
+                  <div class="match-title">${highlightMatch(item.title, query)}</div>
+                  <div class="match-snippet">${highlightMatch(item.snippet, query)}</div>
+                </a>
+              `;
+            })
+            .join("");
+        } else {
+          matchesSection.classList.remove("visible");
+          matchesList.innerHTML = "";
+        }
+
+        // Empty state & status line
+        const isEmpty = visibleTopics.length === 0 && matchedItems.length === 0;
+        emptyState.classList.toggle("visible", isEmpty);
+        if (isEmpty) {
+          emptyMessage.textContent = `Không tìm thấy chủ đề hoặc bài học nào khớp với "${query}".`;
+        }
+
+        if (!tokens.length) {
+          searchStatus.textContent = "";
+        } else if (isEmpty) {
+          searchStatus.textContent = `0 kết quả cho "${query}"`;
+        } else if (matchedItems.length > 0) {
+          searchStatus.textContent = `Tìm thấy ${visibleTopics.length} chủ đề và ${matchedItems.length} bài học/chương khớp với "${query}"`;
+        } else {
+          searchStatus.textContent = `Tìm thấy ${visibleTopics.length} chủ đề khớp với "${query}"`;
+        }
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        render(e.target.value);
+      });
+
+      function clearSearch() {
+        searchInput.value = "";
+        render("");
+        searchInput.focus();
+      }
+
+      clearBtn.addEventListener("click", clearSearch);
+      emptyResetBtn.addEventListener("click", clearSearch);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+          e.preventDefault();
+          clearSearch();
+        }
+      });
+
+      render("");
+    })();
+  </script>
 </body>
 </html>

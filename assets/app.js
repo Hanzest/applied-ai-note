@@ -5,9 +5,9 @@
 (function () {
   const SYLLABUS = [
     {
-      id: "index",
-      href: "index.html",
-      num: "Trang chủ",
+      id: "ai-home",
+      href: "ai-foundations.html",
+      num: "Lộ trình AI",
       group: "Tổng quan",
       title: "Lộ trình & Bản đồ Kiến thức",
       short: "Tổng quan toàn bộ 9 bài học"
@@ -129,12 +129,13 @@
     nav.className = "top-nav";
     nav.innerHTML = `
       <div class="top-nav-inner">
-        <a class="nav-brand" href="index.html">
+        <a class="nav-brand" href="ai-foundations.html">
           <span class="nav-brand-badge">AI</span>
           <span>Hiểu bản chất AI</span>
         </a>
         <div class="nav-controls">
-          <a class="nav-link-pill nav-hide-mobile ${currentId === "index" ? "active" : ""}" href="index.html">Lộ trình</a>
+          <a class="nav-link-pill" href="index.html">← Chủ đề</a>
+          <a class="nav-link-pill nav-hide-mobile ${currentId === "ai-home" ? "active" : ""}" href="ai-foundations.html">Lộ trình</a>
           <a class="nav-link-pill nav-hide-mobile ${currentId === "glossary" ? "active" : ""}" href="glossary.html">Glossary</a>
           <button type="button" class="nav-menu-btn" id="openDrawerBtn" aria-label="Mở danh sách bài học">
             <span>☰ Danh mục bài (${currentItem.num})</span>
@@ -155,7 +156,16 @@
     drawer.id = "navDrawer";
     drawer.setAttribute("aria-label", "Danh sách bài học");
 
-    let drawerBodyHtml = "";
+    let drawerBodyHtml = `
+      <div class="drawer-group-label">Thư viện</div>
+      <a class="drawer-item" href="index.html">
+        <span class="drawer-num">←</span>
+        <span class="drawer-item-text">
+          <span class="drawer-item-title">Tất cả Chủ đề học tập</span>
+          <span class="drawer-item-meta">Quay về trang chọn chủ đề &amp; tìm kiếm</span>
+        </span>
+      </a>
+    `;
     let lastGroup = "";
     SYLLABUS.forEach((item) => {
       if (item.group !== lastGroup) {
@@ -172,7 +182,7 @@
 
       drawerBodyHtml += `
         <a class="drawer-item ${isActive ? "active" : ""} ${isDone ? "done" : ""}" href="${item.href}">
-          <span class="drawer-num">${isDone ? "✓" : item.id === "index" ? "⌂" : item.id === "glossary" ? "Aa" : item.id}</span>
+          <span class="drawer-num">${isDone ? "✓" : item.id === "ai-home" ? "⌂" : item.id === "glossary" ? "Aa" : item.id}</span>
           <span class="drawer-item-text">
             <span class="drawer-item-title">${item.title}</span>
             <span class="drawer-item-meta">${scoreText}</span>
@@ -426,7 +436,7 @@
      4. Index Progress Dashboard Hydrator
      ------------------------------------------------------------------------ */
   function initIndexDashboard() {
-    if (getCurrentPageId() !== "index") return;
+    if (getCurrentPageId() !== "ai-home") return;
     const progress = loadProgress();
     const lessonIds = ["01", "02", "03", "04", "05", "06", "07", "08", "09"];
     let completedLessons = 0;

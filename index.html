@@ -23,6 +23,9 @@
       --mkt-accent: #111827;
       --mkt-soft: #f3f4f6;
       --mkt-border: #d1d5db;
+      --diet-accent: #166534;
+      --diet-soft: #f0fdf4;
+      --diet-border: #bbf7d0;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
       --radius-lg: 18px;
@@ -268,6 +271,11 @@
       --card-border-hover: #9ca3af;
     }
 
+    .topic-card.is-diet {
+      --card-accent: var(--diet-accent);
+      --card-border-hover: #86efac;
+    }
+
     .topic-top {
       display: flex;
       align-items: center;
@@ -298,6 +306,12 @@
       border: 1px solid var(--mkt-border);
     }
 
+    .topic-card.is-diet .topic-badge {
+      background: var(--diet-soft);
+      color: #166534;
+      border: 1px solid var(--diet-border);
+    }
+
     .topic-meta {
       font-size: 0.8rem;
       font-weight: 600;
@@ -313,7 +327,8 @@
       line-height: 1.28;
     }
 
-    .topic-card.is-marketing .topic-title {
+    .topic-card.is-marketing .topic-title,
+    .topic-card.is-diet .topic-title {
       font-family: var(--font-serif);
       font-weight: 700;
       letter-spacing: -0.01em;
@@ -441,6 +456,11 @@
       color: #111827;
     }
 
+    .match-topic-pill.diet {
+      background: var(--diet-soft);
+      color: #166534;
+    }
+
     .match-label {
       color: var(--text-subtle);
     }
@@ -528,10 +548,10 @@
 <body>
   <main class="hub-shell">
     <header class="hub-header">
-      <div class="hub-kicker">Thư viện Kiến thức Cốt lõi • 2 Chủ đề</div>
+      <div class="hub-kicker">Thư viện Kiến thức Cốt lõi • 3 Chủ đề</div>
       <h1>Chọn chủ đề bạn muốn học</h1>
       <p class="hub-subtitle">
-        Các bộ tài liệu cô đọng, đi thẳng vào bản chất để hiểu gốc rễ và áp dụng được ngay vào công việc.
+        Các bộ tài liệu cô đọng, đi thẳng vào bản chất để hiểu gốc rễ và áp dụng được ngay vào công việc và đời sống.
       </p>
 
       <div class="search-wrap">
@@ -544,7 +564,7 @@
             type="search"
             id="topicSearch"
             class="search-input"
-            placeholder="Tìm chủ đề, bài học, khái niệm (VD: MCP, Lòng tin, LTV)..."
+            placeholder="Tìm chủ đề, bài học, khái niệm (VD: MCP, Lòng tin, TDEE, Đạm)..."
             autocomplete="off"
             aria-label="Tìm kiếm chủ đề và bài học"
           />
@@ -560,7 +580,7 @@
     <section aria-labelledby="topicsHeading">
       <div class="section-row">
         <h2 class="section-heading" id="topicsHeading">Chủ đề hiện có</h2>
-        <span class="section-count" id="topicsCount">2 chủ đề</span>
+        <span class="section-count" id="topicsCount">3 chủ đề</span>
       </div>
 
       <div class="topics-grid" id="topicsGrid"></div>
@@ -632,6 +652,30 @@
             { label: "Chương 4", title: "Hành trình Khách hàng & Thương hiệu — Từ Người lạ đến Người Ủng hộ", snippet: "Chuỗi tỷ lệ chuyển đổi 4 chặng, thương hiệu là ký ức điểm chạm và đòn bẩy cải thiện đồng đều.", href: "marketing-foundations.html#chuong-4", keywords: "hanh trinh khach hang phieu funnel touchpoint diem cham chuyen doi conversion thuong hieu" },
             { label: "Chương 5", title: "Kinh tế học Tăng trưởng & Vòng lặp Tích lũy", snippet: "Tỷ lệ LTV / CAC >= 3, lợi nhuận gộp, bánh đà tăng trưởng và góc nhìn cho người làm video.", href: "marketing-foundations.html#chuong-5", keywords: "ltv cac kinh te hoc tang truong flywheel banh da loi nhuan gop giu chan" },
             { label: "Chương 6", title: "Áp dụng Thực chiến — Làm video, Khởi nghiệp & Doanh nghiệp", snippet: "Công thức lãi kép thương hiệu, bảng ánh xạ 3 bối cảnh và 5 câu hỏi kiểm định trước khi ra mắt.", href: "marketing-foundations.html#chuong-6", keywords: "thuc chien lam video youtube tiktok khoi nghiep startup doanh nghiep lai kep brand compounding checklist" }
+          ]
+        },
+        {
+          id: "diet",
+          theme: "is-diet",
+          badge: "Chủ đề 03",
+          meta: "8 chương + Glossary • Bản in A4",
+          title: "Healthy Diet Foundations",
+          lead: "Nền tảng Ăn uống Lành mạnh cho Đời sống Văn phòng",
+          desc: "Hiểu cốt lõi năng lượng, đa lượng, đường huyết và định lượng bằng bàn tay để giữ năng lượng tỉnh táo cả ngày làm việc — áp dụng ngay với cơm quán buổi trưa, bếp tối giản 10 phút và ngân sách 70k–120k/ngày.",
+          href: "healthy-diet.html",
+          cta: "Vào học →",
+          tags: ["TDEE & Đa lượng", "Đĩa cân bằng", "Ăn ngoài & Nhãn", "70k–120k/ngày", "Blog & PDF A4"],
+          keywords: "healthy diet dinh duong an uong lanh manh suc khoe van phong giam mo giu dang tdee bmr protein dam tinh bot chat beo chat xo duong huyet ca phe nuoc com quan ngan sach 80 20",
+          items: [
+            { label: "Chương 1", title: "Năng lượng và Bản chất Ăn lành mạnh", snippet: "Ngân sách năng lượng BMR, NEAT, TDEE và cách chọn vùng năng lượng bền vững không nhịn đói cực đoan.", href: "diet-01-energy-balance.html", keywords: "nang luong calo bmr tdee neat tham hut giam mo giu can" },
+            { label: "Chương 2", title: "Ba nhóm Đa lượng: Đạm, Tinh bột và Chất béo", snippet: "Vai trò ba nhóm đa lượng, nhu cầu đạm ngày và bảng chi phí trên mỗi 20g đạm tại chợ Việt Nam.", href: "diet-02-macronutrients.html", keywords: "da luong macros protein dam carb tinh bot fat chat beo trung dau hu uc ga ca chi phi" },
+            { label: "Chương 3", title: "Chất xơ, Đường huyết và Bí mật Hết buồn ngủ buổi chiều", snippet: "Giải mã cơn buồn ngủ lúc 2 giờ chiều qua GI, GL, chất xơ và quy tắc thứ tự ăn 3 nhịp.", href: "diet-03-blood-sugar-fiber.html", keywords: "chat xo fiber duong huyet insulin gi gl buon ngu buoi chieu thu tu an com trang" },
+            { label: "Chương 4", title: "Quy tắc Chiếc đĩa Cân bằng và Ước lượng Bằng Bàn tay", snippet: "Tỷ lệ đĩa 1/2 rau – 1/4 đạm – 1/4 tinh bột và đo khẩu phần bằng bàn tay cho cơm quán, phở, bún.", href: "diet-04-balanced-plate.html", keywords: "chiec dia can bang ban tay khau phan khong can pho bun com binh dan" },
+            { label: "Chương 5", title: "Nước, Caffeine, Vi chất Nền tảng và Bẫy Calo Lỏng", snippet: "Định mức nước phòng máy lạnh, giờ dừng cà phê, 5 vi chất văn phòng hay thiếu và bài toán trà sữa.", href: "diet-05-hydration-micronutrients.html", keywords: "nuoc uong caffeine ca phe vi chat vitamin d sat canxi kali omega 3 calo long tra sua" },
+            { label: "Chương 6", title: "Chiến lược Ăn ngoài, Đặt app và Đọc nhãn Dinh dưỡng", snippet: "Kịch bản gọi lại món ở 5 kiểu quán quen và quy trình 4 bước đọc nhãn trong 15 giây.", href: "diet-06-eating-out-labels.html", keywords: "an ngoai com tam pho bun banh mi dat app doc nhan nutrition facts cua hang tien loi upf" },
+            { label: "Chương 7", title: "Bữa sáng tối 10 phút và Ngân sách 70k–120k mỗi ngày", snippet: "Tư duy lắp ghép bữa ăn, 30 phút sơ chế Chủ nhật, giỏ đi chợ 5 ngày và thực đơn xoay vòng.", href: "diet-07-budget-minimal-prep.html", keywords: "bep 10 phut lap ghep so che di cho ngan sach 70k 120k thuc don 5 ngay tiet kiem" },
+            { label: "Chương 8", title: "Thói quen Bền vững: Quy tắc 80/20 và Xử lý Tiệc tùng", snippet: "Tỷ lệ 17/21 bữa mỗi tuần, trung bình động 7 ngày, 5 ngộ nhận ăn kiêng và lộ trình 14 ngày.", href: "diet-08-sustainable-habits.html", keywords: "thoi quen ben vung 80 20 tiec tung trung binh 7 ngay ngo nhan lo trinh 14 ngay" },
+            { label: "Tra cứu", title: "Bảng Tóm tắt Thuật ngữ Dinh dưỡng (Glossary)", snippet: "Tra cứu nhanh 30 thuật ngữ dinh dưỡng cốt lõi kèm đường dẫn về đúng chương giải thích.", href: "diet-glossary.html", keywords: "glossary thuat ngu dinh duong tra cuu tu dien" }
           ]
         }
       ];
@@ -786,7 +830,9 @@
             const footerStatus =
               topic.id === "ai"
                 ? aiStatus
-                : { text: "Đọc blog • Chuẩn in A4", hasProgress: false };
+                : topic.id === "diet"
+                  ? { text: "8 chương gọn • Chuẩn in A4", hasProgress: false }
+                  : { text: "Đọc blog • Chuẩn in A4", hasProgress: false };
 
             const tagsHtml = topic.tags
               .map((t) => `<span class="topic-tag">${highlightMatch(t, query)}</span>`)
